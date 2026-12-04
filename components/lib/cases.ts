@@ -122,13 +122,13 @@ export function getCases(lang: Lang) {
         ? [
             "Record when the problem occurs and which application is involved.",
             "Inspect the inventory, available memory, storage, startup tasks and relevant logs.",
-            "Choose a targeted intervention based on the evidence; protect important data before changing the system.",
+            "Choose a targeted intervention based on the evidence. Protect important data before changing the system.",
             "Repeat the same measurement on the same machine under comparable conditions.",
           ]
         : [
             "Rögzítsd, mikor jelentkezik a hiba, és melyik programnál tapasztalható.",
             "Nézd meg a leltárt, szabad memóriát, tárhelyet, induló programokat és releváns naplókat.",
-            "A jelek alapján válassz célzott beavatkozást; módosítás előtt gondoskodj a fontos adatok mentéséről.",
+            "A jelek alapján válassz célzott beavatkozást. Módosítás előtt gondoskodj a fontos adatok mentéséről.",
             "Ugyanazon a gépen, összehasonlítható körülmények között ismételd meg a mérést.",
           ],
       evidence: en
@@ -167,21 +167,21 @@ export function getCases(lang: Lang) {
         ? [
             "Set service durations and opening hours so only available appointments can be selected.",
             "Link the booking to the customer and, where relevant, their pet or vehicle record.",
-            "Give the customer a private link to reschedule or cancel; use the waitlist to find a suitable replacement after agreeing with them.",
+            "Give the customer a private link to reschedule or cancel. Use the waitlist to find a suitable replacement after agreeing with them.",
             "Offer optional appointment and return reminders, checking whether the visit or maintenance is still due before sending.",
           ]
         : [
             "Állítsd be a szolgáltatások hosszát és a nyitvatartást, hogy csak szabad időpontot lehessen választani.",
             "Kapcsold a foglalást az ügyfélhez, és ahol szükséges, a kedvenc vagy jármű adatlapjához.",
-            "A vendég saját linken módosíthasson vagy mondhasson le; a felszabadult helyre a várólistából, egyeztetés után kerülhessen új foglalás.",
+            "A vendég saját linken módosíthasson vagy mondhasson le. A felszabadult helyre a várólistából, egyeztetés után kerülhessen új foglalás.",
             "Kínálj választható időpont- és visszatérési emlékeztetőket, küldés előtt ellenőrizve, hogy az alkalom vagy karbantartás még aktuális-e.",
           ],
       evidence: en
         ? "Four local demos show booking and record keeping for pet grooming, hair, nails and lashes, and vehicle maintenance. All include internal cancellation alerts and a waitlist. The hair, beauty and workshop demos also include email previews and an SMTP delivery option. The pet demo does not send emails."
-        : "Négy helyi demó mutatja be a foglalást és nyilvántartást kutyakozmetikához, fodrászathoz, köröm- és pillakezeléshez, illetve autóműhelyhez. Mindegyikben van belső lemondási jelzés és várólista. A fodrász-, szépségszalon- és autós demó e-mail-előnézetet és SMTP-küldési lehetőséget is tartalmaz; a kutyás változat nem küld e-mailt.",
+        : "Négy helyi demó mutatja be a foglalást és nyilvántartást kutyakozmetikához, fodrászathoz, köröm- és pillakezeléshez, illetve autóműhelyhez. Mindegyikben van belső lemondási jelzés és várólista. A fodrász-, szépségszalon- és autós demó e-mail-előnézetet és SMTP-küldési lehetőséget is tartalmaz. A kutyás változat nem küld e-mailt.",
       check: en
-        ? "Try choosing the same slot twice, rescheduling, cancelling and booking a replacement from the waitlist. Check that customer records stay linked and an outdated reminder is skipped. The demos run locally; public booking and real email delivery require deployment and mail configuration."
-        : "Próbáld ki ugyanannak az időpontnak a dupla foglalását, a módosítást, a lemondást és a várólistás pótlást. Ellenőrizd, hogy az ügyféladatok összekapcsolva maradnak, az elavult emlékeztető pedig kimarad. A demók helyben futnak; nyilvános foglaláshoz telepítés, valódi levelezéshez e-mail-beállítás szükséges.",
+        ? "Try choosing the same slot twice, rescheduling, cancelling and booking a replacement from the waitlist. Check that customer records stay linked and an outdated reminder is skipped. The demos run locally. Public booking and real email delivery require deployment and mail configuration."
+        : "Próbáld ki ugyanannak az időpontnak a dupla foglalását, a módosítást, a lemondást és a várólistás pótlást. Ellenőrizd, hogy az ügyféladatok összekapcsolva maradnak, az elavult emlékeztető pedig kimarad. A demók helyben futnak. Nyilvános foglaláshoz telepítés, valódi levelezéshez e-mail-beállítás szükséges.",
     },
     {
       slug: "helyszini-arkalkulacio",
@@ -212,21 +212,21 @@ export function getCases(lang: Lang) {
         ? [
             "Maintain material units, net prices and actual stock in one catalogue.",
             "Enter quantities and total labour hours, then review markup, travel, contingency and tax separately.",
-            "Save the itemised estimate with its own prices and quantities; print it or save it as a PDF.",
+            "Save the itemised estimate with its own prices and quantities. Print it or save it as a PDF.",
             "After acceptance, issue materials as a separate recorded action only if sufficient stock is available.",
           ]
         : [
             "Vezesd egy helyen az anyagok mértékegységét, nettó árát és tényleges készletét.",
             "Add meg a mennyiségeket és összes munkaórát, majd külön ellenőrizd a felárat, kiszállást, tartalékot és adókulcsot.",
-            "Mentsd el a tételes becslést a saját áraival és mennyiségeivel; nyomtasd vagy mentsd PDF-be.",
+            "Mentsd el a tételes becslést a saját áraival és mennyiségeivel. Nyomtasd vagy mentsd PDF-be.",
             "Elfogadás után külön, naplózott művelettel add ki az anyagokat, ha rendelkezésre áll a szükséges készlet.",
           ],
       evidence: en
         ? "The SZIKRA demo combines 20 metres of cable, 12 sockets and 4.5 hours of labour. It flags four missing sockets, preserves the saved price breakdown and prevents a second stock issue for the same quote. All prices are fictional."
         : "A SZIKRA demó 20 méter kábelből, 12 konnektorból és 4,5 munkaórából készít kalkulációt. Jelzi a 4 hiányzó konnektort, megőrzi a mentett árbontást, és ugyanahhoz az ajánlathoz nem enged második anyagkiadást. Minden ár kitalált mintaadat.",
       check: en
-        ? "Change the quantities and prices, save a quote, then update the catalogue: the saved document must remain unchanged. Try issuing with insufficient stock, receive the missing materials and issue once. Supplier prices are maintained manually; quotes are estimates, not invoices."
-        : "Módosítsd a mennyiséget és az árat, ments ajánlatot, majd változtasd meg az árlistát: a mentett dokumentumnak változatlannak kell maradnia. Próbálj készlethiánynál kiadni, vételezd be a hiányt, majd add ki egyszer. A beszállítói árak kézzel kezelhetők; az ajánlat becslés, nem számla.",
+        ? "Change the quantities and prices, save a quote, then update the catalogue: the saved document must remain unchanged. Try issuing with insufficient stock, receive the missing materials and issue once. Supplier prices are maintained manually. Quotes are estimates, not invoices."
+        : "Módosítsd a mennyiséget és az árat, ments ajánlatot, majd változtasd meg az árlistát: a mentett dokumentumnak változatlannak kell maradnia. Próbálj készlethiánynál kiadni, vételezd be a hiányt, majd add ki egyszer. A beszállítói árak kézzel kezelhetők. Az ajánlat becslés, nem számla.",
     },
   ];
 }

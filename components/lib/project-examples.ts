@@ -37,7 +37,7 @@ const examples: Record<string, { hu: [string, string]; en: [string, string] }> =
         "Foglalás, gazdi és több kedvenc adatlapja egy felületen.",
       ],
       en: [
-        "The owner calls; the pet’s history is in a notebook.",
+        "The owner calls. The pet’s history is in a notebook.",
         "Bookings, owners and several pet profiles share one workspace.",
       ],
     },
@@ -77,7 +77,7 @@ const examples: Record<string, { hu: [string, string]; en: [string, string] }> =
         "Saját anyagárakból és munkadíjból helyben összeállítható ajánlat.",
       ],
       en: [
-        "The survey is done; the quote still takes the evening.",
+        "The survey is done. The quote still takes the evening.",
         "Build an estimate on site from your material prices and labour rates.",
       ],
     },

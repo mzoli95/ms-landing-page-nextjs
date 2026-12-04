@@ -14,6 +14,7 @@ export default async function UseCasesPage() {
   return (
     <Section
       heading="h1"
+      tone="warm"
       eyebrow={en ? "Problems & solutions" : "Hibák és megoldások"}
       title={
         en

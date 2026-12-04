@@ -1,0 +1,159 @@
+@keyframes sectionArrival {
+  from {
+    opacity: 0.5;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chartArrival {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(
+    [data-landing-motion]
+      [data-landing-reveal][data-entered]:not(:focus-within):not(:target)
+  ) {
+    animation: sectionArrival 580ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  }
+
+  :global(
+    [data-landing-motion] [data-landing-reveal][data-entered] [data-chart-bar]
+  ) {
+    transform-origin: bottom;
+    animation: chartArrival 650ms cubic-bezier(0.2, 0.75, 0.3, 1) 130ms both;
+  }
+
+  :global(
+    [data-landing-motion]
+      [data-landing-reveal][data-entered]
+      li:nth-child(even)
+      [data-chart-bar]
+  ) {
+    animation-delay: 220ms;
+  }
+}
+
+.hero {
+  --hero-copy: #334e5f;
+  --hero-accent: #355a72;
+  --hero-card: #f7fafb;
+  --hero-border: #becfd7;
+  --hero-edge: #7597a9;
+  --hero-hover: #edf5f8;
+  --hero-photo: url("/images/landing-hero-daylight.webp");
+  --hero-photo-small: url("/images/landing-hero-daylight-mobile.webp");
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #142c3d;
+  background: linear-gradient(180deg, #edf4f6, #e4eef2);
+}
+
+:global(.dark) .hero {
+  --hero-copy: #c3d4df;
+  --hero-accent: #accfe0;
+  --hero-card: #132635;
+  --hero-border: #354e60;
+  --hero-edge: #88aaba;
+  --hero-hover: #1d3748;
+  --hero-photo: url("/images/landing-hero-panorama.webp");
+  --hero-photo-small: url("/images/landing-hero-mobile.webp");
+  color: #eef5f8;
+  background: linear-gradient(180deg, #0d1826, #10232f);
+}
+
+.heroBackdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 20%;
+  max-height: 38rem;
+  background: var(--hero-photo) right center / cover no-repeat;
+  mask-image:
+    linear-gradient(90deg, transparent 14%, #000 57%),
+    linear-gradient(180deg, #000 58%, transparent 98%);
+  mask-composite: intersect;
+}
+
+.heroPrimary {
+  background: #355a72;
+  color: #fff;
+}
+
+.heroPrimary:hover {
+  background: #29495e;
+}
+
+.hero a:focus-visible {
+  outline-color: var(--hero-accent);
+}
+
+:global(.dark) .heroPrimary {
+  background: #accfe0;
+  color: #142c3d;
+}
+
+:global(.dark) .heroPrimary:hover {
+  background: #c6e0ed;
+}
+
+@media (max-width: 1119px) {
+  .heroBackdrop {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: clamp(12rem, 39vw, 21rem);
+    margin-inline: -1rem;
+    background-image: var(--hero-photo-small);
+    background-position: center 70%;
+    mask-image: linear-gradient(180deg, transparent, #000 12% 84%, transparent);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1119px) {
+  .heroBackdrop {
+    margin-inline: -1.5rem;
+  }
+}
+.servicesBand {
+  background: linear-gradient(180deg, #e4eef2, var(--app-bg) 19rem);
+}
+
+:global(.dark) .servicesBand {
+  background: linear-gradient(180deg, #10232f, var(--app-bg) 22rem);
+}
+
+.automationBand {
+  background: linear-gradient(
+    180deg,
+    var(--app-bg),
+    var(--page-wash-cool) 12rem,
+    var(--page-wash-cool)
+  );
+}
+
+.projectsBand {
+  background: linear-gradient(
+    180deg,
+    var(--page-wash-cool),
+    var(--app-bg) 14rem
+  );
+}
+
+.contactBand {
+  background: linear-gradient(
+    180deg,
+    var(--app-bg),
+    var(--page-wash-slate) 48%,
+    var(--app-bg)
+  );
+}

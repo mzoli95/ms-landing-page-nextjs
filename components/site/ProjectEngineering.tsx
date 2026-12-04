@@ -49,7 +49,7 @@ export function ProjectEngineering({
         : "Vendég-, pincér- és konyhai felületek, közös asztali munkamenetek, valamint a rendelési és személyzeti folyamatok backendjének megvalósítása.",
       stack: ["React", "TypeScript", ".NET 10", "SQL Server", "Keycloak"],
       challenge: en
-        ? "A retried request must not create a second order, and prices must come from the server. Idempotency keys prevent duplicates; the backend calculates totals from menu prices. Tests cover retries and changed request data."
+        ? "A retried request must not create a second order, and prices must come from the server. Idempotency keys prevent duplicates. The backend calculates totals from menu prices. Tests cover retries and changed request data."
         : "Egy újraküldött kérés ne hozzon létre második rendelést, és az árakat a szerver határozza meg. Idempotenciakulcs védi a rendelésfeladást, a backend az étlap áraiból számol. Tesztek ellenőrzik az ismétlést és a módosított kérésadatokat.",
     },
     "pet-grooming": {
@@ -58,8 +58,8 @@ export function ProjectEngineering({
         : "Foglalási felület, összekapcsolt gazdi- és állatadatlapok, időpontkezelés és helyi adatbázis megvalósítása.",
       stack: ["React", "TypeScript", "Node.js", "Express", "SQLite"],
       challenge: en
-        ? "Bookings with different durations must not overlap. Availability is checked again inside a database transaction; a failed reschedule preserves the original appointment. Tests cover concurrent requests and rollback."
-        : "Az eltérő hosszúságú foglalások ne ütközzenek. A rendszer adatbázis-tranzakción belül újra ellenőrzi a szabad időt; sikertelen módosításnál megmarad az eredeti időpont. Tesztek fedik a párhuzamos kéréseket és a visszaállítást.",
+        ? "Bookings with different durations must not overlap. Availability is checked again inside a database transaction. A failed reschedule preserves the original appointment. Tests cover concurrent requests and rollback."
+        : "Az eltérő hosszúságú foglalások ne ütközzenek. A rendszer adatbázis-tranzakción belül újra ellenőrzi a szabad időt. Sikertelen módosításnál megmarad az eredeti időpont. Tesztek fedik a párhuzamos kéréseket és a visszaállítást.",
     },
     "document-management": {
       scope: en

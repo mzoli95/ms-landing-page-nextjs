@@ -1,9 +1,15 @@
 .portfolio {
-  --folio-ink: #172b4d;
-  --folio-muted: #53657f;
-  --folio-line: #dae3ef;
-  --folio-accent: #426da9;
-  background: #f7f9fc;
+  --folio-ink: var(--text-1);
+  --folio-muted: var(--text-2);
+  --folio-line: var(--border-1);
+  --folio-accent: var(--brand-2);
+  --folio-middle: #f4f7f8;
+  background: linear-gradient(
+    180deg,
+    var(--page-wash-cool),
+    var(--folio-middle) 48rem,
+    var(--app-bg) clamp(55rem, 76%, 120rem)
+  );
 }
 .introduction {
   padding: 64px 0 40px;
@@ -211,7 +217,6 @@
 .engineering summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
   min-height: 50px;
   cursor: pointer;
@@ -237,7 +242,6 @@
   display: flex;
   min-height: 58px;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   border-top: 1px solid var(--border-1);
   padding: 16px 26px;
@@ -284,11 +288,11 @@
 }
 .contactActions a {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  align-items: flex-start;
+  gap: 12px;
   min-height: 94px;
   border-bottom: 1px solid #c3d2e8;
+  padding-block: 20px;
   color: var(--folio-ink);
   font-size: 15px;
   font-weight: 600;
@@ -320,7 +324,7 @@
   --folio-muted: #a7b7cf;
   --folio-line: #263954;
   --folio-accent: #9fc5ff;
-  background: #080f20;
+  --folio-middle: #0c1625;
 }
 :global(.dark) .projectCard {
   background: #111d33;

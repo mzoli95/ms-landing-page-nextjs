@@ -1,3 +1,4 @@
+import { supportPricing } from "@/components/lib/support-pricing";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { Lang } from "@/components/lib/i18n";
@@ -5,6 +6,9 @@ import { getDictionary } from "@/components/lib/dictionary";
 import { getFocusedOffers } from "@/components/lib/focused-offers";
 import type { OfferExample } from "@/components/lib/focused-offers";
 import { OfferExamples } from "@/components/site/OfferExamples";
+import { PriceView } from "./PriceView";
+import { EditorialImage } from "@/components/ui/EditorialImage";
+import { editorial } from "@/components/lib/page-visuals";
 
 type Plan = {
   name: string;
@@ -54,7 +58,7 @@ function PlanCard({
 
       <div className="mt-2 text-sm text-slate-600">{plan.hint}</div>
 
-      <ul className="mt-5 space-y-2 text-sm text-slate-600">
+      <ul data-price-features className="mt-5 space-y-2 text-sm text-slate-600">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-900" />
@@ -67,17 +71,20 @@ function PlanCard({
 
       {showDetails && (
         <details className="group mt-5 border-t border-slate-200 pt-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-blue-700 marker:hidden dark:text-blue-300">
-            <span>{lang === "en" ? "More details" : "Bővebben"}</span>
-            <span className="text-lg leading-none transition group-open:rotate-45">
+          <summary className="flex cursor-pointer list-none items-center gap-3 text-sm font-bold text-blue-700 marker:hidden dark:text-blue-300">
+            <span
+              aria-hidden="true"
+              className="text-lg leading-none transition group-open:rotate-45"
+            >
               +
             </span>
+            <span>{lang === "en" ? "More details" : "Bővebben"}</span>
           </summary>
           <div className="mt-4 rounded-xl bg-slate-50 p-4 text-sm leading-6 text-slate-600">
             {hardware
               ? lang === "en"
-                ? "The listed price is the service fee. Parts are quoted separately after compatibility checks and a short assessment; no component is purchased without approval. For printers, scanners, network and other electronic devices, we agree whether a specialist repair is needed after setup and diagnosis."
-                : "A feltüntetett összeg munkadíj. Az alkatrészekre kompatibilitás-ellenőrzés és rövid felmérés után külön ajánlat készül; jóváhagyás nélkül nem történik beszerzés. Nyomtató, szkenner, hálózati és egyéb elektronikai eszköznél a beállítás és hibafeltárás után egyeztetjük, ha szakszervizes alkatrészjavítás szükséges."
+                ? "The listed price is the service fee. Parts are quoted separately after compatibility checks and a short assessment. No component is purchased without approval. For printers, scanners, network and other electronic devices, we agree whether a specialist repair is needed after setup and diagnosis."
+                : "A feltüntetett összeg munkadíj. Az alkatrészekre kompatibilitás-ellenőrzés és rövid felmérés után külön ajánlat készül. Jóváhagyás nélkül nem történik beszerzés. Nyomtató, szkenner, hálózati és egyéb elektronikai eszköznél a beállítás és hibafeltárás után egyeztetjük, ha szakszervizes alkatrészjavítás szükséges."
               : lang === "en"
                 ? "The starting price covers the listed baseline scope. Data sources, users, integrations, delivery criteria and any external subscription fees are confirmed before work begins."
                 : "A kezdőár a felsorolt alaptartalomra vonatkozik. Indulás előtt rögzítjük az adatforrásokat, a felhasználókat, az integrációkat, az átadás feltételeit és az esetleges külső előfizetések díját."}
@@ -85,7 +92,7 @@ function PlanCard({
         </details>
       )}
 
-      <div className="mt-auto pt-6">
+      <div data-price-action className="mt-auto pt-6">
         <Button href={`/contact?topic=${topic}`} className="w-full">
           {t.pricingGrid.labels.requestOffer}
         </Button>
@@ -117,6 +124,7 @@ export function PricingGrid({
   const groups = [
     {
       id: "development",
+      label: en ? "Development" : "Fejlesztés",
       title: en
         ? "Software, websites and automation"
         : "Szoftver, weboldal és automatizálás",
@@ -125,6 +133,7 @@ export function PricingGrid({
     },
     {
       id: "hardware",
+      label: en ? "PC service" : "PC-szerviz",
       title: en
         ? "PC service, device setup and remote help"
         : "PC-szerviz, eszközbeállítás és távsegítség",
@@ -133,6 +142,7 @@ export function PricingGrid({
     },
     {
       id: "support",
+      label: en ? "Monthly support" : "Havi támogatás",
       title: en
         ? "Monthly maintenance and visibility"
         : "Havi karbantartás és láthatóság",
@@ -141,6 +151,7 @@ export function PricingGrid({
     },
     {
       id: "consulting",
+      label: en ? "Consulting" : "Tanácsadás",
       title: en
         ? "Consulting and development hours"
         : "Tanácsadás és fejlesztési órakeretek",
@@ -156,6 +167,33 @@ export function PricingGrid({
     );
   return (
     <div className="space-y-10">
+      {mode === "full" && (
+        <PriceView
+          key={expandedCategory ?? "all"}
+          en={en}
+          initialCategory={expandedCategory}
+          travel={supportPricing[lang].travel}
+          groups={groups.map((group) => ({
+            id: group.id,
+            title: group.title,
+            label: group.label,
+            items: group.items.map((plan) => (
+              <PlanCard
+                key={plan.name}
+                id={
+                  group.hardware
+                    ? `price-pc-${pcPlans.indexOf(plan)}`
+                    : `price-plan-${plans.indexOf(plan)}`
+                }
+                plan={plan}
+                lang={lang}
+                hardware={group.hardware}
+                topic={group.hardware ? "hardware" : topicFor(plan)}
+              />
+            )),
+          }))}
+        />
+      )}
       <section aria-labelledby="starting-options">
         <h2 id="starting-options" className="text-xl font-bold text-slate-900">
           {en ? "Four ways to get started" : "Négy lehetőség az induláshoz"}
@@ -179,71 +217,23 @@ export function PricingGrid({
           ))}
         </div>
       </section>
-      <div className="rounded-2xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-900 dark:bg-blue-950/40">
-        <h2 className="text-lg font-bold text-slate-900">
-          {en ? "What the prices cover" : "Mit tartalmaznak az árak?"}
-        </h2>
-        <p className="mt-3 text-sm leading-7 text-slate-600">
-          {en
-            ? "Project fees cover the listed scope. Monthly services recur; hourly work uses an agreed time allowance. Hosting, domains, licences, advertising budgets, parts and travel are separate where applicable. We agree the scope and total fee before work begins."
-            : "A projektdíj a felsorolt tartalmat fedezi. A havi szolgáltatások ismétlődő díjak, az óradíjas munkákhoz időkeretet egyeztetünk. A tárhely, domain, licencek, hirdetési keret, alkatrészek és kiszállás szükség esetén külön tételek. A tartalmat és a végösszeget a munka előtt rögzítjük."}
-        </p>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
-          {t.pricingGrid.labels.noteText}
-        </p>
-      </div>
-      {mode === "full" ? (
-        <section aria-labelledby="all-prices" className="space-y-4">
-          <h2 id="all-prices" className="text-xl font-bold text-slate-900">
-            {en
-              ? "Full price list by service"
-              : "Teljes árlista, szolgáltatásonként"}
+      <div className="grid items-center gap-5 rounded-2xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-900 dark:bg-blue-950/40 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)]">
+        <div>
+          <h2 className="text-lg font-bold text-slate-900">
+            {en ? "What the prices cover" : "Mit tartalmaznak az árak?"}
           </h2>
-          {groups.map((group) => (
-            <details
-              key={group.id}
-              id={`pricing-${group.id}`}
-              open={expandedCategory === group.id}
-              className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
-            >
-              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 text-lg font-bold text-slate-900">
-                <span>
-                  {group.title}{" "}
-                  <span className="text-sm font-normal text-slate-500">
-                    ({group.items.length})
-                  </span>
-                </span>
-                <span aria-hidden="true" className="group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <div className="mt-6 grid gap-5 md:grid-cols-2">
-                {group.items.map((plan) => (
-                  <PlanCard
-                    key={plan.name}
-                    id={
-                      group.hardware
-                        ? `price-pc-${pcPlans.indexOf(plan)}`
-                        : `price-plan-${plans.indexOf(plan)}`
-                    }
-                    plan={plan}
-                    lang={lang}
-                    hardware={group.hardware}
-                    topic={group.hardware ? "hardware" : topicFor(plan)}
-                  />
-                ))}
-              </div>
-              {group.hardware && (
-                <p className="mt-5 rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-600">
-                  {en
-                    ? "Visits: primarily Siófok and Somogy county, further afield by arrangement. Siófok and the surrounding 10 km: HUF 4,900. Beyond that: an additional HUF 180/km for the return journey. Parking and tolls are agreed in advance. Travel does not include labour."
-                    : "Kiszállás: elsősorban Siófok és Somogy megye, távolabb egyeztetéssel. Siófok és 10 km-es körzete: 4 900 Ft. Ezen túl +180 Ft/km az oda-vissza útra. A parkolást és útdíjat előre egyeztetjük. A kiszállás a munkadíjat nem tartalmazza."}
-                </p>
-              )}
-            </details>
-          ))}
-        </section>
-      ) : (
+          <p className="mt-3 text-sm leading-7 text-slate-600">
+            {en
+              ? "Project fees cover the listed scope. Monthly services recur. Hourly work uses an agreed time allowance. Hosting, domains, licences, advertising budgets, parts and travel are separate where applicable. We agree the scope and total fee before work begins."
+              : "A projektdíj a felsorolt tartalmat fedezi. A havi szolgáltatások ismétlődő díjak, az óradíjas munkákhoz időkeretet egyeztetünk. A tárhely, domain, licencek, hirdetési keret, alkatrészek és kiszállás szükség esetén külön tételek. A tartalmat és a végösszeget a munka előtt rögzítjük."}
+          </p>
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            {t.pricingGrid.labels.noteText}
+          </p>
+        </div>
+        <EditorialImage src={editorial.planning} className="max-h-48" />
+      </div>
+      {mode !== "full" && (
         <Button href="/pricing" variant="ghost">
           {en ? "View all prices" : "Teljes árlista"}
         </Button>

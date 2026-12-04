@@ -3,19 +3,20 @@ import { Container } from "@/components/ui/Container";
 import { flags, site } from "../lib/site";
 import type { Lang } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
+import { supportPricing } from "@/components/lib/support-pricing";
 
 export function Footer({ lang }: { lang: Lang }) {
   const disabled = flags.comingSoon;
   const t = getDictionary(lang);
 
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="site-footer">
       <Container className="py-10">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="text-sm font-bold text-slate-900">{site.name}</div>
             <div className="mt-1 text-sm text-slate-600">
-              {t.footer.location}
+              {supportPricing[lang].coverage}
             </div>
           </div>
 
@@ -71,8 +72,16 @@ export function Footer({ lang }: { lang: Lang }) {
           </div>
         </div>
 
-        <div className="mt-8 text-xs text-slate-500">
-          © {new Date().getFullYear()} {site.name}
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-600">
+          <span>
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <Link className="hover:underline" href="/impresszum">
+            {lang === "en" ? "Site information" : "Impresszum"}
+          </Link>
+          <Link className="hover:underline" href="/adatkezeles">
+            {lang === "en" ? "Privacy notice" : "Adatkezelés"}
+          </Link>
         </div>
       </Container>
     </footer>

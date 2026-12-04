@@ -30,16 +30,16 @@ export function ToyzumiCover({ lang }: { lang: Lang }) {
           className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
         />
       </div>
-      <div className="flex items-center justify-between gap-4 px-5 py-4 text-sm text-[#bec9dd]">
+      <div className="flex items-center gap-4 px-5 py-4 text-sm text-[#bec9dd]">
+        <ArrowUpRight
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 text-[#c6f36b]"
+        />
         <span>
           {en
             ? "Product catalogue · project screenshot"
             : "Termékkatalógus · saját projekt képernyőképe"}
         </span>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="h-5 w-5 shrink-0 text-[#c6f36b]"
-        />
       </div>
     </Link>
   );

@@ -166,8 +166,8 @@ export function getLocalDemos(lang: Lang): LocalDemo[] {
             "Elfogadás után egyszeri, külön anyagkiadás",
           ],
       reminder: en
-        ? "The sample needs 12 sockets but only 8 are in stock. The missing 4 are flagged during calculation. Saving does not reduce or reserve stock; issuing requires sufficient stock."
-        : "A mintamunkához 12 konnektor kell, de csak 8 van készleten. A hiányzó 4 darabot már a kalkulációnál jelzi. A mentés nem csökkenti és nem foglalja a készletet; kiadáshoz elegendő anyagnak kell rendelkezésre állnia.",
+        ? "The sample needs 12 sockets but only 8 are in stock. The missing 4 are flagged during calculation. Saving does not reduce or reserve stock. Issuing requires sufficient stock."
+        : "A mintamunkához 12 konnektor kell, de csak 8 van készleten. A hiányzó 4 darabot már a kalkulációnál jelzi. A mentés nem csökkenti és nem foglalja a készletet. Kiadáshoz elegendő anyagnak kell rendelkezésre állnia.",
       accent: "#315de4",
     },
     {
@@ -191,13 +191,13 @@ export function getLocalDemos(lang: Lang): LocalDemo[] {
         : "Rögzítsd az iratot, ellenőrizd a felismert mezőket, majd küldd végig a kétlépcsős jóváhagyáson. Az eredeti fájl, a kereshető adatlap és a döntések története együtt marad.",
       features: en
         ? [
-            "Phone upload via a short-lived QR link; photos and PDFs",
+            "Upload photos and PDFs from a phone via a short-lived QR link",
             "Local Hungarian/English OCR with human verification",
             "Review, approval and returns with a reason",
             "Document versions, change history and CSV/JSON exports",
           ]
         : [
-            "Telefonos feltöltés lejáró QR-linkkel; fotók és PDF-ek",
+            "Fotók és PDF-ek feltöltése telefonról, lejáró QR-linkkel",
             "Helyi magyar/angol OCR, emberi adatellenőrzéssel",
             "Ellenőrzés, jóváhagyás és indokolt visszaküldés",
             "Dokumentumverziók, változástörténet és CSV/JSON-export",

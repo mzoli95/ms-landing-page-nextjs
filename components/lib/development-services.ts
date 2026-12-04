@@ -114,8 +114,8 @@ export function getDevelopmentServices(lang: Lang) {
         ? "Personal sites, company websites, landing pages and custom web applications, with mobile layouts and clear content."
         : "Személyes és céges weboldalak, landing oldalak és egyedi webalkalmazások, mobilra tervezett felülettel és átlátható tartalommal.",
       intro: en
-        ? "We start with what visitors need to do: understand your offer, get in touch, browse a collection or complete a task. A small website can be enough; forms, user accounts and integrations are scoped around the actual need."
-        : "Abból indulunk ki, mit szeretnél lehetővé tenni a látogatóknak: megismerni az ajánlatodat, kapcsolatba lépni veled, böngészni egy gyűjteményt vagy elvégezni egy feladatot. Sokszor egy kisebb weboldal is elég; az űrlapokat, felhasználói fiókokat és rendszerkapcsolatokat a tényleges igényhez igazítjuk.",
+        ? "We start with what visitors need to do: understand your offer, get in touch, browse a collection or complete a task. A small website can be enough. Forms, user accounts and integrations are scoped around the actual need."
+        : "Abból indulunk ki, mit szeretnél lehetővé tenni a látogatóknak: megismerni az ajánlatodat, kapcsolatba lépni veled, böngészni egy gyűjteményt vagy elvégezni egy feladatot. Sokszor egy kisebb weboldal is elég. Az űrlapokat, felhasználói fiókokat és rendszerkapcsolatokat a tényleges igényhez igazítjuk.",
       examples: en
         ? [
             "A personal portfolio, club or company website",
@@ -143,8 +143,8 @@ export function getDevelopmentServices(lang: Lang) {
             "Ellenőrizzük a mobilnézetet, űrlapokat és keresési alapokat, majd átadom az oldalt.",
           ],
       scope: en
-        ? "A landing page starts at 99,000 HUF: one language, one responsive page with up to six sections, supplied content and one consolidated revision round. The starter website package is 149,000 HUF for up to four content pages. Custom applications and integrations require a separate quote; domain, hosting and paid services are separate."
-        : "Landing oldal 99 000 Ft-tól: egy nyelv, egy mobilbarát oldal legfeljebb hat szekcióval, hozott tartalommal és egy összevont módosítási körrel. A weboldal induló csomag 149 000 Ft-tól legfeljebb négy tartalmi oldalt jelent. Egyedi alkalmazás és integráció külön ajánlat alapján készül; a domain, tárhely és fizetős szolgáltatások külön tételek.",
+        ? "A landing page starts at 99,000 HUF: one language, one responsive page with up to six sections, supplied content and one consolidated revision round. The starter website package is 149,000 HUF for up to four content pages. Custom applications and integrations require a separate quote. Domain, hosting and paid services are separate."
+        : "Landing oldal 99 000 Ft-tól: egy nyelv, egy mobilbarát oldal legfeljebb hat szekcióval, hozott tartalommal és egy összevont módosítási körrel. A weboldal induló csomag 149 000 Ft-tól legfeljebb négy tartalmi oldalt jelent. Egyedi alkalmazás és integráció külön ajánlat alapján készül. A domain, tárhely és fizetős szolgáltatások külön tételek.",
       prepare: en
         ? "Your goal, audience, a few examples and any existing text or images. Mention required forms, logins or connections to other tools."
         : "A célod, célközönséged, néhány példa, valamint a meglévő szövegek és képek. Jelezd, ha űrlap, belépés vagy más rendszerrel való kapcsolat szükséges.",

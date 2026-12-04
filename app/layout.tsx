@@ -16,7 +16,7 @@ const baseMetadata: Metadata = {
     template: `%s – ${site.name}`,
   },
   description:
-    "Webfejlesztés és PC-segítség magánszemélyeknek és cégeknek. Személyesen Siófok és környéke, Somogy megye; távolabbi kiszállás egyeztetéssel, online országosan.",
+    "Webfejlesztés és PC-segítség Ságvár és Siófok térségében. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.",
   metadataBase: new URL(`${site.url}`),
   alternates: {
     canonical: "/",
@@ -53,7 +53,7 @@ const baseMetadata: Metadata = {
   openGraph: {
     title: `${site.name} – Egyedi fejlesztés és számítógépes segítség`,
     description:
-      "Siófok és környéke, Somogy megye; távolabbi kiszállás egyeztetéssel: webfejlesztés, programozás, automatizálás és számítógépes/PC segítség magánszemélyeknek és cégeknek.",
+      "Webfejlesztés, automatizálás és PC-szerviz Ságvár és Siófok térségében, online országszerte.",
     url: site.url,
     siteName: site.name,
     locale: "hu_HU",

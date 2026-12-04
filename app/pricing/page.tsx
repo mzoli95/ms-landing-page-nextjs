@@ -5,17 +5,11 @@ import { PricingGrid } from "@/components/site/PricingGrid";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
 
-const hungarianMetadata = {
-  ...pageMetadata(
-    "Árak",
-    "Egyedi szoftverfejlesztés, weboldalak és automatizálás induló díjai magánszemélyeknek és cégeknek. Kiegészítő távsegítség és alapellenőrzés 5 000 Ft-tól.",
-    "/pricing",
-  ),
-  alternates: { canonical: "/pricing" },
-  title: "Árak",
-  description:
-    "Egyedi szoftverfejlesztés, weboldalak és automatizálás induló díjai magánszemélyeknek és cégeknek. Kiegészítő távsegítség és alapellenőrzés 5 000 Ft-tól.",
-};
+const hungarianMetadata = pageMetadata(
+  "Árlista – PC-szerviz, weboldalak és fejlesztés",
+  "PC-szerviz, kiszállás, távsegítség, egyedi szoftver és automatizálás díjai. Távsegítség országszerte 5 000 Ft az első 30 percre.",
+  "/pricing",
+);
 
 export default async function PricingPage({
   searchParams,
@@ -29,17 +23,10 @@ export default async function PricingPage({
   return (
     <Section
       heading="h1"
+      tone="slate"
       eyebrow={t.pricingPage.eyebrow}
-      title={
-        lang === "en"
-          ? "Starting fees, with a clear scope"
-          : "Induló díjak, meghatározott tartalommal"
-      }
-      description={
-        lang === "en"
-          ? "Custom development, websites and automation, from small tasks to ongoing support. PC and device support fees are listed below."
-          : "Egyedi fejlesztés, weboldalak és automatizálás, kisebb feladattól a folyamatos támogatásig. A PC-szerviz, eszközbeállítás és távsegítség díjait is megtalálod."
-      }
+      title={lang === "en" ? "Service prices" : "Árlista"}
+      className="!pt-9 sm:!pt-12"
     >
       <PricingGrid
         lang={lang}

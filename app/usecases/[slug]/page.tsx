@@ -6,6 +6,8 @@ import { pageMetadata } from "@/components/lib/metadata";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { site } from "@/components/lib/site";
+import { EditorialImage } from "@/components/ui/EditorialImage";
+import { getCaseScreen } from "@/components/lib/page-visuals";
 
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
         item.title,
         item.summary,
         `/usecases/${slug}`,
-        undefined,
+        getCaseScreen(slug)?.src,
         lang,
       )
     : {};
@@ -28,6 +30,7 @@ export default async function CasePage({ params }: Props) {
   const en = lang === "en";
   const item = getCases(lang).find((item) => item.slug === slug);
   if (!item) notFound();
+  const screen = getCaseScreen(slug);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -61,6 +64,11 @@ export default async function CasePage({ params }: Props) {
         eyebrow={item.category}
         title={item.title}
         description={item.summary}
+        visual={
+          screen ? (
+            <EditorialImage src={screen.src} alt={screen[lang]} fit="contain" />
+          ) : undefined
+        }
       >
         <div className="grid items-start gap-10 lg:grid-cols-[1.4fr_0.8fr]">
           <article className="space-y-10">
@@ -114,7 +122,7 @@ export default async function CasePage({ params }: Props) {
             </div>
           </article>
           <aside className="rounded-3xl bg-[#10192b] p-7 sm:p-9">
-            <p className="text-[10px] font-bold tracking-widest text-[#c6f36b] uppercase">
+            <p className="text-xs font-bold tracking-wide text-blue-200 uppercase">
               {en ? "Connected project" : "Kapcsolódó saját projekt"}
             </p>
             <h2 className="mt-5 text-3xl font-semibold text-white">
@@ -125,9 +133,9 @@ export default async function CasePage({ params }: Props) {
             </p>
             <Link
               href={item.href}
-              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#c6f36b] px-5 py-3 text-sm font-bold text-[#111827]"
+              className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-blue-300 px-5 py-3 text-sm font-bold text-blue-950 hover:bg-blue-200"
             >
-              {en ? "Explore the project →" : "Megnézem a projektet →"}
+              {en ? "Explore the project" : "Megnézem a projektet"}
             </Link>
             <p className="mt-6 text-xs leading-6 text-[#94a3b8]">
               {en

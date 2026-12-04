@@ -2,6 +2,8 @@ import { getLangFromCookies } from "@/components/lib/i18n";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { getDictionary } from "@/components/lib/dictionary";
+import { EditorialImage } from "@/components/ui/EditorialImage";
+import { editorial } from "@/components/lib/page-visuals";
 
 export default async function NotFound() {
   const lang = await getLangFromCookies();
@@ -27,6 +29,10 @@ export default async function NotFound() {
               {content.contact}
             </Button>
           </div>
+          <EditorialImage
+            src={editorial.contact}
+            className="mx-auto mt-8 aspect-[2/1] max-w-sm"
+          />
         </div>
       </Container>
     </section>

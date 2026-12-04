@@ -6,6 +6,7 @@ import { getLocalDemos } from "@/components/lib/local-demos";
 import { getProjectExample } from "@/components/lib/project-examples";
 import type { Lang } from "@/components/lib/i18n";
 import styles from "./ProjectArchive.module.css";
+import { ProjectPreviewStrip } from "./ProjectPreviewStrip";
 
 export function ProjectGrid({
   lang,
@@ -36,6 +37,13 @@ export function ProjectGrid({
             ? "/portfolio/molnar-diagnostic/01-assessment.png"
             : "/portfolio/toyzumi/02-products.png",
       featured: false,
+      gallery:
+        p.slug === "molnar-diagnostic"
+          ? [
+              "/portfolio/molnar-diagnostic/01-assessment.png",
+              "/portfolio/molnar-diagnostic/02-hardware.png",
+            ]
+          : [],
     }));
   const demos = includeDemos
     ? getLocalDemos(lang).map((d) => ({
@@ -45,6 +53,24 @@ export function ProjectGrid({
         status: en ? "Working local demo" : "Kipróbálható helyi demó",
         href: `/portfolio/demok#${d.id}`,
         image: d.previewImage,
+        gallery: [
+          d.coverImage ?? `/images/demos/${d.id}-landing.jpg`,
+          d.previewImage,
+          `/images/demos/${d.imagePrefix ?? d.id}-${
+            (
+              {
+                "pet-grooming": "admin",
+                "hair-studio": "booking",
+                "beauty-studio": "admin",
+                "auto-workshop": "admin",
+                "trade-estimator": "quote",
+                "document-management": "approval",
+                "roadside-rescue": "provider",
+                "warehouse-desktop": "scanner",
+              } as const
+            )[d.id]
+          }.jpg`,
+        ],
         featured: [
           "roadside-rescue",
           "document-management",
@@ -85,7 +111,12 @@ export function ProjectGrid({
               </div>
               <div className={styles.heading}>
                 <p className={styles.category}>{project.category}</p>
-                <h3 className={styles.title}>{project.name}</h3>
+                <h3 className={styles.title}>
+                  <span className={styles.arrow} aria-hidden="true">
+                    <ArrowUpRight size={17} />
+                  </span>
+                  <span>{project.name}</span>
+                </h3>
               </div>
               <p className={styles.description}>
                 {getProjectExample(project.id, lang).solution}
@@ -94,10 +125,17 @@ export function ProjectGrid({
                 <span aria-hidden="true" className={styles.statusDot} />
                 {project.status}
               </div>
-              <span className={styles.arrow} aria-hidden="true">
-                <ArrowUpRight size={17} />
-              </span>
             </Link>
+            {project.gallery.length > 0 && (
+              <ProjectPreviewStrip
+                images={project.gallery}
+                label={
+                  en
+                    ? `${project.name} · Open screenshot`
+                    : `${project.name} · Képernyőkép megnyitása`
+                }
+              />
+            )}
           </article>
         ))}
       </div>
@@ -165,10 +203,10 @@ export function ProjectGrid({
               </dl>
               <Link
                 href={project.href}
-                className="mt-7 inline-flex min-h-11 items-center justify-between gap-3 border-t border-slate-200 pt-4 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300"
+                className="mt-7 inline-flex min-h-11 items-center gap-3 border-t border-slate-200 pt-4 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300"
               >
-                {en ? "See how it works" : "Megnézem, hogyan működik"}
                 <ArrowUpRight size={19} aria-hidden="true" />
+                {en ? "See how it works" : "Megnézem, hogyan működik"}
               </Link>
             </div>
           </article>

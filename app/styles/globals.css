@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-blue-50: #f0f5f7;
+  --color-blue-100: #e1edf2;
+  --color-blue-200: #c1d8e5;
+  --color-blue-300: #a9c5d5;
+  --color-blue-400: #7fa8bd;
+  --color-blue-500: #5d849b;
+  --color-blue-600: #446e86;
+  --color-blue-700: #355a72;
+  --color-blue-800: #29495e;
+  --color-blue-900: #20394a;
+  --color-blue-950: #132635;
+}
+
 :root {
   color-scheme: light;
   --app-bg: #fafbf9;
@@ -15,7 +29,11 @@
   --border-1: #dde3e9;
   --brand-1: #0f172a;
   --brand-1-hover: #1e293b;
-  --brand-2: #1d4ed8;
+  --brand-2: #355a72;
+  --page-wash-cool: #e4eef2;
+  --page-wash-slate: #edf1f3;
+  --page-wash-warm: #f2ebe1;
+  --footer-surface: #e7eef1;
 }
 
 .dark {
@@ -32,7 +50,15 @@
   --border-1: #334155;
   --brand-1: #1e293b;
   --brand-1-hover: #334155;
-  --brand-2: #3b82f6;
+  --brand-2: #a9c5d5;
+  --page-wash-cool: #112633;
+  --page-wash-slate: #111d2a;
+  --page-wash-warm: #211f23;
+  --footer-surface: #101f2a;
+}
+
+.site-footer {
+  background: linear-gradient(180deg, var(--app-bg), var(--footer-surface));
 }
 
 .project-status {
@@ -128,6 +154,10 @@ html {
   color: var(--text-inverse);
 }
 
+.dark .primary-action {
+  color: #132635;
+}
+
 .border-slate-200,
 .border-slate-300,
 .border-slate-700,
@@ -211,7 +241,7 @@ body {
   left: 12px;
   z-index: 200;
   padding: 12px 20px;
-  background: #1d4ed8;
+  background: #355a72;
   color: white;
   border-radius: 12px;
   transform: translateY(-160%);
@@ -220,7 +250,7 @@ body {
   transform: translateY(0);
 }
 :focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--brand-2);
   outline-offset: 4px;
 }
 /* Content is also readable without JavaScript. */

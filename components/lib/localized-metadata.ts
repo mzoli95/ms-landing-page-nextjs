@@ -3,9 +3,21 @@ import { getLangFromCookies } from "./i18n";
 import { pageMetadata } from "./metadata";
 
 const english: Record<string, [string, string]> = {
+  "/services/ai-automatizalas": [
+    "AI, automation and integrations",
+    "Excel automation, document processing, integrations and source-grounded document assistants for businesses.",
+  ],
+  "/services/fejlesztes": [
+    "Websites and custom software",
+    "Websites, online shops and custom business applications in the Ságvár and Siófok area and remotely across Hungary.",
+  ],
+  "/gyik": [
+    "Frequently asked questions",
+    "Answers about pricing, on-site visits, software development and monthly IT support.",
+  ],
   "/": [
-    "Websites, custom apps, PC repairs",
-    "Desktop apps and simpler Excel tasks. PC repairs, speed-ups and builds. For businesses and individuals, around Siófok and online.",
+    "IT support, web development and automation in Siófok",
+    "PC repairs, software development and automation in Ságvár and Siófok. Visits from HUF 4,900 and nationwide remote support at HUF 5,000 for the first 30 minutes.",
   ],
   "/about": [
     "About me",
@@ -37,11 +49,11 @@ const english: Record<string, [string, string]> = {
   ],
   "/services/pc-hardver": [
     "PC builds, upgrades and diagnostics around Siófok",
-    "PC building, RAM and SSD upgrades, diagnostics and remote support. On-site around Siófok and in Somogy county; further afield by arrangement. Basic checks from HUF 5,000.",
+    "PC building, RAM and SSD upgrades, and diagnostics in Ságvár and Siófok. On-site within 60 km of Siófok by road. Remote support at HUF 5,000 for the first 30 minutes.",
   ],
   "/siofok-informatika": [
     "IT support and software development around Siófok",
-    "Local custom development, websites, automation, databases and PC, printer and network support. Siófok area and Somogy county; remote help across Hungary.",
+    "Software development, automation and PC support in the Ságvár and Siófok area. On-site within 60 km of Siófok by road and remote support across Hungary.",
   ],
   "/usecases": [
     "Common problems and practical solutions",

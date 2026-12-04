@@ -72,8 +72,8 @@ export function PortfolioPreview({ lang }: { lang: Lang }) {
             href="/portfolio"
             className="inline-flex min-h-11 shrink-0 items-center gap-3 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300"
           >
-            {en ? "Full portfolio" : "Teljes portfólió"}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            {en ? "Full portfolio" : "Teljes portfólió"}
           </Link>
         </div>
         <div className="mt-9 grid gap-6 lg:grid-cols-3">
@@ -147,8 +147,8 @@ export function PortfolioPreview({ lang }: { lang: Lang }) {
                       rel={live ? "noopener noreferrer" : undefined}
                       className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
                     >
-                      {label}
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                      {label}
                       {live && (
                         <span className="sr-only">
                           {en ? "(new tab)" : "(új fül)"}

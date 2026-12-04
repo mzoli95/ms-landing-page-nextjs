@@ -58,15 +58,15 @@ export default async function LocalDemosPage() {
                 href={`#${demo.id}`}
                 className="inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-5 py-2 text-sm font-semibold text-[#f6f8fd] transition hover:bg-white/10"
               >
+                <ArrowRight aria-hidden="true" className="mr-2 h-4 w-4" />
                 {demo.sector}
-                <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
               </a>
             ))}
           </div>
           <p className="mt-7 max-w-3xl text-sm leading-7 text-[#bec9dd]">
             {en
               ? "Screenshot walkthroughs of local demo apps, with fictional businesses, addresses and customers. These are not live customer websites. Request a walkthrough to see the full process in action."
-              : "Helyben futó demóalkalmazások képes bemutatói, kitalált vállalkozásokkal, címekkel és ügyfelekkel. A teljes folyamatot egyeztetett bemutatón tudod kipróbálni; ezek még nem éles ügyféloldalak."}
+              : "Helyben futó demóalkalmazások képes bemutatói, kitalált vállalkozásokkal, címekkel és ügyfelekkel. A teljes folyamatot egyeztetett bemutatón tudod kipróbálni. Ezek még nem éles ügyféloldalak."}
           </p>
         </Container>
       </section>
@@ -195,45 +195,45 @@ export default async function LocalDemosPage() {
                   demo.id !== "document-management" && (
                     <p className="mt-3 text-xs leading-6 text-slate-500">
                       {en
-                        ? "Emails are stored as local previews in this demo. Actual delivery can be enabled through SMTP; optional reminders require the guest's consent."
-                        : "Az e-mailek ebben a demóban helyi előnézetként készülnek el. Valódi küldés SMTP-vel állítható be; a kérhető emlékeztetőkhöz a vendég hozzájárulása kell."}
+                        ? "Emails are stored as local previews in this demo. Actual delivery can be enabled through SMTP. Optional reminders require the guest's consent."
+                        : "Az e-mailek ebben a demóban helyi előnézetként készülnek el. Valódi küldés SMTP-vel állítható be. A kérhető emlékeztetőkhöz a vendég hozzájárulása kell."}
                     </p>
                   )}
               </div>
               {demo.id === "warehouse-desktop" && (
                 <p className="mt-4 text-xs leading-6 text-slate-500">
                   {en
-                    ? "Windows desktop demo with fictional stock. External sources are read only; imports create local copies, not live synchronisation. Designed for one operator. Barcode readers must use keyboard (HID) mode."
-                    : "Windows asztali demó fiktív készlettel. A külső forrást csak olvassa; az import helyi másolatot készít, nem élő szinkronizáció. Egy kezelőre tervezett minta. A vonalkódolvasó billentyűzetként, HID módban használható."}
+                    ? "Windows desktop demo with fictional stock. External sources are read only. Imports create local copies, not live synchronisation. Designed for one operator. Barcode readers must use keyboard (HID) mode."
+                    : "Windows asztali demó fiktív készlettel. A külső forrást csak olvassa. Az import helyi másolatot készít, nem élő szinkronizáció. Egy kezelőre tervezett minta. A vonalkódolvasó billentyűzetként, HID módban használható."}
                 </p>
               )}
               {demo.id === "document-management" && (
                 <p className="mt-4 text-xs leading-6 text-slate-500">
                   {en
-                    ? "Fictional sample documents. Recognised fields require human checking. Approval is an internal workflow, not an electronic signature. Deadline alerts appear in the app; automatic email delivery is not included."
-                    : "Fiktív mintairatok. A felismert mezőket ember ellenőrzi. A jóváhagyás belső munkafolyamat, nem elektronikus aláírás. A határidőjelzés a felületen látható; automatikus e-mail-küldés nincs bekötve."}
+                    ? "Fictional sample documents. Recognised fields require human checking. Approval is an internal workflow, not an electronic signature. Deadline alerts appear in the app. Automatic email delivery is not included."
+                    : "Fiktív mintairatok. A felismert mezőket ember ellenőrzi. A jóváhagyás belső munkafolyamat, nem elektronikus aláírás. A határidőjelzés a felületen látható. Automatikus e-mail-küldés nincs bekötve."}
                 </p>
               )}
               {demo.id === "roadside-rescue" && (
                 <p className="mt-4 text-xs leading-6 text-slate-500">
                   {en
-                    ? "Fictional providers and prices; no real rescue alerts or payments. Distances are estimates, not live road routing. Chat works while the app is open; background push is not connected. Google Maps requires internet."
-                    : "Fiktív szolgáltatók és mintaárak, valódi mentőriasztás és fizetés nélkül. A távolság becslés, nem élő közúti útvonal. A chat nyitott alkalmazásban működik; háttérbeli push nincs bekötve. A Google-térkép internetet igényel."}
+                    ? "Fictional providers and prices, with no real rescue alerts or payments. Distances are estimates, not live road routing. Chat works while the app is open. Background push is not connected. Google Maps requires internet."
+                    : "Fiktív szolgáltatók és mintaárak, valódi mentőriasztás és fizetés nélkül. A távolság becslés, nem élő közúti útvonal. A chat nyitott alkalmazásban működik. Háttérbeli push nincs bekötve. A Google-térkép internetet igényel."}
                 </p>
               )}
               {demo.id === "trade-estimator" && (
                 <p className="mt-4 text-xs leading-6 text-slate-500">
                   {en
-                    ? "Fictional sample prices. Supplier links are references; prices are updated manually. PDF uses the browser print dialog. Estimates are not invoices. The app runs locally; this page presents its workflow."
-                    : "Kitalált mintaárak. A beszállítói link referencia, az árak kézzel frissíthetők. PDF a böngésző nyomtatási ablakából készíthető. Az ajánlat nem számla. Az alkalmazás helyben fut; itt a munkafolyamatát mutatom be."}
+                    ? "Fictional sample prices. Supplier links are references. Prices are updated manually. PDF uses the browser print dialog. Estimates are not invoices. The app runs locally. This page presents its workflow."
+                    : "Kitalált mintaárak. A beszállítói link referencia, az árak kézzel frissíthetők. PDF a böngésző nyomtatási ablakából készíthető. Az ajánlat nem számla. Az alkalmazás helyben fut. Itt a munkafolyamatát mutatom be."}
                 </p>
               )}
               <Link
                 href="/contact?topic=development"
                 className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300"
               >
-                {en ? "Request a walkthrough" : "Bemutatót kérek"}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                {en ? "Request a walkthrough" : "Bemutatót kérek"}
               </Link>
             </div>
             <LocalDemoScreens
@@ -263,15 +263,15 @@ export default async function LocalDemosPage() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-sm leading-7 text-slate-600">
             {en
-              ? "The demos use sample data and fictional test addresses. External maps need internet access. Screenshots keep the original Hungarian interface; captions follow your selected language."
-              : "A demók mintaadatokat és kitalált tesztcímeket használnak. A külső térképhez internet kell. A képernyőképek magyar felületet mutatnak; a leírások a kiválasztott nyelven olvashatók."}
+              ? "The demos use sample data and fictional test addresses. External maps need internet access. Screenshots keep the original Hungarian interface. Captions follow your selected language."
+              : "A demók mintaadatokat és kitalált tesztcímeket használnak. A külső térképhez internet kell. A képernyőképek magyar felületet mutatnak. A leírások a kiválasztott nyelven olvashatók."}
           </p>
           <Link
             href="/contact?topic=development"
             className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-xl bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
           >
-            {en ? "Let's discuss my business" : "Beszéljünk a vállalkozásomról"}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            {en ? "Let's discuss my business" : "Beszéljünk a vállalkozásomról"}
           </Link>
         </div>
       </Section>

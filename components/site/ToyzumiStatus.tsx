@@ -61,8 +61,8 @@ export function ToyzumiStatus({ lang }: { lang: Lang }) {
           </h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
             {en
-              ? "Inventory, procurement suggestions, order handling, support and campaigns are documented in the version 1.1.5 screenshots and technical review. Admin and personal account workflows require the appropriate access; they are not all part of the public demo."
-              : "A készletkezelést, beszerzési javaslatokat, rendeléskezelést, ügyfélszolgálatot és kampányokat az 1.1.5-ös képernyőképek és a technikai áttekintés dokumentálja. Az admin- és személyes fiókfolyamatok megfelelő hozzáférést igényelnek; nem mind részei a nyilvános demónak."}
+              ? "Inventory, procurement suggestions, order handling, support and campaigns are documented in the version 1.1.5 screenshots and technical review. Admin and personal account workflows require the appropriate access. They are not all part of the public demo."
+              : "A készletkezelést, beszerzési javaslatokat, rendeléskezelést, ügyfélszolgálatot és kampányokat az 1.1.5-ös képernyőképek és a technikai áttekintés dokumentálja. Az admin- és személyes fiókfolyamatok megfelelő hozzáférést igényelnek. Nem mind részei a nyilvános demónak."}
           </p>
         </div>
         <div className="rounded-2xl border border-amber-200 bg-white p-6">

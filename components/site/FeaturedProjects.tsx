@@ -8,6 +8,7 @@ import { ToyzumiDemo } from "./ToyzumiDemo";
 import { PortfolioScreenshotSlot } from "./PortfolioScreenshotSlot";
 import { getProjectExample } from "@/components/lib/project-examples";
 import { ProjectEngineering } from "./ProjectEngineering";
+import { ProjectPreviewStrip } from "./ProjectPreviewStrip";
 import styles from "./PortfolioShowcase.module.css";
 
 export function FeaturedProjects({ lang }: { lang: Lang }) {
@@ -25,6 +26,14 @@ export function FeaturedProjects({ lang }: { lang: Lang }) {
       category: menutivo.category,
       status: menutivo.status,
       image: "/portfolio/menutivo/03-kitchen-board.png",
+      supporting: [
+        "/portfolio/menutivo/01-discover-v2.png",
+        "/portfolio/menutivo/02-table-order.png",
+        "/portfolio/menutivo/03-kitchen-board.png",
+      ],
+      captions: en
+        ? ["Restaurant discovery", "Table order", "Kitchen board"]
+        : ["Étteremkereső", "Asztali rendelés", "Konyhai rendelések"],
       screen: en ? "Kitchen order board" : "Konyhai rendeléskezelő",
       stack: menutivo.stack,
       href: "/portfolio/menutivo",
@@ -38,6 +47,14 @@ export function FeaturedProjects({ lang }: { lang: Lang }) {
       category: grooming.sector,
       status: localStatus,
       image: grooming.previewImage,
+      supporting: [
+        "/images/demos/pet-grooming-landing.jpg",
+        grooming.previewImage,
+        "/images/demos/pet-grooming-admin.jpg",
+      ],
+      captions: en
+        ? ["Homepage", "Booking form", "Admin view"]
+        : ["Kezdőlap", "Időpontfoglalás", "Kezelőfelület"],
       screen: en ? "Appointment booking" : "Időpontfoglalás",
       stack: ["React", "TypeScript", "Node.js", "SQLite"],
       href: `/portfolio/demok#${grooming.id}`,
@@ -116,6 +133,15 @@ export function FeaturedProjects({ lang }: { lang: Lang }) {
                     />
                   </div>
                 </div>
+                <ProjectPreviewStrip
+                  images={project.supporting}
+                  captions={project.captions}
+                  label={
+                    en
+                      ? `${project.name} · Open screenshot`
+                      : `${project.name} · Képernyőkép megnyitása`
+                  }
+                />
                 <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>{project.name}</h3>
                   <p className={styles.cardDescription}>
@@ -134,18 +160,18 @@ export function FeaturedProjects({ lang }: { lang: Lang }) {
                 </div>
                 <details className={styles.engineering}>
                   <summary>
+                    <Plus size={16} aria-hidden="true" />
                     {en
                       ? "Behind the implementation"
                       : "A megvalósítás részletei"}
-                    <Plus size={16} aria-hidden="true" />
                   </summary>
                   <ProjectEngineering id={project.id} lang={lang} compact />
                 </details>
                 <Link href={project.href} className={styles.cardAction}>
+                  <ArrowRight size={17} aria-hidden="true" />
                   {en
                     ? "Screenshots and project walkthrough"
                     : "Képek és projektbemutató"}
-                  <ArrowRight size={17} aria-hidden="true" />
                 </Link>
               </article>
             ))}

@@ -1,0 +1,48 @@
+.section[data-tone="cool"] {
+  background: linear-gradient(
+    180deg,
+    var(--page-wash-cool),
+    var(--app-bg) min(37rem, 75vw)
+  );
+}
+
+.section[data-tone="slate"] {
+  background: linear-gradient(
+    180deg,
+    var(--page-wash-slate),
+    var(--app-bg) 34rem
+  );
+}
+
+.section[data-tone="warm"] {
+  background: linear-gradient(
+    180deg,
+    var(--page-wash-warm),
+    var(--app-bg) 37rem
+  );
+}
+
+.section[data-tone="band"] {
+  background: linear-gradient(
+    180deg,
+    var(--app-bg),
+    var(--page-wash-cool) 8rem,
+    var(--page-wash-cool) calc(100% - 8rem),
+    var(--app-bg)
+  );
+}
+
+.pageTitle {
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.pageEyebrow::before {
+  display: inline-block;
+  width: 1.125rem;
+  height: 2px;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+  background: var(--brand-2);
+  content: "";
+}

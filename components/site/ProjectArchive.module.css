@@ -65,7 +65,6 @@
   grid-column: 2;
   grid-row: 1;
   min-width: 0;
-  padding-right: 28px;
 }
 
 .category {
@@ -78,6 +77,9 @@
 }
 
 .title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
   margin-top: 6px;
   color: var(--text-1);
   font-size: 17px;
@@ -113,23 +115,16 @@
 }
 
 .arrow {
-  position: absolute;
-  top: 23px;
-  right: 0;
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border-radius: 50%;
+  display: inline-flex;
+  align-self: flex-start;
+  flex-shrink: 0;
+  margin-top: 2px;
   color: var(--text-3);
-  transition:
-    color 180ms,
-    background-color 180ms;
+  transition: color 180ms;
 }
 
 .link:hover .arrow,
 .link:focus-visible .arrow {
-  background: color-mix(in srgb, var(--archive-accent) 12%, transparent);
   color: var(--archive-accent);
 }
 
@@ -156,10 +151,6 @@
   .description,
   .status {
     grid-column: 2;
-  }
-
-  .arrow {
-    top: 27px;
   }
 }
 

@@ -104,7 +104,7 @@ export function getServiceSearch(
         ? "Printer, Wi-Fi and device setup in Siófok"
         : "Nyomtató-, Wi-Fi- és eszközbeállítás Siófokon",
       description: en
-        ? "Help setting up printers, scanners, Wi-Fi and other devices. Troubleshooting around Siófok and in Somogy county; visits further afield by arrangement."
+        ? "Help setting up printers, scanners, Wi-Fi and other devices. Troubleshooting around Siófok and in Somogy county. Visits further afield by arrangement."
         : "Nyomtató, szkenner, Wi-Fi és elektronikai eszközök beállítása, hibafeltárása Siófokon és Somogy megyében. Távolabbi kiszállás előzetes egyeztetéssel.",
       faq: en
         ? [
@@ -124,7 +124,7 @@ export function getServiceSearch(
             ],
             [
               "Az eszközbeállítás elektronikai alkatrészjavítást is jelent?",
-              "Ez a szolgáltatás elsősorban beállítás és hibafeltárás. Ha speciális alkatrészjavítás szükséges, azt a felmérés után külön megbeszéljük; nem kezeljük egyszerű beállításként.",
+              "Ez a szolgáltatás elsősorban beállítás és hibafeltárás. Ha speciális alkatrészjavítás szükséges, azt a felmérés után külön megbeszéljük. Nem kezeljük egyszerű beállításként.",
             ],
           ],
     },
@@ -191,7 +191,7 @@ export function getServiceSearch(
         ? "Custom dashboards, statistics and business reports"
         : "Egyedi kimutatások, statisztikák és dashboardok",
       description: en
-        ? "Turn revenue, cost, inventory and operational data into clear reports and dashboards. Agreed metrics, filters and comparisons; remote development across Hungary."
+        ? "Turn revenue, cost, inventory and operational data into clear reports and dashboards. Agreed metrics, filters and comparisons. Remote development across Hungary."
         : "Bevétel, költség, készlet és működési adatok érthető kimutatásokban. Egyedi riportok, dashboardok, szűrők és összehasonlítások, országosan online.",
       faq: en
         ? [

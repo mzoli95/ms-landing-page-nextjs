@@ -21,8 +21,8 @@ export function ProjectScreens({ slug, lang }: { slug: string; lang: Lang }) {
       </p>
       <p className="mt-2 text-xs leading-6 text-slate-500">
         {en
-          ? "The original application screenshots retain the language of the captured interface; their captions are translated."
-          : "Az alkalmazásképek az eredeti felület nyelvét őrzik; a képaláírások a kiválasztott nyelven olvashatók."}
+          ? "The original application screenshots retain the language of the captured interface. Their captions are translated."
+          : "Az alkalmazásképek az eredeti felület nyelvét őrzik. A képaláírások a kiválasztott nyelven olvashatók."}
       </p>
       <div className="mt-7 grid items-start gap-6 lg:grid-cols-2">
         <PortfolioScreenshotSlot
@@ -45,7 +45,7 @@ export function ProjectScreens({ slug, lang }: { slug: string; lang: Lang }) {
                 : "Keresés, kategóriaszűrés és étteremkártyák egy felületen."
               : en
                 ? "Findings are linked to their evidence and distinguished from unavailable readings."
-                : "A megállapításokhoz bizonyíték tartozik; a nem értékelhető adatok külön jelölést kapnak."
+                : "A megállapításokhoz bizonyíték tartozik. A nem értékelhető adatok külön jelölést kapnak."
           }
           fit={menutivo ? "cover" : "contain"}
           objectPosition="top"

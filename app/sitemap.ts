@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/usecases/idopontfoglalas",
     "/usecases/helyszini-arkalkulacio",
     "/services",
+    "/services/ai-automatizalas",
+    "/services/fejlesztes",
     "/services/pc-hardver",
     "/services/webfejlesztes",
     "/services/pc-epites",
@@ -30,8 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/statisztikak-kimutatasok",
     "/siofok-informatika",
     "/pricing",
+    "/gyik",
     "/about",
     "/contact",
+    "/impresszum",
+    "/adatkezeles",
   ];
 
   return routes.map((path) => ({

@@ -1,3 +1,4 @@
+import { supportPricing } from "@/components/lib/support-pricing";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { pageMetadata } from "@/components/lib/metadata";
@@ -6,16 +7,20 @@ import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { site } from "@/components/lib/site";
+import { EditorialImage } from "@/components/ui/EditorialImage";
+import { editorial } from "@/components/lib/page-visuals";
+
+const description =
+  "PC-szerviz, webfejlesztés és automatizálás Ságvár és Siófok térségében. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.";
 
 const hungarianMetadata: Metadata = {
   ...pageMetadata(
     "Informatikai segítség és programozó Siófok környékén",
-    "Webfejlesztés, egyedi szoftver, adatbázis, automatizálás, PC-, nyomtató- és hálózati segítség elsősorban Siófokon és környékén, valamint Somogy megyében. Távolabbi kiszállás előzetes egyeztetéssel, online segítség országosan.",
+    description,
     "/siofok-informatika",
   ),
   title: "Informatikai segítség és programozó Siófok környékén",
-  description:
-    "Webfejlesztés, egyedi szoftver, adatbázis, automatizálás, PC-, nyomtató- és hálózati segítség elsősorban Siófokon és környékén, valamint Somogy megyében. Távolabbi kiszállás előzetes egyeztetéssel, online segítség országosan.",
+  description,
   alternates: { canonical: "/siofok-informatika" },
   keywords: [
     "programozó Siófok",
@@ -28,8 +33,7 @@ const hungarianMetadata: Metadata = {
   ],
   openGraph: {
     title: "Informatikai és fejlesztési segítség Siófok környékén",
-    description:
-      "Személyes segítség Siófokon és környékén, Somogy megyében. Távolabbi kiszállás egyeztetéssel, távsegítség és fejlesztés országosan.",
+    description,
     url: `${site.url}/siofok-informatika`,
     type: "website",
   },
@@ -71,9 +75,7 @@ const getFaqs = (en: boolean) => [
     en
       ? "Where is on-site help available?"
       : "Hol érhető el helyszíni segítség?",
-    en
-      ? "In-person help is primarily available in Siófok and the surrounding area, and across Somogy county. Visits further afield can be arranged in advance. Remote help and development are available across Hungary."
-      : "Személyesen elsősorban Siófokon és környékén, valamint Somogy megyében segítek. Távolabbi kiszállás is kérhető előzetes egyeztetéssel. Távsegítség és fejlesztés országosan elérhető.",
+    supportPricing[en ? "en" : "hu"].coverage,
   ],
   [
     en
@@ -139,9 +141,7 @@ export default async function LocalItPage() {
       <Section
         heading="h1"
         eyebrow={
-          en
-            ? "Siófok area • Somogy county"
-            : "Siófok és környéke • Somogy megye"
+          en ? "Ságvár and the Siófok area" : "Ságvár és Siófok környéke"
         }
         title={
           en
@@ -153,6 +153,7 @@ export default async function LocalItPage() {
             ? "On-site hardware help, software support and custom development in person or remotely, explained clearly and tailored to the actual problem."
             : "Hardveres segítség helyszínen, szoftveres támogatás és egyedi fejlesztés személyesen vagy távolról — érthetően, a tényleges problémához igazítva."
         }
+        visual={<EditorialImage src={editorial.business} />}
       >
         <div className="grid gap-5 md:grid-cols-2">
           {groups.map((group) => (
@@ -174,9 +175,7 @@ export default async function LocalItPage() {
               : "Helyi segítség Siófok környékén"}
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
-            {en
-              ? "On-site help is often useful for device setup and hardware problems. Many configuration, web, data and programming tasks can be handled remotely. I primarily visit Siófok and the surrounding area, and Somogy county. For locations further afield, we agree the place, time and travel fee in advance. Visits within 10 km of Siófok have a fixed travel fee; beyond that, an agreed per-kilometre fee applies."
-              : "Eszközbeállításnál és hardverhibánál gyakran a helyszíni segítség célszerű. Beállítási, webes, adatkezelési és programozási feladatok nagy része távolról is hatékonyan elvégezhető. Személyesen elsősorban Siófokon és környékén, valamint Somogy megyében segítek. Ha távolabb van szükséged segítségre, keress bátran: a helyszínt, időpontot és kiszállási díjat előre egyeztetjük. Siófok 10 km-es körzetében fix kiszállási díjjal, azon kívül előre egyeztetett kilométerdíjjal dolgozom."}
+            {supportPricing[lang].travel}
           </p>
           <Link
             href="/pricing"

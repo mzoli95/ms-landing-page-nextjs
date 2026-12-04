@@ -38,8 +38,8 @@ export function OfferExamples({
       </dl>
       <p className="mt-5 text-xs leading-6 text-slate-500">
         {en
-          ? "Indicative fixed project fees and estimated working hours for agreed formats and accessible code. Hours are not a delivery deadline or an hourly-rate calculation. We confirm scope, tax treatment and timing after reviewing a sample or the issue; same-day delivery depends on availability."
-          : "Irányadó fix projektdíjak és becsült munkaidők, egyeztetett formátumokra és hozzáférhető kódra. Az óraszám nem vállalási határidő és nem óradíjas elszámolás. Mintafájl vagy a hiba áttekintése után rögzítjük a tartalmat, adótartalmat és határidőt; az aznapi elkészítés kapacitásfüggő."}
+          ? "Indicative fixed project fees and estimated working hours for agreed formats and accessible code. Hours are not a delivery deadline or an hourly-rate calculation. We confirm scope, tax treatment and timing after reviewing a sample or the issue. Same-day delivery depends on availability."
+          : "Irányadó fix projektdíjak és becsült munkaidők, egyeztetett formátumokra és hozzáférhető kódra. Az óraszám nem vállalási határidő és nem óradíjas elszámolás. Mintafájl vagy a hiba áttekintése után rögzítjük a tartalmat, adótartalmat és határidőt. Az aznapi elkészítés kapacitásfüggő."}
       </p>
     </details>
   );

@@ -34,12 +34,12 @@ export function getServices(lang: Lang) {
             "Describe the symptom and device. We agree the fee before connecting.",
             "For remote help, you approve the connection and can follow the work on screen.",
             "We check the relevant settings and evidence, and fix a simple issue if it fits the session.",
-            "You receive a short explanation and the next steps; further work requires a separate agreement.",
+            "You receive a short explanation and the next steps. Further work requires a separate agreement.",
           ]
         : [
-            "Leírod a hibát és az eszköz típusát; kapcsolódás előtt egyeztetjük a díjat.",
+            "Leírod a hibát és az eszköz típusát. Kapcsolódás előtt egyeztetjük a díjat.",
             "Távsegítségnél te engedélyezed a kapcsolatot, és a képernyőn követheted a munkát.",
-            "Megnézzük a releváns beállításokat és adatokat; az időkeretbe férő egyszerű hibát javítjuk.",
+            "Megnézzük a releváns beállításokat és adatokat. Az időkeretbe férő egyszerű hibát javítjuk.",
             "Rövid magyarázatot és javaslatot kapsz. További munkát csak új egyeztetés után végzek.",
           ],
       scope: en
@@ -85,7 +85,7 @@ export function getServices(lang: Lang) {
             "Egyeztetjük a felhasználást, a keretet és a megtartható alkatrészeket.",
             "Ellenőrizzük a kompatibilitást, hűtést, tápellátást és bővíthetőséget.",
             "Összeszerelem az egyeztetett alkatrészeket, és rendezem a kábelezést.",
-            "Ellenőrzöm az indulást és az alap stabilitást; átadáskor átbeszéljük a további beállításokat.",
+            "Ellenőrzöm az indulást és az alap stabilitást. Átadáskor átbeszéljük a további beállításokat.",
           ],
       scope: en
         ? "From 12,000 HUF labour for a straightforward desktop build and basic tests. Parts, software licences, operating-system installation, data transfer, custom liquid cooling and complex rebuilds are separate items."
@@ -130,7 +130,7 @@ export function getServices(lang: Lang) {
             "Azonosítjuk a pontos típust és a lassulás vagy korlát okát.",
             "Ellenőrizzük a foglalatokat, kapacitást, tápellátást és kompatibilitást.",
             "Egyeztetjük az alkatrészt, és a munka előtt gondoskodunk az érintett adatok mentéséről.",
-            "Beépítem és ellenőrzöm az alkatrészt; a szükséges rendszerköltöztetést külön egyeztetjük.",
+            "Beépítem és ellenőrzöm az alkatrészt. A szükséges rendszerköltöztetést külön egyeztetjük.",
           ],
       scope: en
         ? "From 5,000 HUF labour for a straightforward RAM or SSD installation. Parts, cloning, data migration and difficult disassembly are quoted separately. Not every laptop has replaceable memory or storage."
@@ -173,13 +173,13 @@ export function getServices(lang: Lang) {
             "Send the model and a description or photo of the symptom.",
             "We agree whether an assessment is appropriate and its cost.",
             "Check connections, settings and reproducible faults.",
-            "You receive a proposed next step; component-level repairs require a separate assessment of feasibility.",
+            "You receive a proposed next step. Component-level repairs require a separate assessment of feasibility.",
           ]
         : [
             "Elküldöd a típust és a jelenség leírását vagy képét.",
             "Egyeztetjük, vállalható-e a vizsgálat, és mennyi a díja.",
             "Ellenőrizzük a csatlakozásokat, beállításokat és reprodukálható hibákat.",
-            "Javaslatot kapsz a folytatásra; az alkatrészszintű javítás vállalhatóságát külön kell tisztázni.",
+            "Javaslatot kapsz a folytatásra. Az alkatrészszintű javítás vállalhatóságát külön kell tisztázni.",
           ],
       scope: en
         ? "A simple, agreed initial check starts at 5,000 HUF for up to 30 minutes. This is not a blanket repair fee for every device. Parts, specialist repairs and travel are separate."

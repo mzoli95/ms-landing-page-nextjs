@@ -98,10 +98,12 @@ export function PortfolioScreenshotSlot({
           </button>
         ) : (
           <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-white p-6 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
-              <ImageIcon aria-hidden="true" className="h-6 w-6" />
+            <div className="flex items-center gap-2.5 text-sm font-bold text-slate-900">
+              <span className="shrink-0 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                <ImageIcon aria-hidden="true" className="h-6 w-6" />
+              </span>
+              <span>{label}</span>
             </div>
-            <div className="mt-4 text-sm font-bold text-slate-900">{label}</div>
             <div className="mt-1 text-xs text-slate-500">
               {lang === "en"
                 ? "This screenshot is currently unavailable."

@@ -1,8 +1,10 @@
+import { supportPricing } from "@/components/lib/support-pricing";
 import { getDictionary } from "@/components/lib/dictionary";
 import { Card } from "@/components/ui/Card";
+import { ChevronDown } from "lucide-react";
 import type { Lang } from "@/components/lib/i18n";
 
-export function FAQ({ lang = "hu" }: { lang?: Lang }) {
+export function getFaqGroups(lang: Lang) {
   const faqs =
     lang === "en"
       ? [
@@ -55,11 +57,11 @@ export function FAQ({ lang = "hu" }: { lang?: Lang }) {
     lang === "en"
       ? {
           q: "Where do you work?",
-          a: "In-person help is primarily available in Siófok and the surrounding area, and across Somogy county. Visits further afield can be arranged in advance. Remote help and development are available across Hungary.",
+          a: "I visit locations within 60 km of Siófok. Remote help and development are available across Hungary.",
         }
       : {
           q: "Hol érhetők el a szolgáltatások?",
-          a: "Személyesen elsősorban Siófokon és környékén, valamint Somogy megyében segítek. Távolabbi kiszállás is kérhető előzetes egyeztetéssel. Távsegítség és fejlesztés országosan elérhető.",
+          a: "Siófokon és 60 km-es körzetében vállalok kiszállást. A távsegítség és a fejlesztés országszerte elérhető.",
         },
   );
   faqs.unshift(
@@ -83,11 +85,11 @@ export function FAQ({ lang = "hu" }: { lang?: Lang }) {
     lang === "en"
       ? {
           q: "Can I contact you as an individual?",
-          a: "Yes. Personal ideas, hobby projects, PC builds, upgrades and device issues are welcome. Describe your request in everyday language; I will let you know what I can take on.",
+          a: "Yes. Personal ideas, hobby projects, PC builds, upgrades and device issues are welcome. Describe your request in everyday language. I will let you know what I can take on.",
         }
       : {
           q: "Magánszemélyként is megkereshetlek?",
-          a: "Igen. Saját ötlettel, hobbiprojekttel, PC-építéssel, bővítéssel és eszközhibával is. Írd le hétköznapi nyelven a kérésedet; visszajelzek, mit tudok vállalni.",
+          a: "Igen. Saját ötlettel, hobbiprojekttel, PC-építéssel, bővítéssel és eszközhibával is. Írd le hétköznapi nyelven a kérésedet. Visszajelzek, mit tudok vállalni.",
         },
   );
   faqs.unshift(
@@ -101,12 +103,106 @@ export function FAQ({ lang = "hu" }: { lang?: Lang }) {
           a: "Az első, legfeljebb 30 perces távsegítséget vagy alapellenőrzést. Egy egyszerű hiba megoldása beleférhet, de hosszabb javítás, alkatrész és kiszállás külön egyeztetést igényel.",
         },
   );
+  const [remote, individual, price, location, ...development] = faqs;
+  const en = lang === "en";
+  return [
+    {
+      id: "kezdes",
+      title: en ? "Getting started and pricing" : "Kezdés és árak",
+      items: [
+        individual,
+        price,
+        {
+          q: en
+            ? "What should I include in my first message?"
+            : "Mit írjak az első üzenetben?",
+          a: en
+            ? "Briefly describe the issue or goal, what you already use, and any deadline."
+            : "Írd le röviden a hibát vagy a célt, mit használsz most, és van-e határidőd.",
+        },
+      ],
+    },
+    {
+      id: "szerviz",
+      title: en ? "PC service and on-site visits" : "PC-szerviz és kiszállás",
+      items: [
+        location,
+        remote,
+        {
+          q: en
+            ? "How much does an on-site visit cost?"
+            : "Mennyibe kerül a kiszállás?",
+          a: supportPricing[lang].travel,
+        },
+      ],
+    },
+    {
+      id: "fejlesztes",
+      title: en ? "Websites, software and AI" : "Weboldal, fejlesztés és AI",
+      items: [
+        ...development,
+        {
+          q: en
+            ? "Can we automate an existing Excel workflow?"
+            : "Lehet meglévő Excel-folyamatot automatizálni?",
+          a: en
+            ? "Yes. A sample file and the expected output help identify which steps can be automated and what should be reviewed manually."
+            : "Igen. Egy mintafájl és a kívánt eredmény alapján kiválasztjuk, melyik lépést lehet automatizálni, és mi igényel kézi ellenőrzést.",
+        },
+        {
+          q: en
+            ? "Does every automation need AI?"
+            : "Minden automatizáláshoz kell AI?",
+          a: en
+            ? "For calculations and reliable rules, conventional automation often works well. AI can help extract data from documents or classify incoming text, with review where needed."
+            : "Számoláshoz és egyértelmű szabályokhoz gyakran elég a hagyományos automatizálás. AI például iratadatok kinyerésénél vagy szövegek besorolásánál segíthet, szükség szerint emberi ellenőrzéssel.",
+        },
+      ],
+    },
+    {
+      id: "orakeret",
+      title: en ? "Monthly support" : "Havi órakeret",
+      items: [
+        {
+          q: en
+            ? "What can I use my monthly hours for?"
+            : "Mire használhatom a havi órakeretet?",
+          a: en
+            ? "For agreed IT support, website updates or small development tasks. Development is counted against the same hours."
+            : "Előre egyeztetett IT-segítségre, weboldalfrissítésre vagy kisebb fejlesztésre. A fejlesztés is ugyanabból a keretből fogy.",
+        },
+        {
+          q: en
+            ? "What happens if I need more time?"
+            : "Mi történik, ha elfogy az órakeret?",
+          a: en
+            ? "We agree on any extra work before proceeding. We also agree upfront how unused hours are handled."
+            : "A kereten túli munkát előre egyeztetjük. A fel nem használt órák kezelését a csomag indulásakor rögzítjük.",
+        },
+      ],
+    },
+  ];
+}
+
+export function FAQ({
+  lang = "hu",
+  items,
+}: {
+  lang?: Lang;
+  items?: { q: string; a: string }[];
+}) {
+  const groups = items ? undefined : getFaqGroups(lang);
+  const faqs = items ?? groups?.flatMap((group) => group.items) ?? [];
   return (
     <div className="space-y-3">
       {faqs.map((f) => (
         <Card key={f.q} className="p-6">
           <details className="group">
-            <summary className="cursor-pointer list-none text-sm font-extrabold text-slate-900 sm:text-base">
+            <summary className="flex cursor-pointer list-none items-center gap-3 text-sm font-extrabold text-slate-900 sm:text-base">
+              <ChevronDown
+                aria-hidden="true"
+                className="size-5 shrink-0 text-blue-600 motion-safe:transition-transform group-open:rotate-180"
+              />
               {f.q}
             </summary>
             <p className="mt-3 text-sm leading-6 text-slate-600">{f.a}</p>

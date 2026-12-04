@@ -7,17 +7,20 @@ import { Card } from "@/components/ui/Card";
 import { flags, site } from "@/components/lib/site";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
+import { EditorialImage } from "@/components/ui/EditorialImage";
+import { editorial } from "@/components/lib/page-visuals";
+import { supportPricing } from "@/components/lib/support-pricing";
 
 const hungarianMetadata = {
   ...pageMetadata(
     "Kapcsolat",
-    "Írj egyedi szoftver, weboldal, Excel-automatizálás, kimutatás vagy PC-s segítség kapcsán. KKV-knak és magánszemélyeknek; díjmentes első egyeztetés.",
+    "Írj egyedi szoftver, weboldal, Excel-automatizálás, kimutatás vagy PC-s segítség kapcsán. Az első egyeztetés KKV-knak és magánszemélyeknek is díjmentes.",
     "/contact",
   ),
   alternates: { canonical: "/contact" },
   title: "Kapcsolat",
   description:
-    "Írj egyedi szoftver, weboldal, Excel-automatizálás, kimutatás vagy PC-s segítség kapcsán. KKV-knak és magánszemélyeknek; díjmentes első egyeztetés.",
+    "Írj egyedi szoftver, weboldal, Excel-automatizálás, kimutatás vagy PC-s segítség kapcsán. Az első egyeztetés KKV-knak és magánszemélyeknek is díjmentes.",
   keywords: [
     "kapcsolat molnár systems",
     "egyedi rendszer kapcsolat",
@@ -41,6 +44,7 @@ export default async function ContactPage({
   return (
     <Section
       heading="h1"
+      tone="warm"
       eyebrow={t.contactPage.eyebrow}
       title={t.contactPage.title}
       description={t.contactPage.description}
@@ -51,6 +55,7 @@ export default async function ContactPage({
         </div>
 
         <div className="space-y-5">
+          <EditorialImage src={editorial.contact} className="aspect-[2/1]" />
           <Card className="p-6">
             <div className="text-sm font-extrabold text-slate-900">
               {t.contactPage.helpTitle}
@@ -93,7 +98,7 @@ export default async function ContactPage({
                 <span className="font-semibold text-slate-900">
                   {t.contactPage.coverage}
                 </span>{" "}
-                {t.contactPage.coverageValue}
+                {supportPricing[lang].coverage}
               </div>
             </div>
           </Card>

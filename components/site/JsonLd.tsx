@@ -6,6 +6,7 @@ export function JsonLd({ lang }: { lang: Lang }) {
   const en = lang === "en";
   const services = getServices(lang).map((service) => service.title);
   const areaServed = [
+    { "@type": "Place", name: "Ságvár" },
     { "@type": "City", name: "Siófok" },
     {
       "@type": "AdministrativeArea",
@@ -14,8 +15,8 @@ export function JsonLd({ lang }: { lang: Lang }) {
     { "@type": "Country", name: en ? "Hungary" : "Magyarország" },
   ];
   const description = en
-    ? "Custom software, websites, automation, reports and PC support for individuals and businesses. On-site around Siófok and in Somogy county, further afield by arrangement; remote help across Hungary."
-    : "Egyedi szoftver, weboldal, automatizálás, kimutatások és PC-s segítség magánszemélyeknek és vállalkozásoknak. Siófok és Somogy megye, távolabb egyeztetéssel; távsegítség országosan.";
+    ? "Custom software, websites, automation and PC support in the Ságvár and Siófok area. On-site within 60 km of Siófok by road. Remote help across Hungary."
+    : "Egyedi szoftver, weboldal, automatizálás és PC-s segítség Ságvár és Siófok térségében. Kiszállás Siófoktól közúton 60 km-ig. Távsegítség országszerte.";
   const data = {
     "@context": "https://schema.org",
     "@graph": [

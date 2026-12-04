@@ -1145,10 +1145,10 @@ const hu: Dictionary = {
   aboutSection: {
     intro: [
       "Mérnökinformatikusként egyedi szoftvereket, webes felületeket és automatizálásokat készítek. Kisvállalkozásoknak és magánszemélyeknek is segítek: egy ismétlődő feladat egyszerűsítésétől egy saját alkalmazás megvalósításáig.",
-      "A saját projektjeimben a felülettől a háttérfolyamatokig dolgozom: a ToyZuminál a webshopot, a készletet és a rendeléskezelést kapcsolom össze; a Menutivónál a vendég és az éttermi csapat munkáját hangolom össze; a Molnár Diagnosticban követhető vizsgálatokkal segítem a hibafeltárást. Ezeken keresztül meg tudom mutatni, hogyan tervezek, integrálok és ellenőrzök egy megoldást.",
+      "A saját projektjeimben a felülettől a háttérfolyamatokig dolgozom: a ToyZuminál a webshopot, a készletet és a rendeléskezelést kapcsolom össze. A Menutivónál a vendég és az éttermi csapat munkáját hangolom össze. A Molnár Diagnosticban követhető vizsgálatokkal segítem a hibafeltárást. Ezeken keresztül meg tudom mutatni, hogyan tervezek, integrálok és ellenőrzök egy megoldást.",
       "A Molnár Systems célja, hogy a napi munkát és a saját ötletek megvalósítását átgondolt fejlesztésekkel segítse. Ez lehet egy Excel-táblázat automatizálása, több forrásból érkező adatok összefésülése, egy rendszeresen frissülő kimutatás vagy egy egyedi nyilvántartó alkalmazás. Abból indulok ki, amit már használsz, és közösen megnézzük, min érdemes változtatni.",
       "Fontos számomra, hogy értsd és kényelmesen tudd használni az elkészült megoldást. Előre egyeztetjük a feladatot és a díjat, fejlesztés közben megmutatom, hol tartunk, az átadáskor pedig végigvesszük a használatát. Kisebb, jól körülhatárolt kéréssel is megkereshetsz.",
-      "A fejlesztés mellett PC-építésben, bővítésben, diagnosztikában és eszközbeállításban is tudok segíteni. Online országosan dolgozom; személyesen elsősorban Siófokon és környékén, valamint Somogy megyében vagyok elérhető. Távolabbi kiszállást előzetes egyeztetéssel vállalok.",
+      "A fejlesztés mellett PC-építésben, bővítésben, diagnosztikában és eszközbeállításban is tudok segíteni. Online országosan dolgozom. Személyesen elsősorban Siófokon és környékén, valamint Somogy megyében vagyok elérhető. Távolabbi kiszállást előzetes egyeztetéssel vállalok.",
     ],
     valuesTitle: "Amit fontosnak tartok",
     values: [
@@ -2043,7 +2043,7 @@ const en: Dictionary = {
       {
         name: "PC basic check and fault assessment",
         price: "from 5,000 HUF",
-        hint: "Initial assessment up to 30 minutes; repairs quoted separately",
+        hint: "Initial assessment up to 30 minutes. Repairs quoted separately.",
         features: [
           "Check the reported symptom and basic system state",
           "Review startup tasks, storage and available error data",
@@ -2103,7 +2103,7 @@ const en: Dictionary = {
       {
         name: "Remote computer support",
         price: "from 5,000 HUF",
-        hint: "First 30 minutes; further work priced in advance",
+        hint: "First 30 minutes. Further work priced in advance.",
         features: [
           "Software, email, printer and basic system configuration",
           "Software errors, updates and slowdown checks",
@@ -2120,7 +2120,7 @@ const en: Dictionary = {
     availability: "Availability",
     area: [
       "📍 Drop-off: Siófok or nearby",
-      "🚗 Visits across Somogy county; further afield by prior arrangement",
+      "🚗 Visits across Somogy county, further afield by prior arrangement",
       "💻 Remote help is also available",
     ],
     typicalIssues: "Typical issues",
@@ -2173,10 +2173,10 @@ const en: Dictionary = {
   aboutSection: {
     intro: [
       "With a degree in computer engineering, I develop custom software, web interfaces and automation. I work with small businesses and individuals, from simplifying a recurring task to building a personal application.",
-      "In my own projects, I work across the interface and the background processes: ToyZumi connects the webshop, stock and order management; Menutivo connects guests with the restaurant team; Molnár Diagnostic supports troubleshooting through traceable checks. These projects show how I design, integrate and verify a solution.",
+      "In my own projects, I work across the interface and the background processes: ToyZumi connects the webshop, stock and order management. Menutivo connects guests with the restaurant team. Molnár Diagnostic supports troubleshooting through traceable checks. These projects show how I design, integrate and verify a solution.",
       "Molnár Systems helps people with everyday work and personal ideas through thoughtful development. That might mean automating an Excel workbook, combining data from several sources, creating a regularly updated report or building a custom tracking application. I start with the tools you already use, and we work out what is worth changing.",
       "I want you to understand the finished solution and feel comfortable using it. We agree the task and fee in advance, I show you progress during development, and we go through how to use it at handover. Small, clearly defined requests are welcome too.",
-      "Alongside development, I also help with PC building, upgrades, diagnostics and device setup. I work online across Hungary; in-person help is primarily available in Siófok and the surrounding area, and across Somogy county. Visits further afield can be arranged in advance.",
+      "Alongside development, I also help with PC building, upgrades, diagnostics and device setup. I work online across Hungary. In-person help is primarily available in Siófok and the surrounding area, and across Somogy county. Visits further afield can be arranged in advance.",
     ],
     valuesTitle: "What matters to me",
     values: [

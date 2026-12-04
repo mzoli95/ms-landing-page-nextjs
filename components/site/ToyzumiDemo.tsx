@@ -156,8 +156,8 @@ export function ToyzumiDemo({
           rel="noopener noreferrer"
           className={styles.demoLink}
         >
-          {en ? "Try the demo" : "Demó kipróbálása"}
           <ArrowUpRight size={17} aria-hidden="true" />
+          {en ? "Try the demo" : "Demó kipróbálása"}
         </a>
         <Link
           href={
@@ -167,6 +167,7 @@ export function ToyzumiDemo({
           }
           className={styles.projectLink}
         >
+          <ArrowUpRight size={15} aria-hidden="true" />
           {featured
             ? en
               ? "Explore the project"
@@ -174,7 +175,6 @@ export function ToyzumiDemo({
             : en
               ? "Engineering and testing"
               : "Fejlesztés és tesztelés"}
-          <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
         <p className={styles.demoNote}>
           <span aria-hidden="true" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { contactTopics } from "@/components/lib/contact-topics";
@@ -265,6 +266,18 @@ export function ContactForm({
           {en
             ? "Name, email and at least 10 characters of description are required. Please do not include passwords or sensitive customer data."
             : "A név, e-mail-cím és legalább 10 karakteres leírás kötelező. Jelszót és érzékeny ügyféladatot ne írj bele."}
+        </p>
+        <p className="mt-3 text-xs leading-5 text-slate-600">
+          {en
+            ? "I use your name, email address and message to respond to your enquiry. The form forwards them to the Molnár Systems mailbox, where the correspondence is kept. The website does not create an account or save your message to a customer database."
+            : "A nevedet, e-mail-címedet és az üzenetedet a megkeresés megválaszolásához használom. Az űrlap ezeket a Molnár Systems postafiókjába továbbítja, a levelezés ott marad meg. A weboldal nem hoz létre fiókot, és az üzenetet nem menti ügyféladatbázisba."}
+        </p>
+        <p className="mt-2 text-xs leading-5 text-slate-600">
+          <Link className="underline underline-offset-2" href="/adatkezeles">
+            {en
+              ? "Privacy notice for enquiries"
+              : "Adatkezelési tájékoztató a megkeresésekről"}
+          </Link>
         </p>
         <div className="flex flex-wrap items-center gap-4">
           <Button

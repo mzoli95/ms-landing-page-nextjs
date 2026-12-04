@@ -1,0 +1,26 @@
+[
+  {
+    "sku": " usb c 07 ",
+    "category": "KÁBEL",
+    "cost": "2.450 Ft",
+    "stock": "12 db"
+  },
+  {
+    "sku": " HUB__04 ",
+    "category": "USB hub",
+    "cost": "6 790,50 Ft",
+    "stock": "4 db"
+  },
+  {
+    "sku": "USB-C-07",
+    "category": "USB kábel",
+    "cost": "2 500 Ft",
+    "stock": "10 db"
+  },
+  {
+    "sku": "CASE 12",
+    "category": "egyéb",
+    "cost": "ár nélkül",
+    "stock": "2 db"
+  }
+]

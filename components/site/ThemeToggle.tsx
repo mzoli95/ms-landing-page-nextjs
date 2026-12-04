@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import styles from "./NavbarControls.module.css";
 import type { Lang } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
 import { themeCookieName, type Theme } from "@/components/lib/theme.shared";
@@ -50,7 +51,10 @@ export function ThemeToggle({
     <button
       type="button"
       onClick={onToggle}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-slate-300 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:text-white sm:h-8 sm:w-8"
+      className={
+        styles.control +
+        " inline-flex w-11 shrink-0 items-center justify-center transition-colors"
+      }
       aria-label={
         theme === "dark"
           ? t.nav.themeToggle.switchToLight

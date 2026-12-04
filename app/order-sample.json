@@ -1,0 +1,6 @@
+[
+  { "id": "R-101", "status": "paid", "amount": 12500 },
+  { "id": "R-102", "status": "paid", "amount": 18400 },
+  { "id": "R-102", "status": "paid", "amount": 18400 },
+  { "id": "R-103", "status": "cancelled", "amount": 8900 }
+]

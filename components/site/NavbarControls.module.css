@@ -1,0 +1,114 @@
+.shell {
+  --nav-bg: #dce8ed;
+  --nav-surface: #f0f5f6;
+  --nav-hover: #dce8ed;
+  --nav-border: #cbd9df;
+  --nav-ink: #172f40;
+  --nav-muted: #405d6c;
+  --nav-accent: #355a72;
+  background: linear-gradient(110deg, var(--nav-bg), var(--nav-surface));
+  border-color: var(--nav-border);
+}
+
+.brand {
+  color: var(--nav-ink);
+}
+
+:global(.dark) .shell {
+  --nav-bg: #101d2c;
+  --nav-surface: #162936;
+  --nav-hover: #213948;
+  --nav-border: #344c5b;
+  --nav-ink: #edf5f8;
+  --nav-muted: #bdd2de;
+  --nav-accent: #accfe0;
+}
+
+:global(.dark) .contact {
+  background: #accfe0;
+  color: #142c3d;
+}
+
+:global(.dark) .contact:hover {
+  background: #c6e0ed;
+}
+
+.muted {
+  color: var(--nav-muted);
+}
+
+.panelDivider {
+  border-color: var(--nav-border);
+}
+
+.shell :is(a, button):focus-visible {
+  outline-color: var(--nav-accent);
+}
+
+.desktopLink {
+  color: var(--nav-muted);
+}
+
+.desktopLink:hover,
+.desktopLink[aria-current="page"] {
+  background: var(--nav-hover);
+  color: var(--nav-ink);
+}
+
+.control,
+.languages {
+  height: 2.75rem;
+  border: 1px solid var(--nav-border);
+  border-radius: 0.75rem;
+  color: var(--nav-muted);
+}
+
+.control {
+  background: var(--nav-surface);
+}
+
+.control:hover,
+.languages {
+  background: var(--nav-hover);
+}
+
+.mobileLink {
+  border: 1px solid var(--nav-border);
+  background: var(--nav-surface);
+  color: var(--nav-ink);
+}
+
+.mobileLink:hover,
+.mobileLink[aria-current="page"] {
+  background: var(--nav-hover);
+}
+
+.mobileLink[aria-current="page"] {
+  border-color: var(--nav-accent);
+}
+
+.mobileLink svg {
+  color: var(--nav-accent);
+}
+
+.language:hover {
+  color: var(--nav-ink);
+}
+
+.language[aria-pressed="true"] {
+  background: var(--nav-surface);
+  color: var(--nav-ink);
+  box-shadow: inset 0 0 0 1px var(--nav-border);
+}
+
+.contact {
+  height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  background: #355a72;
+  color: #fff;
+}
+
+.contact:hover {
+  background: #29495e;
+}

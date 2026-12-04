@@ -36,8 +36,8 @@ export function LocalDemoPreview({ lang }: { lang: Lang }) {
             href="/portfolio/demok"
             className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300"
           >
-            {en ? "Explore the demos" : "Megnézem a demókat"}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            {en ? "Explore the demos" : "Megnézem a demókat"}
           </Link>
         </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -83,8 +83,8 @@ export function LocalDemoPreview({ lang }: { lang: Lang }) {
                     {demo.headline}
                   </p>
                   <span className="mt-4 inline-flex min-h-7 items-center gap-2 text-sm font-semibold text-blue-700 dark:text-blue-300">
-                    {en ? "View screenshots" : "Képes bemutató"}
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    {en ? "View screenshots" : "Képes bemutató"}
                   </span>
                 </div>
               </Link>

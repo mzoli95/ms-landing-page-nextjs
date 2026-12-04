@@ -129,7 +129,7 @@ const getScheduledJobExamples = (en: boolean) => [
     schedule: en ? "Every 5 minutes" : "5 percenként",
     text: en
       ? "The job requeues stuck, failed or unsent invoices in batches of up to 50. It first reconciles uncertain provider responses using an external identifier. If the result cannot be established safely, it alerts an administrator instead of blindly repeating the operation."
-      : "A job a beragadt, hibás vagy még el nem küldött számlákat legfeljebb 50-es kötegekben újra sorba állítja. A bizonytalan szolgáltatói választ előbb külső azonosító alapján egyezteti; ha ez nem dönthető el biztonságosan, nem ismétli meg vakon a műveletet, hanem adminriasztást küld.",
+      : "A job a beragadt, hibás vagy még el nem küldött számlákat legfeljebb 50-es kötegekben újra sorba állítja. A bizonytalan szolgáltatói választ előbb külső azonosító alapján egyezteti. Ha a helyzet nem tisztázható biztonságosan, nem ismétli meg vakon a műveletet, hanem adminriasztást küld.",
   },
   {
     icon: Clock3,
@@ -228,10 +228,10 @@ export default async function ToyzumiCaseStudyPage() {
                 href="/contact?topic=development"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#fff] px-4 py-2.5 text-sm font-bold text-[#020617] transition hover:-translate-y-0.5 hover:bg-[#eff6ff]"
               >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 {en
                   ? "Discuss a similar project"
                   : "Hasonló projektről beszéljünk"}{" "}
-                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -271,8 +271,8 @@ export default async function ToyzumiCaseStudyPage() {
             {en ? "Where can you see it? " : "Hol nézhető meg? "}
           </strong>
           {en
-            ? "The ToyZumi demo opens in a new tab in the staging environment. The screenshots below document an earlier development version; the current interface may differ. "
-            : "A ToyZumi demója új böngészőfülön, a staging környezetben nyílik meg. Az alábbi képernyőképek egy korábbi fejlesztési verziót dokumentálnak; az aktuális felület eltérhet. "}
+            ? "The ToyZumi demo opens in a new tab in the staging environment. The screenshots below document an earlier development version. The current interface may differ. "
+            : "A ToyZumi demója új böngészőfülön, a staging környezetben nyílik meg. Az alábbi képernyőképek egy korábbi fejlesztési verziót dokumentálnak. Az aktuális felület eltérhet. "}
           <a
             href="https://staging.toyzumi.hu/"
             target="_blank"
@@ -486,8 +486,8 @@ export default async function ToyzumiCaseStudyPage() {
             fit="contain"
             description={
               en
-                ? "Cash on delivery, bank transfer and Barion card payment. Online payment redirects to the provider's secure interface; ToyZumi does not store card details."
-                : "Utánvét, banki átutalás és Barion kártyás fizetés. Online fizetéskor az ügyfél a szolgáltató biztonságos felületére kerül; a ToyZumi nem tárol kártyaadatot."
+                ? "Cash on delivery, bank transfer and Barion card payment. Online payment redirects to the provider's secure interface. ToyZumi does not store card details."
+                : "Utánvét, banki átutalás és Barion kártyás fizetés. Online fizetéskor az ügyfél a szolgáltató biztonságos felületére kerül. A ToyZumi nem tárol kártyaadatot."
             }
           />
           <PortfolioScreenshotSlot
@@ -618,7 +618,7 @@ export default async function ToyzumiCaseStudyPage() {
         description={
           en
             ? "Customers can request a portable export of their data from their account. Authorised administrators can also start the export, with an audit trail."
-            : "A vásárló a saját fiókjából kérheti a róla tárolt adatok hordozható exportját; ugyanez megfelelő jogosultsággal, auditáltan az adminfelületről is elindítható."
+            : "A vásárló a saját fiókjából kérheti a róla tárolt adatok hordozható exportját. Ugyanez megfelelő jogosultsággal, auditáltan az adminfelületről is elindítható."
         }
         className="bg-slate-50"
       >
@@ -640,7 +640,7 @@ export default async function ToyzumiCaseStudyPage() {
               en ? "Automatic deletion" : "Automatikus törlés",
               en
                 ? "A daily retention job removes downloaded or expired files from storage. Requests and downloads leave an audit trail."
-                : "A letöltött vagy lejárt fájlokat a napi retention job eltávolítja a tárhelyről; a kérés és a letöltés auditnyomot hagy.",
+                : "A letöltött vagy lejárt fájlokat a napi retention job eltávolítja a tárhelyről. A kérés és a letöltés auditnyomot hagy.",
             ],
           ].map(([title, text]) => (
             <Card key={title} className="p-6">
@@ -698,10 +698,12 @@ export default async function ToyzumiCaseStudyPage() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {capabilities.slice(0, 4).map(({ icon: Icon, title, text }) => (
             <Card key={title} className="p-5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                <Icon className="h-5 w-5" />
-              </div>
-              <h3 className="mt-4 font-bold text-slate-900">{title}</h3>
+              <h3 className="flex items-center gap-2.5 font-bold text-slate-900">
+                <span className="shrink-0 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span>{title}</span>
+              </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
             </Card>
           ))}
@@ -911,7 +913,7 @@ export default async function ToyzumiCaseStudyPage() {
               en ? "Weighted reward probabilities" : "Súlyozott jutalomesély",
               en
                 ? "Administrators can assign weights to rewards. The system calculates and displays the actual percentage chance for each prize."
-                : "Az admin jutalmonként súlyt adhat meg; a rendszer ebből kiszámítja és megjeleníti az egyes nyeremények tényleges százalékos esélyét.",
+                : "Az admin jutalmonként súlyt adhat meg. A rendszer ebből kiszámítja és megjeleníti az egyes nyeremények tényleges százalékos esélyét.",
             ],
             [
               en
@@ -925,7 +927,7 @@ export default async function ToyzumiCaseStudyPage() {
               en ? "Controlled redemption" : "Ellenőrzött beváltás",
               en
                 ? "Each level reward can be claimed once per user. The system records the assigned product or individual coupon and its fulfilment."
-                : "Egy szint jutalma felhasználónként egyszer igényelhető; a rendszer a kiosztott terméket vagy az egyedi kupont és a teljesítést is rögzíti.",
+                : "Egy szint jutalma felhasználónként egyszer igényelhető. A rendszer a kiosztott terméket vagy az egyedi kupont és a teljesítést is rögzíti.",
             ],
           ].map(([title, text]) => (
             <Card key={title} className="p-5">
@@ -1123,9 +1125,9 @@ export default async function ToyzumiCaseStudyPage() {
       >
         <div className="grid gap-6 lg:grid-cols-3">
           <Card className="p-6">
-            <TestTube2 className="h-7 w-7 text-blue-700" />
-            <div className="mt-5 text-3xl font-black text-slate-900">
-              371 / 371
+            <div className="flex items-center gap-2.5 text-3xl font-black text-slate-900">
+              <TestTube2 className="shrink-0 h-7 w-7 text-blue-700" />
+              <span>371 / 371</span>
             </div>
             <h3 className="mt-2 font-bold text-slate-900">
               {en ? "Passing automated tests" : "Sikeres automatizált teszt"}
@@ -1133,15 +1135,17 @@ export default async function ToyzumiCaseStudyPage() {
             <p className="mt-2 text-sm leading-6 text-slate-600">
               {en
                 ? "The documented 1.1.5 snapshot records 140 passing frontend tests and 231 passing backend tests. The repository also includes nine Playwright E2E scenarios."
-                : "140 frontend- és 231 backendteszt sikeres a dokumentált 1.1.5-ös pillanatképben; emellett kilenc Playwright E2E-forgatókönyv található a repóban."}
+                : "140 frontend- és 231 backendteszt sikeres a dokumentált 1.1.5-ös pillanatképben. Emellett kilenc Playwright E2E-forgatókönyv található a repóban."}
             </p>
           </Card>
           <Card className="p-6">
-            <ShieldCheck className="h-7 w-7 text-blue-700" />
-            <h3 className="mt-5 font-bold text-slate-900">
-              {en
-                ? "Transaction and access controls"
-                : "Tranzakciós és hozzáférési kontrollok"}
+            <h3 className="flex items-center gap-2.5 font-bold text-slate-900">
+              <ShieldCheck className="shrink-0 h-7 w-7 text-blue-700" />
+              <span>
+                {en
+                  ? "Transaction and access controls"
+                  : "Tranzakciós és hozzáférési kontrollok"}
+              </span>
             </h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               {en
@@ -1150,9 +1154,9 @@ export default async function ToyzumiCaseStudyPage() {
             </p>
           </Card>
           <Card className="p-6">
-            <Languages className="h-7 w-7 text-blue-700" />
-            <div className="mt-5 text-3xl font-black text-slate-900">
-              HU · EN · DE
+            <div className="flex items-center gap-2.5 text-3xl font-black text-slate-900">
+              <Languages className="shrink-0 h-7 w-7 text-blue-700" />
+              <span>HU · EN · DE</span>
             </div>
             <h3 className="mt-2 font-bold text-slate-900">
               {en ? "Three-language interface" : "Háromnyelvű felület"}
@@ -1291,8 +1295,8 @@ export default async function ToyzumiCaseStudyPage() {
               href="/contact?topic=development"
               className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#fff] px-4 py-2.5 text-sm font-bold text-[#020617] transition hover:-translate-y-0.5 hover:bg-[#eff6ff] lg:mt-0"
             >
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
               {en ? "Describe my problem" : "Megírom a problémát"}
-              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </Container>

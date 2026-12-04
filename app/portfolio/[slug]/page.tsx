@@ -75,11 +75,14 @@ export default async function ProjectPage({ params }: Props) {
                   key={feature}
                   className="flex items-center gap-4 py-5 text-lg font-medium text-white"
                 >
+                  <Check
+                    className="h-4 w-4 shrink-0 text-[#93c5fd]"
+                    aria-hidden="true"
+                  />
                   <span className="text-xs font-mono text-[#94a3b8]">
                     0{i + 1}
                   </span>
                   {feature}
-                  <Check className="ml-auto h-4 w-4 shrink-0 text-[#93c5fd]" />
                 </li>
               ))}
             </ul>
@@ -127,8 +130,8 @@ export default async function ProjectPage({ params }: Props) {
             href="/contact"
             className="inline-flex min-h-11 items-center gap-3 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white"
           >
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             {en ? "Let's discuss it" : "Beszéljünk róla"}
-            <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
       </Section>

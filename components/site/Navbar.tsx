@@ -3,7 +3,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import {
+  CircleHelp,
+  FolderOpen,
+  Layers3,
+  Lightbulb,
+  Menu,
+  ReceiptText,
+  UserRound,
+  X,
+} from "lucide-react";
+import styles from "./NavbarControls.module.css";
 import { Container } from "@/components/ui/Container";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -46,22 +56,35 @@ export function Navbar({
     };
   }, [open]);
   const links = [
-    { href: "/services", label: en ? "How I can help" : "Miben segítek?" },
-    { href: "/portfolio", label: en ? "Projects" : "Projektek" },
+    {
+      href: "/services",
+      label: en ? "How I can help" : "Miben segítek?",
+      Icon: Layers3,
+    },
+    {
+      href: "/portfolio",
+      label: en ? "Projects" : "Projektek",
+      Icon: FolderOpen,
+    },
     {
       href: "/usecases",
       label: en ? "Solutions" : "Megoldások",
+      Icon: Lightbulb,
     },
 
-    { href: "/pricing", label: en ? "Pricing" : "Árak" },
-    { href: "/about", label: en ? "About" : "Rólam" },
+    { href: "/pricing", label: en ? "Pricing" : "Árak", Icon: ReceiptText },
+    { href: "/gyik", label: en ? "FAQ" : "GYIK", Icon: CircleHelp },
+    { href: "/about", label: en ? "About" : "Rólam", Icon: UserRound },
   ];
   const projectLinks = [
     { href: "/portfolio/toyzumi", label: "ToyZumi" },
     { href: "/portfolio/menutivo", label: "Menutivo" },
     { href: "/portfolio/molnar-diagnostic", label: "Molnár Diagnostic" },
   ];
-  function navLink(item: { href: string; label: string }) {
+  function navLink(
+    item: { href: string; label: string; Icon?: typeof Layers3 },
+    mobile = false,
+  ) {
     const active =
       pathname === item.href ||
       (item.href !== "/" && pathname.startsWith(item.href + "/"));
@@ -72,10 +95,16 @@ export function Navbar({
         onClick={() => setOpen(false)}
         aria-current={active ? "page" : undefined}
         className={
-          "rounded-lg px-3 py-3 text-sm font-semibold transition hover:bg-slate-50 " +
-          (active ? "text-blue-700 dark:text-blue-300" : "text-slate-600")
+          mobile
+            ? styles.mobileLink +
+              " flex min-h-11 items-center gap-2 rounded-xl px-2.5 py-2 text-sm font-semibold sm:px-3"
+            : styles.desktopLink +
+              " rounded-lg px-3 py-3 text-sm font-semibold transition-colors"
         }
       >
+        {mobile && item.Icon && (
+          <item.Icon className="size-4 shrink-0" aria-hidden="true" />
+        )}
         {item.label}
       </Link>
     );
@@ -83,84 +112,123 @@ export function Navbar({
   return (
     <header
       ref={header}
-      className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:bg-[#0b1020]/95"
+      className={styles.shell + " sticky top-0 z-50 border-b backdrop-blur-xl"}
     >
-      <Container>
-        <div className="flex min-h-20 items-center justify-between gap-3">
-          <Link
-            href="/"
-            onClick={() => setOpen(false)}
-            className="flex shrink-0 items-center gap-2"
-            aria-label={en ? "Molnár Systems home" : "Molnár Systems főoldal"}
+      <Container className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 xl:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:gap-x-3">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="col-start-1 row-start-1 flex min-h-16 min-w-0 items-center gap-1.5 sm:min-h-20 sm:gap-2"
+          aria-label={en ? "Molnár Systems home" : "Molnár Systems főoldal"}
+        >
+          <Image
+            src="/ms_logo.png"
+            alt=""
+            width={46}
+            height={46}
+            className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"
+          />
+          <span
+            className={
+              styles.brand +
+              " text-[13px] leading-tight font-bold tracking-tight sm:text-sm"
+            }
           >
-            <Image
-              src="/ms_logo.png"
-              alt=""
-              width={46}
-              height={46}
-              className="h-8 w-8 object-contain sm:h-10 sm:w-10"
-            />
-            <span className="hidden text-xs font-bold tracking-tight text-slate-900 min-[360px]:inline sm:text-sm">
-              Molnár Systems
-              <span className="mt-0.5 hidden text-[10px] font-medium tracking-wider text-slate-500 sm:block">
-                DESIGN · CODE · SYSTEMS
-              </span>
-            </span>
-          </Link>
-          {!flags.comingSoon && (
-            <nav
-              aria-label={en ? "Main navigation" : "Fő navigáció"}
-              className="hidden items-center xl:flex"
-            >
-              {links.map(navLink)}
-            </nav>
-          )}
-          <div className="flex items-center gap-1 sm:gap-2">
-            <LanguageSwitcher lang={lang} />
-            <ThemeToggle lang={lang} initialTheme={initialTheme} />
-            <button
-              ref={menuButton}
-              type="button"
-              aria-expanded={open}
-              aria-controls="mobile-navigation"
-              aria-label={
-                en ? "Toggle navigation" : "Menü nyitása vagy bezárása"
+            Molnár Systems
+            <span
+              className={
+                styles.muted +
+                " mt-0.5 hidden text-[10px] font-medium tracking-wider sm:block"
               }
-              onClick={() => setOpen(!open)}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-900 xl:hidden"
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-            <Link
-              href="/contact"
-              className="ml-1 hidden items-center gap-2 rounded-full bg-blue-700 px-4 py-3 text-xs font-bold text-white xl:inline-flex"
-            >
-              {en ? "Contact" : "Kapcsolat"}
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-        {open && !flags.comingSoon && (
+              DESIGN · CODE · SYSTEMS
+            </span>
+          </span>
+        </Link>
+        {!flags.comingSoon && (
           <nav
-            id="mobile-navigation"
-            aria-label={en ? "Mobile navigation" : "Mobil navigáció"}
-            className="max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-slate-200 py-4 xl:hidden"
+            aria-label={en ? "Main navigation" : "Fő navigáció"}
+            className="col-start-2 row-start-1 hidden items-center justify-center xl:flex"
           >
-            <div className="grid grid-cols-2 gap-1">
-              {links.map(navLink)}
-              {navLink({
-                href: "/contact",
-                label: en ? "Contact" : "Kapcsolat",
-              })}
-            </div>
-            <div className="mt-3 border-t border-slate-200 pt-3">
-              <p className="px-3 py-2 text-[10px] font-semibold tracking-widest text-slate-500 uppercase">
-                {en ? "Explore a project" : "Közvetlenül a projekthez"}
-              </p>
-              <div className="flex flex-wrap">{projectLinks.map(navLink)}</div>
-            </div>
+            {links.map((item) => navLink(item))}
           </nav>
         )}
+        <div className="col-start-2 row-start-1 flex items-center gap-2 xl:col-start-4">
+          <Link
+            href="/contact"
+            onClick={() => setOpen(false)}
+            className={
+              styles.contact +
+              " inline-flex items-center px-3 text-sm font-semibold transition-colors sm:px-4"
+            }
+          >
+            {en ? "Contact" : "Kapcsolat"}
+          </Link>
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={en ? "Toggle navigation" : "Menü nyitása vagy bezárása"}
+            onClick={() => setOpen((value) => !value)}
+            className={
+              styles.control +
+              " flex w-11 shrink-0 items-center justify-center transition-colors xl:hidden"
+            }
+          >
+            {open ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+        <div
+          id="mobile-menu"
+          className={
+            (open ? "grid" : "hidden") +
+            " " +
+            styles.panelDivider +
+            " col-span-2 row-start-2 max-h-[calc(100dvh-5rem)] gap-4 overflow-y-auto border-t pt-3 pb-4 xl:col-span-1 xl:col-start-3 xl:row-start-1 xl:flex xl:max-h-none xl:items-center xl:overflow-visible xl:border-0 xl:p-0"
+          }
+        >
+          {!flags.comingSoon && (
+            <nav
+              aria-label={en ? "Mobile navigation" : "Mobil navigáció"}
+              className="grid gap-3 xl:hidden"
+            >
+              <div className="grid grid-cols-2 gap-2">
+                {links.map((item) => navLink(item, true))}
+              </div>
+              <div>
+                <p
+                  className={
+                    styles.muted + " mb-1.5 text-xs font-semibold tracking-wide"
+                  }
+                >
+                  {en ? "Project shortcuts" : "Közvetlenül a projektekhez"}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {projectLinks.map((item) => navLink(item, true))}
+                </div>
+              </div>
+            </nav>
+          )}
+          <div
+            className={
+              styles.panelDivider +
+              " flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t pt-3 xl:border-0 xl:pt-0"
+            }
+          >
+            <span className={styles.muted + " text-sm font-semibold xl:hidden"}>
+              {en ? "Language & appearance" : "Nyelv és megjelenés"}
+            </span>
+            <div className="flex items-center gap-2">
+              <LanguageSwitcher lang={lang} />
+              <ThemeToggle lang={lang} initialTheme={initialTheme} />
+            </div>
+          </div>
+        </div>
       </Container>
     </header>
   );

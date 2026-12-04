@@ -28,7 +28,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Contact form email setup
 
-The contact form currently sends emails through SMTP to `zoltan@toyzumi.hu`, while the Molnár Systems mailbox is being set up. The recipient and all public email links share `site.email` in `components/lib/site.ts`. Change that value when switching mailboxes; legacy `CONTACT_TO` environment values are deliberately ignored.
+The contact form sends emails through SMTP to `zoltan@molnarsystems.hu`. The recipient and all public email links share `site.email` in `components/lib/site.ts`. Legacy `CONTACT_TO` environment values are deliberately ignored.
 
 1. Copy `.env.example` to `.env.local`
 2. Fill in SMTP credentials:

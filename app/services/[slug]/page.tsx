@@ -10,6 +10,9 @@ import { site } from "@/components/lib/site";
 import { getServiceSearch } from "@/components/lib/service-search";
 import { getFocusedOffers } from "@/components/lib/focused-offers";
 import { OfferExamples } from "@/components/site/OfferExamples";
+import { EditorialImage } from "@/components/ui/EditorialImage";
+import { getServiceVisual } from "@/components/lib/page-visuals";
+import { supportPricing } from "@/components/lib/support-pricing";
 
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -45,6 +48,7 @@ export default async function ServicePage({ params }: Props) {
     name: service.title,
     serviceType: service.title,
     areaServed: [
+      { "@type": "Place", name: "Ságvár" },
       { "@type": "City", name: "Siófok" },
       {
         "@type": "AdministrativeArea",
@@ -114,6 +118,7 @@ export default async function ServicePage({ params }: Props) {
         }
         title={service.title}
         description={service.summary}
+        visual={<EditorialImage src={getServiceVisual(slug)} />}
       >
         <div className="grid items-start gap-10 lg:grid-cols-[1.35fr_0.85fr]">
           <article className="space-y-9">
@@ -184,8 +189,9 @@ export default async function ServicePage({ params }: Props) {
             </p>
             <p className="mt-4 text-xs leading-6 text-slate-500">
               {en
-                ? "Exact scope, tax treatment and any external costs are confirmed in the quote. In-person help is primarily available in Siófok and the surrounding area, and across Somogy county. Visits further afield can be arranged in advance. Remote help and development are available across Hungary."
-                : "A pontos tartalmat, adótartalmat és külső költségeket az ajánlat rögzíti. Személyesen elsősorban Siófokon és környékén, valamint Somogy megyében segítek. Távolabbi kiszállás is kérhető előzetes egyeztetéssel. Távsegítség és fejlesztés országosan elérhető."}
+                ? "Exact scope, tax treatment and any external costs are confirmed in the quote."
+                : "A pontos tartalmat, adótartalmat és külső költségeket az ajánlat rögzíti."}{" "}
+              {supportPricing[lang].coverage}
             </p>
             <Link
               href={`/contact?topic=${({ "pc-epites": "hardware", "pc-bovites": "hardware", "diagnosztika-tavsegitseg": "hardware", "elektronikai-eszkozok": "hardware", "excel-automatizalas": "excel", "statisztikak-kimutatasok": "reports", webfejlesztes: "web" } as Record<string, string>)[slug] ?? "development"}`}

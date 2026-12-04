@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowUpRight,
   Monitor,
   Wrench,
   CircuitBoard,
@@ -44,20 +43,24 @@ export function ServicePaths({
           <Link
             key={service.slug}
             href={`/services/${service.slug}`}
-            className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-blue-400"
+            className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-blue-500 sm:p-6"
           >
-            <Icon className="h-6 w-6 text-blue-600" />
-            <h3 className="mt-5 text-xl font-bold tracking-tight text-slate-900">
-              {service.title}
+            <h3 className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900">
+              <span className="shrink-0 inline-flex size-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <span>{service.title}</span>
             </h3>
             <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
               {service.summary}
             </p>
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
               <span className="text-sm font-bold text-slate-900">
                 {service.price}
               </span>
-              <ArrowUpRight className="h-5 w-5 text-blue-600" />
+              <span className="text-sm font-semibold text-blue-700 group-hover:underline dark:text-blue-300">
+                {en ? "Details" : "Részletek"}
+              </span>
             </div>
           </Link>
         );

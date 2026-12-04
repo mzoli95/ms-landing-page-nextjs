@@ -85,14 +85,17 @@ export function ToyzumiStory({ lang }: { lang: Lang }) {
               className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7"
             >
               <div className="flex items-center justify-between">
-                <Icon className="h-6 w-6 text-blue-600" />
+                <h3 className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900">
+                  <Icon
+                    aria-hidden="true"
+                    className="size-6 shrink-0 text-blue-600"
+                  />
+                  <span>{title}</span>
+                </h3>
                 <span className="font-mono text-xs text-slate-500">
                   0{i + 1}
                 </span>
               </div>
-              <h3 className="mt-6 text-xl font-bold tracking-tight text-slate-900">
-                {title}
-              </h3>
               <p className="mt-4 text-sm leading-7 text-slate-600">{problem}</p>
               <p className="mt-5 text-[10px] font-bold tracking-widest text-blue-700 uppercase dark:text-blue-300">
                 {en ? "The response" : "A megoldás"}
@@ -109,8 +112,8 @@ export function ToyzumiStory({ lang }: { lang: Lang }) {
         </div>
         <p className="mt-5 max-w-4xl text-xs leading-6 text-slate-500">
           {en
-            ? "Procurement suggestions support decisions; they do not guarantee demand or eliminate overstock. Community features are capabilities, not a claim about an existing active user base."
-            : "A beszerzési javaslat döntést támogat: nem garantál keresletet és nem zárja ki a túlkészletet. A közösségi funkciók lehetőséget teremtenek a kapcsolatépítésre; nem állítanak már elért felhasználószámot vagy üzleti eredményt."}
+            ? "Procurement suggestions support decisions. They do not guarantee demand or eliminate overstock. Community features are capabilities, not a claim about an existing active user base."
+            : "A beszerzési javaslat döntést támogat: nem garantál keresletet és nem zárja ki a túlkészletet. A közösségi funkciók lehetőséget teremtenek a kapcsolatépítésre. Nem állítanak már elért felhasználószámot vagy üzleti eredményt."}
         </p>
       </Section>
       <Section

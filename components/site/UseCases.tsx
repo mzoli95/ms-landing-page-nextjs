@@ -173,14 +173,17 @@ export function UseCases({
             </div>
 
             <details className="group mt-5 border-t border-slate-200 pt-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-blue-700 marker:hidden dark:text-blue-300">
+              <summary className="flex cursor-pointer list-none items-center gap-3 text-sm font-bold text-blue-700 marker:hidden dark:text-blue-300">
+                <span
+                  aria-hidden="true"
+                  className="text-lg leading-none transition group-open:rotate-45"
+                >
+                  +
+                </span>
                 <span>
                   {lang === "en"
                     ? "Solution and outcome"
                     : "Megoldás és eredmény"}
-                </span>
-                <span className="text-lg leading-none transition group-open:rotate-45">
-                  +
                 </span>
               </summary>
 

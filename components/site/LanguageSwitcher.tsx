@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import type { Lang } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
+import styles from "./NavbarControls.module.css";
 
 export function LanguageSwitcher({ lang }: { lang: Lang }) {
   const router = useRouter();
@@ -15,17 +16,18 @@ export function LanguageSwitcher({ lang }: { lang: Lang }) {
   }
 
   return (
-    <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-1">
+    <div
+      className={styles.languages + " inline-flex items-stretch gap-0.5 p-0.5"}
+    >
       <button
         type="button"
         onClick={() => setLang("hu")}
         aria-pressed={lang === "hu"}
         lang="hu"
-        className={`min-h-11 min-w-10 rounded-md px-2 py-1 text-xs font-bold transition ${
-          lang === "hu"
-            ? "bg-slate-900 text-white"
-            : "text-slate-600 hover:text-slate-900"
-        }`}
+        className={
+          styles.language +
+          " min-w-9 rounded-[0.55rem] text-xs font-semibold transition-colors"
+        }
         aria-label={t.nav.languageSwitcher.hu}
       >
         HU
@@ -35,11 +37,10 @@ export function LanguageSwitcher({ lang }: { lang: Lang }) {
         onClick={() => setLang("en")}
         aria-pressed={lang === "en"}
         lang="en"
-        className={`min-h-11 min-w-10 rounded-md px-2 py-1 text-xs font-bold transition ${
-          lang !== "hu"
-            ? "bg-slate-900 text-white"
-            : "text-slate-600 hover:text-slate-900"
-        }`}
+        className={
+          styles.language +
+          " min-w-9 rounded-[0.55rem] text-xs font-semibold transition-colors"
+        }
         aria-label={t.nav.languageSwitcher.en}
       >
         EN

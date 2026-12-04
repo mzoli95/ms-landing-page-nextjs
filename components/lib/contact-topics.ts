@@ -1,5 +1,15 @@
 export const contactTopics = [
   {
+    id: "ai-automation",
+    hu: "AI, automatizálás vagy integráció",
+    en: "AI, automation or integration",
+  },
+  {
+    id: "monthly-support",
+    hu: "Havi IT- és fejlesztési órakeret",
+    en: "Monthly IT and development hours",
+  },
+  {
     id: "development",
     hu: "Egyedi szoftver vagy alkalmazás",
     en: "Custom software or application",

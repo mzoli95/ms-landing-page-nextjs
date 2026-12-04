@@ -51,8 +51,8 @@ export function getProjects(lang: Lang) {
             "Étlap, asztalok és munkatársak kezelése",
           ],
       scope: en
-        ? "On-site payment is currently confirmed by staff. Online payment and invoicing integrations are still being developed; selecting items does not charge a bank card."
-        : "A helyszíni fizetést jelenleg a személyzet igazolja. Az online fizetés és a számlázás integrációja még készül; a tételek kiválasztása önmagában nem bankkártyás terhelés.",
+        ? "On-site payment is currently confirmed by staff. Online payment and invoicing integrations are still being developed. Selecting items does not charge a bank card."
+        : "A helyszíni fizetést jelenleg a személyzet igazolja. Az online fizetés és a számlázás integrációja még készül. A tételek kiválasztása önmagában nem bankkártyás terhelés.",
       stack: ["React", "TypeScript", ".NET", "SQL Server", "Keycloak"],
     },
     {
@@ -78,7 +78,7 @@ export function getProjects(lang: Lang) {
           ],
       scope: en
         ? "Results describe the properties actually measured. Unavailable readings are marked separately. The tool is not an antivirus or a complete manufacturer hardware test."
-        : "Az eredmények a ténylegesen mért tulajdonságokra vonatkoznak; a hiányzó adatokat külön jelzi. Az eszköz nem vírusirtó és nem teljes körű gyártói hardverteszt.",
+        : "Az eredmények a ténylegesen mért tulajdonságokra vonatkoznak. A hiányzó adatokat külön jelzi. Az eszköz nem vírusirtó és nem teljes körű gyártói hardverteszt.",
       stack: ["C#", ".NET 10", "WPF / XAML", "Windows"],
     },
   ];
