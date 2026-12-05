@@ -170,10 +170,10 @@ export default async function HomePage() {
             </div>
           </div>
           <HeroBackdrop />
-          <div className="order-last grid gap-5 min-[1120px]:order-none min-[1120px]:grid-cols-2 min-[1120px]:items-end">
+          <div className="contents min-[1120px]:grid min-[1120px]:grid-cols-2 min-[1120px]:items-end min-[1120px]:gap-5">
             <Link
               href="/pricing?category=hardware"
-              className="group grid w-full max-w-[36rem] gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[420px]:grid-cols-2"
+              className="group order-last grid w-full max-w-[36rem] min-[1120px]:order-none gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[420px]:grid-cols-2"
             >
               {[
                 { Icon: MapPin, info: visit },
@@ -197,30 +197,53 @@ export default async function HomePage() {
                 {en ? "Travel and support fees" : "Kiszállási és szervizdíjak"}
               </span>
             </Link>
-            <Link
-              href="/portfolio#sagvar-project-title"
-              prefetch={false}
-              className="group hidden w-full max-w-md items-start gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 transition-colors hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[1120px]:flex min-[1120px]:justify-self-end"
+            <aside
+              aria-labelledby="hero-business-insights"
+              className="order-last min-w-0 min-[1120px]:order-none"
             >
-              <PanelsTopLeft
-                className="mt-0.5 size-5 shrink-0 text-(--hero-accent)"
-                aria-hidden="true"
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold group-hover:underline">
-                  {en ? "Ságvárért community portal" : "Ságvárért közösségi portál"}
-                </span>
-                <span className="mt-1 block text-sm leading-5 text-(--hero-copy)">
-                  {en
-                    ? "Local ideas, issue reports and events in one place."
-                    : "Helyi ötletek, hibabejelentések és programok egy felületen."}
-                </span>
-              </span>
-              <ArrowUpRight
-                className="mt-0.5 size-4 shrink-0 text-(--hero-accent)"
-                aria-hidden="true"
-              />
-            </Link>
+              <h2
+                id="hero-business-insights"
+                className="mb-2 text-sm font-bold text-(--hero-accent)"
+              >
+                {en ? "Did you know?" : "Tudtad?"}
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <article className="flex flex-col rounded-xl border border-(--hero-border) bg-(--hero-card) p-4">
+                  <h3 className="text-sm font-bold">
+                    {en ? "A clearer view of your stock" : "Pontosabb készletnyilvántartás"}
+                  </h3>
+                  <p className="mt-1 flex-1 text-sm leading-5 text-(--hero-copy)">
+                    {en
+                      ? "Top Labels replaced paper and spreadsheets with a shared stock system. Inventory became more accurate and orders were easier to fulfil."
+                      : "A Top Labels közös készletnyilvántartásra váltott. Pontosabb lett a készlet, és gördülékenyebb a rendelések teljesítése."}
+                  </p>
+                  <a
+                    className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-(--hero-accent) underline underline-offset-4"
+                    href="https://www.nist.gov/mep/successstories/2024/top-labels-inc-inventory-management-system"
+                  >
+                    {en ? "Case study · NIST" : "NIST-esettanulmány"}
+                    <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </article>
+                <article className="flex flex-col rounded-xl border border-(--hero-border) bg-(--hero-card) p-4">
+                  <h3 className="text-sm font-bold">
+                    {en ? "20 minutes a day adds up" : "Napi 20 perc is összeadódik"}
+                  </h3>
+                  <p className="mt-1 flex-1 text-sm leading-5 text-(--hero-copy)">
+                    {en
+                      ? "If copying data takes 20 minutes a day, that is 6 hours and 40 minutes over 20 working days."
+                      : "Ha napi 20 perc megy el adatmásolásra, az 20 munkanap alatt 6 óra 40 perc."}
+                  </p>
+                  <Link
+                    className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-(--hero-accent) underline underline-offset-4"
+                    href="#ai-demok"
+                  >
+                    {en ? "See automation demos" : "Automatizálási demók"}
+                    <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                </article>
+              </div>
+            </aside>
           </div>
           <div className="min-w-0">
             <nav
@@ -425,10 +448,12 @@ export default async function HomePage() {
                   ],
 
               Icon: Code2,
-              title: en ? "Custom software" : "Egyedi szoftverfejlesztés",
+              title: en
+                ? "Custom records and digital workflows"
+                : "Egyedi nyilvántartók és digitális munkafolyamatok",
               desc: en
-                ? "Bring scattered records, bookings or approvals into one tool that fits your workflow."
-                : "Táblázatokban és e-mailekben szétszórt adatokból használható nyilvántartás, foglalási rendszer vagy belső alkalmazás. Saját ötlettel is kereshetsz.",
+                ? "Track jobs, quote versions and approvals in one system built around the way your team works."
+                : "Kövesd egy helyen, ki min dolgozik, mi vár jóváhagyásra, és melyik ajánlatot fogadta el az ügyfél.",
               href: "/contact?topic=development",
               cta: en ? "Discuss my idea" : "Elmondom az ötletem",
             },
