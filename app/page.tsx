@@ -21,6 +21,8 @@ import {
   Bell,
   Plug,
   PanelsTopLeft,
+  MapPin,
+  ArrowUpRight,
 } from "lucide-react";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { getLangFromCookies } from "@/components/lib/i18n";
@@ -53,6 +55,7 @@ export default async function HomePage() {
   const lang = await getLangFromCookies();
   const en = lang === "en";
   if (flags.comingSoon) return <ComingSoon lang={lang} />;
+  const { visit, remote } = supportPricing[lang];
 
   const examples = [
     {
@@ -107,7 +110,7 @@ export default async function HomePage() {
   return (
     <LandingMotion>
       <section className={styles.hero}>
-        <Container className="grid gap-5 pt-9 pb-12 sm:gap-7 sm:pt-16 sm:pb-16">
+        <Container className="grid gap-5 pt-9 pb-12 sm:gap-7 sm:pt-16 sm:pb-16 xl:max-w-7xl 2xl:max-w-[84rem]">
           <div>
             <p className="text-sm font-bold tracking-widest text-(--hero-accent) uppercase">
               {en
@@ -116,13 +119,13 @@ export default async function HomePage() {
             </p>
             <h1 className="mt-3 max-w-[39rem] text-[clamp(1.9rem,8vw,2.4rem)] leading-[1.08] font-bold tracking-tight text-balance sm:mt-5 sm:text-6xl">
               {en
-                ? "From PC repairs to custom software."
-                : "PC-szerviztől az egyedi szoftverig."}
+                ? "Less admin. More time for your business."
+                : "Kevesebb adminisztráció. Több idő a vállalkozásodra."}
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-(--hero-copy) sm:mt-6 sm:text-lg sm:leading-8">
               {en
-                ? "I fix computers, build websites and connect business systems. I use AI where it helps with recurring tasks, such as document processing."
-                : "Gépet javítok, weboldalt készítek és üzleti rendszereket kötök össze. AI-val ott segítek, ahol kevesebb kézi munka maradhat, például az iratfeldolgozásnál."}
+                ? "AI and automation, custom software and dependable IT support for small and medium-sized businesses. In person around Siófok, online across Hungary."
+                : "Automatizálás, mesterséges intelligencia, egyedi szoftverek és megbízható informatikai támogatás kis- és középvállalkozásoknak. Személyesen Siófok környékén, online országszerte."}
             </p>
             <div className="mt-5 grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-stretch gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
@@ -159,7 +162,33 @@ export default async function HomePage() {
             </div>
           </div>
           <HeroBackdrop />
-          <div className="min-[1120px]:mt-8">
+          <Link
+            href="/pricing?category=hardware"
+            className="group order-last grid w-full max-w-[36rem] gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[420px]:grid-cols-2 min-[1120px]:order-none"
+          >
+            {[
+              { Icon: MapPin, info: visit },
+              { Icon: Headset, info: remote },
+            ].map(({ Icon, info: [label, detail] }) => (
+              <span key={label} className="flex items-start gap-2.5">
+                <Icon
+                  className="mt-0.5 size-4 shrink-0 text-(--hero-accent)"
+                  aria-hidden="true"
+                />
+                <span>
+                  <span className="block text-sm font-bold">{label}</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-(--hero-copy)">
+                    {detail}
+                  </span>
+                </span>
+              </span>
+            ))}
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-(--hero-accent) group-hover:underline min-[420px]:col-span-2">
+              <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+              {en ? "Travel and support fees" : "Kiszállási és szervizdíjak"}
+            </span>
+          </Link>
+          <div className="min-w-0">
             <nav
               aria-label={
                 en ? "Choose your starting point" : "Válassz kiindulópontot"
@@ -224,14 +253,18 @@ export default async function HomePage() {
               </Link>
             </nav>
           </div>
-          <div className="max-w-2xl border-t border-(--hero-border) pt-3 text-[13px] leading-5 text-(--hero-copy) sm:border-0 sm:pt-0 sm:text-sm sm:leading-6">
-            <p>{supportPricing[lang].summary}</p>
-            <Link
-              href="/pricing?category=hardware"
-              className="inline-flex min-h-8 items-center font-semibold text-(--hero-accent) underline underline-offset-4"
-            >
-              {en ? "Travel and support fees" : "Kiszállási és szervizdíjak"}
-            </Link>
+        </Container>
+      </section>
+
+      <section className="border-b border-slate-200 bg-blue-50/80 dark:border-slate-800 dark:bg-slate-950">
+        <Container className="py-6 sm:py-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700 dark:text-blue-300">{en ? "Featured service" : "Kiemelt szolgáltatás"}</p>
+              <h2 className="mt-1 text-xl font-bold text-slate-950 sm:text-2xl dark:text-white">{en ? "AI that removes repetitive admin work" : "AI, ami leveszi a válladról az ismétlődő adminisztrációt"}</h2>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">{en ? "Document processing, email triage, internal assistants and connected workflows — with human review where it matters." : "Iratfeldolgozás, e-mail-rendezés, belső asszisztensek és összekapcsolt folyamatok – emberi ellenőrzéssel ott, ahol számít."}</p>
+            </div>
+            <Link href="#automatizalas" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800">{en ? "Explore AI solutions" : "AI-megoldások megtekintése"}</Link>
           </div>
         </Container>
       </section>
@@ -245,7 +278,7 @@ export default async function HomePage() {
             : "Induljunk abból, ami most elakad. Mutatok két tipikus helyzetet és azt, mit lehet rajtuk javítani."
         }
       >
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {[
             {
               id: "otthon",
@@ -345,6 +378,36 @@ export default async function HomePage() {
               href: "/contact?topic=development",
               cta: en ? "Discuss my idea" : "Elmondom az ötletem",
             },
+            {
+              id: "ai-automatizalas",
+              scenario: null,
+              image: "/images/landing-workstation.webp",
+              samples: en
+                ? ["AI document processing", "Email triage", "Workflow automation"]
+                : ["AI iratfeldolgozás", "E-mail-rendezés", "Folyamatautomatizálás"],
+              Icon: Workflow,
+              title: en ? "AI and business automation" : "AI és üzleti automatizálás",
+              desc: en
+                ? "Turn repetitive documents, emails and spreadsheet work into a clear, reviewable workflow with AI where it actually helps."
+                : "A visszatérő dokumentum-, e-mail- és Excel-munkát átlátható, ellenőrizhető folyamattá alakítjuk – AI-val ott, ahol tényleg segít.",
+              href: "/services/ai-automatizalas",
+              cta: en ? "Explore AI solutions" : "AI-megoldások megtekintése",
+            },
+            {
+              id: "ai-felmeres",
+              scenario: null,
+              image: "/images/editorial-development.webp",
+              samples: en
+                ? ["Process review", "Quick-win roadmap", "ROI estimate"]
+                : ["Folyamatfelmérés", "Gyors nyereségek", "Megtérülési becslés"],
+              Icon: ChartNoAxesCombined,
+              title: en ? "AI opportunity assessment" : "Céges AI-felmérés",
+              desc: en
+                ? "We map one business process and identify the first realistic AI or automation improvement — without selling you a black box."
+                : "Feltérképezünk egy üzleti folyamatot, és megmutatjuk az első reális AI- vagy automatizálási lehetőséget – fekete doboz és felesleges fejlesztés nélkül.",
+              href: "/contact?topic=ai-assessment",
+              cta: en ? "Book an assessment" : "AI-felmérést kérek",
+            },
           ].map(
             ({
               id,
@@ -427,6 +490,32 @@ export default async function HomePage() {
         </Link>
       </Section>
 
+      <Section
+        tone="slate"
+        eyebrow={en ? "Start with the problem" : "Induljunk abból, ami most elakad"}
+        title={en ? "Where could your business save time?" : "Melyik visszatérő feladat viszi el az idődet?"}
+        description={en ? "Practical improvements first: we find the manual steps, then choose the simplest reliable solution." : "Először a folyamatot nézzük meg, nem a technológiát erőltetjük. Megkeressük a kézi lépéseket, majd a legegyszerűbb megbízható megoldást választjuk."}
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {(en ? [
+            ["I spend hours in Excel", "Excel automation and reporting"],
+            ["Quotes take too long", "Quote generator and integrations"],
+            ["Documents arrive in many formats", "AI document processing"],
+            ["Our IT only works when I fix it", "Ongoing business IT support"],
+          ] : [
+            ["Órákat töltök Excelben", "Excel-automatizálás és riportok"],
+            ["Túl lassú az ajánlatadás", "Ajánlatgenerátor és integrációk"],
+            ["Többféle PDF-et dolgozunk fel", "AI-alapú iratfeldolgozás"],
+            ["Mindig nekem kell megoldani az IT-t", "Folyamatos céges IT-támogatás"],
+          ]).map(([problem, solution]) => (
+            <Link key={problem} href="/contact" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg">
+              <p className="font-bold text-slate-900">{problem}</p>
+              <p className="mt-3 text-sm leading-6 text-blue-700 group-hover:underline">{solution}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
       <div id="automatizalas" className="scroll-mt-24">
         <Section
           className={styles.automationBand}
@@ -437,6 +526,34 @@ export default async function HomePage() {
               : "Kevesebb kézi munka az adataiddal"
           }
         >
+          <div className="mb-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {(en
+              ? [
+                  ["AI document processing", "Invoices, PDFs and delivery notes become reviewable data.", "From 149,000 HUF"],
+                  ["Intelligent email handling", "Classify incoming requests, draft replies and create follow-up tasks.", "From 99,000 HUF"],
+                  ["Company AI assistant", "A permission-aware assistant that answers from your internal documents.", "From 249,000 HUF"],
+                  ["Business process automation", "Connect the tools you already use and remove repetitive copying.", "From 129,000 HUF"],
+                  ["AI opportunity assessment", "A practical review that identifies where AI can save time in your company.", "39,900 HUF"],
+                  ["AI training for teams", "Hands-on, safe AI workflows for everyday office work.", "29,900 HUF / session"],
+                ]
+              : [
+                  ["AI-alapú iratfeldolgozás", "Számlák, PDF-ek és szállítólevelek adataiból ellenőrizhető adatlap.", "149 000 Ft-tól"],
+                  ["Intelligens e-mail-feldolgozás", "Beérkező megkeresések kategorizálása, választervezetek és feladatok.", "99 000 Ft-tól"],
+                  ["Céges AI-asszisztens", "Jogosultságkezelt asszisztens a saját dokumentumaid és tudásanyagod alapján.", "249 000 Ft-tól"],
+                  ["Üzleti folyamatok automatizálása", "A már használt eszközök összekapcsolása, ismétlődő másolás nélkül.", "129 000 Ft-tól"],
+                  ["Céges AI-felmérés", "Gyakorlati áttekintés arról, hol takaríthat meg időt az AI.", "39 900 Ft"],
+                  ["AI-oktatás vállalkozásoknak", "Biztonságos, mindennap használható AI-munkafolyamatok a csapatnak.", "29 900 Ft / alkalom"],
+                ]).map(([title, text, price]) => (
+              <article key={title} className="flex flex-col rounded-2xl border border-blue-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{text}</p>
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-700">
+                  <span className="text-sm font-bold text-blue-700 dark:text-blue-300">{price}</span>
+                  <Link href="/contact?topic=ai" className="text-sm font-semibold text-slate-900 underline underline-offset-4 dark:text-white">{en ? "Discuss" : "Egyeztetek"}</Link>
+                </div>
+              </article>
+            ))}
+          </div>
           <AutomationSamples en={en} />
           <div className="grid gap-4 md:grid-cols-3">
             {examples.map(({ Icon, title, text }) => (

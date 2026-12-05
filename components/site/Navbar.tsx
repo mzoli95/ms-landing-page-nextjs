@@ -114,7 +114,9 @@ export function Navbar({
       ref={header}
       className={styles.shell + " sticky top-0 z-50 border-b backdrop-blur-xl"}
     >
-      <Container className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 xl:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:gap-x-3">
+      <Container
+        className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 xl:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:gap-x-3 ${pathname === "/" ? "xl:max-w-7xl 2xl:max-w-[84rem]" : ""}`}
+      >
         <Link
           href="/"
           onClick={() => setOpen(false)}
