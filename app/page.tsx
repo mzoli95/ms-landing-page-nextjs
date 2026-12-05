@@ -213,8 +213,8 @@ export default async function HomePage() {
                 </span>
                 <span className={heroCardDetail}>
                   {en
-                    ? "PC repair, setup or a personal project"
-                    : "Gépjavítás, beállítás vagy saját ötlet"}
+                    ? "A PC that freezes, overheats or won’t start"
+                    : "Lefagy, melegszik vagy nem indul a gép"}
                 </span>
               </Link>
               <Link href="#vallalkozas" className={heroCard}>
@@ -226,7 +226,7 @@ export default async function HomePage() {
                   <span>{en ? "For my business" : "Vállalkozásom van"}</span>
                 </span>
                 <span className={heroCardDetail}>
-                  {en ? "Business IT and websites" : "Céges IT és weboldal"}
+                  {en ? "Disorganised access or a website that needs work" : "Kusza céges hozzáférések vagy elavult weboldal"}
                 </span>
               </Link>
               <Link href="#automatizalas" className={heroCard}>
@@ -241,8 +241,8 @@ export default async function HomePage() {
                 </span>
                 <span className={heroCardDetail}>
                   {en
-                    ? "Connect systems, process documents and automate reports"
-                    : "Rendszerösszekötés, iratfeldolgozás és riportok"}
+                    ? "Copying data between documents and systems"
+                    : "Kézi adatmásolás iratok és rendszerek között"}
                 </span>
               </Link>
               <Link href="#havi-orakeret" className={heroCard}>
@@ -255,8 +255,8 @@ export default async function HomePage() {
                 </span>
                 <span className={heroCardDetail}>
                   {en
-                    ? "Hours for IT and small improvements"
-                    : "Órakeret IT-ra és fejlesztésre"}
+                    ? "Recurring IT issues and updates piling up"
+                    : "Visszatérő IT-hibák és elmaradó frissítések"}
                 </span>
               </Link>
             </nav>
@@ -296,12 +296,12 @@ export default async function HomePage() {
               id: "otthon",
               scenario: en
                 ? [
-                    "The laptop takes minutes to start and freezes during everyday use.",
-                    "I check the drive, memory and startup programs. If the drive is the bottleneck, we can discuss an SSD upgrade and data transfer.",
+                    "A work laptop restarts during video calls under load. It then sometimes fails to see the drive, which holds files without a backup.",
+                    "I prioritise protecting the files, then check storage health, temperatures, memory and power. I test the likely cause before recommending a repair.",
                   ]
                 : [
-                    "A laptop percekig indul, és a mindennapi használat közben megakad.",
-                    "Megnézem a háttértárat, a memóriát és az induló programokat. Ha a háttértár fogja vissza a gépet, egyeztetünk SSD-bővítésről és adatköltöztetésről.",
+                    "A munkára használt laptop videóhívás közben újraindul, utána néha a háttértárat sem látja. Fontos fájlok csak ezen a gépen vannak.",
+                    "Először a fájlok biztonságát nézem meg, utána ellenőrzöm a háttértárat, a hőfokokat, a memóriát és a tápellátást. A javításról a tesztek alapján egyeztetünk.",
                   ],
               samples: en
                 ? [
@@ -327,12 +327,12 @@ export default async function HomePage() {
               id: "vallalkozas",
               scenario: en
                 ? [
-                    "A new colleague starts, but email, shared files and the printer are not ready.",
-                    "I set up the workstation, test access with the colleague and leave a checklist for the next new starter.",
+                    "The office uses shared accounts, and when someone leaves, it is hard to tell which mailboxes, files and systems they can still access.",
+                    "I map accounts and permissions, agree who owns each resource, then introduce individual access and a checklist for joiners and leavers.",
                   ]
                 : [
-                    "Új kolléga érkezik, de az e-mail, a közös mappák és a nyomtató még nem működik nála.",
-                    "Beállítom a munkaállomást, a kollégával együtt ellenőrzöm a hozzáféréseket, és készítek egy listát a következő belépéshez.",
+                    "Az irodában közös fiókokat használnak. Ha valaki kilép, nehéz megállapítani, melyik postafiókhoz, mappához és rendszerhez fér még hozzá.",
+                    "Feltérképezem a fiókokat és jogosultságokat, egyeztetem az egyes rendszerek felelőseit, majd egyéni hozzáféréseket és belépési-kilépési ellenőrzőlistát alakítok ki.",
                   ],
               samples: en
                 ? [
@@ -356,7 +356,15 @@ export default async function HomePage() {
             },
             {
               id: "weboldalak",
-              scenario: null,
+              scenario: en
+                ? [
+                    "An online shop and a physical store share stock, but orders arrive through several channels. A sold-out item can still be ordered online.",
+                    "I map the order and stock flow, link the shop to a shared stock record, and test what happens on payment, cancellation and pickup.",
+                  ]
+                : [
+                    "A webshop és az üzlet közös készletből dolgozik, de a rendelések több helyről érkeznek. A boltban elfogyott termék még megrendelhető a weben.",
+                    "Feltérképezem a rendelés és a készlet útját, összekötöm a webshopot a közös nyilvántartással, majd tesztelem a fizetés, lemondás és átvétel eseteit.",
+                  ],
               image: editorial.development,
               samples: en
                 ? ["Service website", "Booking page", "Online shop"]
@@ -372,7 +380,15 @@ export default async function HomePage() {
             },
             {
               id: "fejlesztes",
-              scenario: null,
+              scenario: en
+                ? [
+                    "Quotes live in Excel, approvals in email, and job status in a separate calendar. It is hard to tell which version a customer approved.",
+                    "I build a shared application with quote versions, approval history and job statuses, then bring in the existing records and test a real workflow with the team.",
+                  ]
+                : [
+                    "Az ajánlatok Excelben, a jóváhagyások e-mailben, a munkák állapota külön naptárban van. Nehéz visszakeresni, melyik ajánlatot fogadta el az ügyfél.",
+                    "Egy alkalmazásban követhetővé teszem az ajánlatverziókat, a jóváhagyásokat és a munkák állapotát. Behozom a meglévő adatokat, és a csapattal kipróbálunk egy teljes ügyet.",
+                  ],
               image: editorial.reporting,
               samples: en
                 ? ["Quote calculator", "Stock tracking", "Approval workflow"]
@@ -392,7 +408,15 @@ export default async function HomePage() {
             },
             {
               id: "ai-automatizalas",
-              scenario: null,
+              scenario: en
+                ? [
+                    "Invoices and delivery notes arrive as PDFs and scans from different suppliers. Staff retype the data and sometimes miss duplicates or quantity mismatches.",
+                    "I extract the required fields, check for duplicates and compare quantities with order records. Uncertain or mismatched items go to a reviewer before export.",
+                  ]
+                : [
+                    "A számlák és szállítólevelek PDF-ként vagy szkennelve érkeznek. Az adatokat kézzel másolják, közben néha duplikátum vagy mennyiségi eltérés marad észrevétlen.",
+                    "Kinyerem a szükséges mezőket, ellenőrzöm a duplikátumokat, és összevetem a mennyiségeket a rendelésekkel. A bizonytalan vagy eltérő tételek export előtt ellenőrzésre kerülnek.",
+                  ],
               image: "/images/landing-workstation.webp",
               samples: en
                 ? ["AI document processing", "Email triage", "Workflow automation"]
@@ -407,7 +431,15 @@ export default async function HomePage() {
             },
             {
               id: "ai-felmeres",
-              scenario: null,
+              scenario: en
+                ? [
+                    "Customer enquiries are handled through email and spreadsheets. The team wants an AI assistant but cannot yet tell whether sorting requests or drafting replies would save more time.",
+                    "I review a sample of enquiries with the team, measure the manual steps and assess data risks. Then I outline a small pilot with a clear success measure.",
+                  ]
+                : [
+                    "Az ügyfélmegkereséseket e-mailben és táblázatban kezelik. A cég AI-t szeretne, de még nem tudja, hogy a levelek szétválogatása vagy a válaszírás visz el több időt.",
+                    "A csapattal átnézek egy mintát, felmérem a kézi munka idejét és az adatkezelési kockázatokat. Ezután javaslok egy kis próbát, előre meghatározott sikerkritériummal.",
+                  ],
               image: editorial.planning,
               samples: en
                 ? ["Process review", "Quick-win roadmap", "ROI estimate"]
@@ -458,27 +490,25 @@ export default async function HomePage() {
                     />
                     <span>{title}</span>
                   </h3>
-                  <p className="mb-3 mt-3 flex-1 leading-7 text-slate-600">
+                  <p className="mb-3 mt-3 leading-7 text-slate-600">
                     {desc}
                   </p>
-                  {scenario && (
-                    <dl className="my-3 grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
-                      <div>
-                        <dt className="font-bold text-slate-900">
-                          {en ? "What is getting stuck?" : "Mi akad el?"}
-                        </dt>
-                        <dd className="text-slate-600">{scenario[0]}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-bold text-slate-900">
-                          {en
-                            ? "What I would do"
-                            : "Mit nézek meg vagy állítok be?"}
-                        </dt>
-                        <dd className="text-slate-600">{scenario[1]}</dd>
-                      </div>
-                    </dl>
-                  )}
+                  <dl className="my-3 grid flex-1 content-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
+                    <div>
+                      <dt className="font-bold text-slate-900">
+                        {en ? "Example problem" : "Példahelyzet"}
+                      </dt>
+                      <dd className="text-slate-600">{scenario[0]}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-bold text-slate-900">
+                        {en
+                          ? "What I would do"
+                          : "Így oldanám meg"}
+                      </dt>
+                      <dd className="text-slate-600">{scenario[1]}</dd>
+                    </div>
+                  </dl>
                   <ul className="my-3 flex flex-wrap gap-2 text-sm text-slate-700">
                     {samples.map((sample) => (
                       <li
