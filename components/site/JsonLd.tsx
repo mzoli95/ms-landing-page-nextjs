@@ -15,8 +15,8 @@ export function JsonLd({ lang }: { lang: Lang }) {
     { "@type": "Country", name: en ? "Hungary" : "Magyarország" },
   ];
   const description = en
-    ? "Custom software, websites, automation and PC support in the Ságvár and Siófok area. On-site within 60 km of Siófok by road. Remote help across Hungary."
-    : "Egyedi szoftver, weboldal, automatizálás és PC-s segítség Ságvár és Siófok térségében. Kiszállás Siófoktól közúton 60 km-ig. Távsegítség országszerte.";
+    ? "Custom software, websites, automation and PC support in Ságvár and the Siófok area. On-site within 60 km of Siófok by road. Remote help across Hungary. Based in Ságvár."
+    : "Egyedi szoftver, weboldal, automatizálás és PC-s segítség Ságváron, Siófokon és környékükön. Kiszállás Siófoktól közúton 60 km-ig. Távsegítség országszerte. A Molnár Systems Ságváron működik.";
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -26,7 +26,7 @@ export function JsonLd({ lang }: { lang: Lang }) {
         name: site.name,
         url: site.url,
         logo: site.url + "/icon-512.png",
-        image: `${site.url}/social/share-${lang}-v7.png`,
+        image: `${site.url}/social/share-${lang}-v8.png`,
         email: site.email,
         ...(flags.showPhone ? { telephone: site.phone } : {}),
         areaServed,
@@ -46,7 +46,7 @@ export function JsonLd({ lang }: { lang: Lang }) {
         "@id": site.url + "#service",
         name: site.name,
         url: site.url,
-        image: `${site.url}/social/share-${lang}-v7.png`,
+        image: `${site.url}/social/share-${lang}-v8.png`,
         email: site.email,
         ...(flags.showPhone ? { telephone: site.phone } : {}),
         description,

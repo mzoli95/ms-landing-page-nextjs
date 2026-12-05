@@ -10,7 +10,7 @@ import { LegacyServiceLinks } from "./LegacyServiceLinks";
 
 const hungarianMetadata = pageMetadata(
   "Szolgáltatások – PC-szerviz, fejlesztés, AI és integráció",
-  "PC-szerviz, weboldal, egyedi szoftver, céges IT, AI és automatizálás magánszemélyeknek és vállalkozásoknak Ságvár és Siófok térségében.",
+  "PC-szerviz, weboldal, egyedi szoftver, céges IT, AI és automatizálás magánszemélyeknek és vállalkozásoknak Ságváron, Siófokon és környékükön.",
   "/services",
 );
 

@@ -256,8 +256,8 @@ export default async function ServicePage({ params }: Props) {
             className="text-sm font-bold text-blue-700 dark:text-blue-300"
           >
             {en
-              ? "On-site help around Siófok"
-              : "Személyes segítség Siófok környékén"}{" "}
+              ? "On-site help in Ságvár and the Siófok area"
+              : "Személyes segítség Ságváron, Siófokon és környékükön"}{" "}
             →
           </Link>
         </div>

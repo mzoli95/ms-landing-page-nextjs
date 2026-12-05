@@ -36,7 +36,7 @@ import { Section } from "@/components/ui/Section";
 
 const hungarianMetadata = pageMetadata(
   "Helyi IT-segítség, webfejlesztés és automatizálás",
-  "PC-szerviz, szoftverfejlesztés és automatizálás Ságvár és Siófok térségében. Kiszállás 4 900 Ft-tól, országos távsegítség 5 000 Ft az első 30 percre.",
+  "PC-szerviz, szoftverfejlesztés és automatizálás Ságváron, Siófokon és környékükön. Kiszállás 4 900 Ft-tól, országos távsegítség 5 000 Ft az első 30 percre.",
   "/",
 );
 
@@ -116,8 +116,8 @@ export default async function HomePage() {
           <div>
             <p className="text-sm font-bold tracking-widest text-(--hero-accent) uppercase">
               {en
-                ? "Local IT support and development"
-                : "Helyi IT-segítség és fejlesztés"}
+                ? "Local IT support and development · Ságvár and the Siófok area"
+                : "Helyi IT-segítség és fejlesztés · Ságvár, Siófok és környéke"}
             </p>
             <h1 className="mt-3 max-w-[39rem] text-[clamp(1.9rem,8vw,2.4rem)] leading-[1.08] font-bold tracking-tight text-balance sm:mt-5 sm:text-6xl">
               {en
@@ -126,8 +126,8 @@ export default async function HomePage() {
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-(--hero-copy) sm:mt-6 sm:text-lg sm:leading-8">
               {en
-                ? "AI and automation, custom software and dependable IT support for small and medium-sized businesses. In person around Siófok, online across Hungary."
-                : "Automatizálás, mesterséges intelligencia, egyedi szoftverek és megbízható informatikai támogatás kis- és középvállalkozásoknak. Személyesen Siófok környékén, online országszerte."}
+                ? "AI and automation, custom software and dependable IT support for small and medium-sized businesses. Based in Ságvár, with on-site support in the Siófok area and remote support across Hungary."
+                : "Automatizálás, mesterséges intelligencia, egyedi szoftverek és megbízható informatikai támogatás kis- és középvállalkozásoknak. Ságváron dolgozom, Siófokon és környékén is vállalok kiszállást. Online országszerte segítek."}
             </p>
             <div className="mt-5 grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-stretch gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
@@ -735,8 +735,8 @@ export default async function HomePage() {
         <Steps lang={lang} />
         <p className="mt-6 max-w-2xl leading-7 text-slate-600">
           {en
-            ? "You work directly with me, the developer behind Molnár Systems. I visit locations within 60 km of Siófok and work remotely across Hungary."
-            : "Közvetlenül velem, a Molnár Systems fejlesztőjével egyeztetsz. Siófok 60 km-es körzetében személyesen, országszerte online segítek."}
+            ? "You work directly with me, the developer behind Molnár Systems. I’m based in Ságvár and offer on-site visits within 60 km of Siófok and remote support across Hungary."
+            : "Közvetlenül velem, a Molnár Systems fejlesztőjével egyeztetsz. Ságváron dolgozom, Siófok 60 km-es körzetében vállalok kiszállást, online pedig országszerte segítek."}
         </p>
         <Link className={textLink} href="/about">
           {en ? "About me" : "Ismerj meg"}
@@ -786,8 +786,8 @@ export async function generateMetadata() {
     ? "Molnár Systems – AI Integration and Custom Software"
     : "Molnár Systems – AI-integráció és egyedi fejlesztés";
   const shareDescription = en
-    ? "AI integration, Excel automation, websites and custom business apps. PC repair and builds for individuals too, around Siófok."
-    : "AI-integráció, Excel-automatizálás, weboldalak és egyedi alkalmazások vállalkozásoknak. PC-szerviz és gépépítés magánszemélyeknek is, Siófok környékén.";
+    ? "AI integration, Excel automation, websites and custom business apps. PC repair and builds for individuals too, in Ságvár and the Siófok area."
+    : "AI-integráció, Excel-automatizálás, weboldalak és egyedi alkalmazások vállalkozásoknak. PC-szerviz és gépépítés magánszemélyeknek is, Ságváron, Siófokon és környékükön.";
   return {
     ...metadata,
     title: { absolute: title },

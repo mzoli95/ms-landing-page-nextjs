@@ -10,8 +10,8 @@ import { editorial } from "@/components/lib/page-visuals";
 import { Button } from "@/components/ui/Button";
 
 const hungarianMetadata = pageMetadata(
-  "PC-építés, bővítés és diagnosztika Siófok környékén",
-  "PC-építés, RAM/SSD-bővítés és diagnosztika Ságvár és Siófok térségében. Kiszállás Siófoktól 60 km-ig, országos távsegítség 5 000 Ft az első 30 percre.",
+  "PC-építés, bővítés és diagnosztika Ságváron, Siófokon és környékükön",
+  "PC-építés, RAM/SSD-bővítés és diagnosztika Ságváron, Siófokon és környékükön. Kiszállás Siófoktól 60 km-ig, országos távsegítség 5 000 Ft az első 30 percre.",
   "/services/pc-hardver",
 );
 

@@ -14,11 +14,11 @@ export function getServiceSearch(
   const content: Record<string, SearchContent> = {
     "pc-epites": {
       title: en
-        ? "Custom gaming and work PC builds in Siófok"
-        : "Gamer és munka PC építés Siófokon",
+        ? "Custom gaming and work PC builds in Ságvár and Siófok"
+        : "Gamer és munka PC-építés Ságváron és Siófokon",
       description: en
-        ? "Custom PC assembly, parts selection, compatibility checks and basic testing. For gaming, work and creative applications. Siófok area and Somogy county."
-        : "Egyedi PC-építés játékhoz, munkához és kreatív feladatokhoz. Alkatrészválasztás, kompatibilitás-ellenőrzés, összeszerelés és alapteszt Siófokon és Somogy megyében.",
+        ? "Custom PC assembly, parts selection, compatibility checks and basic testing. For gaming, work and creative applications. Ságvár and the Siófok area, Somogy county."
+        : "Egyedi PC-építés játékhoz, munkához és kreatív feladatokhoz. Alkatrészválasztás, kompatibilitás-ellenőrzés, összeszerelés és alapteszt Ságváron, Siófokon és környékükön.",
       faq: en
         ? [
             [
@@ -43,11 +43,11 @@ export function getServiceSearch(
     },
     "pc-bovites": {
       title: en
-        ? "RAM and SSD upgrades, PC upgrades in Siófok"
-        : "RAM- és SSD-bővítés, PC-bővítés Siófokon",
+        ? "RAM and SSD upgrades, PC upgrades in Ságvár and Siófok"
+        : "RAM- és SSD-bővítés, PC-bővítés Ságváron és Siófokon",
       description: en
-        ? "Memory and storage upgrades with compatibility checks. Review your existing computer before buying parts. Siófok area and Somogy county, further afield by arrangement."
-        : "RAM- és SSD-bővítés, alkatrészcsere és adatköltöztetés kompatibilitás-ellenőrzéssel. Meglévő számítógépek bővítése Siófokon és Somogy megyében.",
+        ? "Memory and storage upgrades with compatibility checks. Review your existing computer before buying parts. Ságvár and the Siófok area, Somogy county, further afield by arrangement."
+        : "RAM- és SSD-bővítés, alkatrészcsere és adatköltöztetés kompatibilitás-ellenőrzéssel. Meglévő számítógépek bővítése Ságváron, Siófokon és környékükön.",
       faq: en
         ? [
             [
@@ -72,11 +72,11 @@ export function getServiceSearch(
     },
     "diagnosztika-tavsegitseg": {
       title: en
-        ? "PC diagnostics in Siófok and remote support"
-        : "PC-diagnosztika Siófokon és távsegítség",
+        ? "PC diagnostics in Ságvár and Siófok, plus remote support"
+        : "PC-diagnosztika Ságváron és Siófokon, távsegítség",
       description: en
-        ? "Help with a slow computer, software errors and settings. Remote support across Hungary or on-site assessment around Siófok. A focused initial check from HUF 5,000."
-        : "Lassú számítógép, hibázó program vagy elakadt beállítás? PC-diagnosztika Siófok környékén, távsegítség országosan. Rövid alapellenőrzés 5 000 Ft-tól.",
+        ? "Help with a slow computer, software errors and settings. Remote support across Hungary or on-site assessment in Ságvár and the Siófok area. A focused initial check from HUF 5,000."
+        : "Lassú számítógép, hibázó program vagy elakadt beállítás? PC-diagnosztika Ságváron, Siófokon és környékükön, távsegítség országosan. Rövid alapellenőrzés 5 000 Ft-tól.",
       faq: en
         ? [
             [
@@ -101,11 +101,11 @@ export function getServiceSearch(
     },
     "elektronikai-eszkozok": {
       title: en
-        ? "Printer, Wi-Fi and device setup in Siófok"
-        : "Nyomtató-, Wi-Fi- és eszközbeállítás Siófokon",
+        ? "Printer, Wi-Fi and device setup in Ságvár and Siófok"
+        : "Nyomtató-, Wi-Fi- és eszközbeállítás Ságváron és Siófokon",
       description: en
-        ? "Help setting up printers, scanners, Wi-Fi and other devices. Troubleshooting around Siófok and in Somogy county. Visits further afield by arrangement."
-        : "Nyomtató, szkenner, Wi-Fi és elektronikai eszközök beállítása, hibafeltárása Siófokon és Somogy megyében. Távolabbi kiszállás előzetes egyeztetéssel.",
+        ? "Help setting up printers, scanners, Wi-Fi and other devices. Troubleshooting in Ságvár and the Siófok area. Visits further afield by arrangement."
+        : "Nyomtató, szkenner, Wi-Fi és elektronikai eszközök beállítása, hibafeltárása Ságváron, Siófokon és környékükön. Távolabbi kiszállás előzetes egyeztetéssel.",
       faq: en
         ? [
             [
@@ -133,8 +133,8 @@ export function getServiceSearch(
         ? "Custom software and internal business systems"
         : "Egyedi szoftverfejlesztés és belső rendszerek",
       description: en
-        ? "Custom applications, internal systems and integrations for businesses and individuals. Based in Siófok, working remotely across Hungary. Start with your actual workflow."
-        : "Egyedi alkalmazások, belső rendszerek és integrációk vállalkozásoknak és magánszemélyeknek. Siófoki fejlesztő, online együttműködés országosan.",
+        ? "Custom applications, internal systems and integrations for businesses and individuals. Based in Ságvár, working remotely across Hungary. Start with your actual workflow."
+        : "Egyedi alkalmazások, belső rendszerek és integrációk vállalkozásoknak és magánszemélyeknek. Ságvári fejlesztő, online együttműködés országosan.",
       faq: en
         ? [
             [
@@ -217,11 +217,11 @@ export function getServiceSearch(
     },
     webfejlesztes: {
       title: en
-        ? "Website and web application development in Siófok"
-        : "Weboldalkészítés és webalkalmazás-fejlesztés Siófok",
+        ? "Website and web application development in Ságvár and Siófok"
+        : "Weboldalkészítés és webalkalmazás-fejlesztés Ságváron és Siófokon",
       description: en
-        ? "Mobile-friendly websites, landing pages, portfolios and custom web applications for businesses and individuals. Siófok-based development, available across Hungary."
-        : "Mobilbarát weboldal, landing oldal, portfólió és egyedi webalkalmazás cégeknek és magánszemélyeknek. Siófoki webfejlesztés, online együttműködés országosan.",
+        ? "Mobile-friendly websites, landing pages, portfolios and custom web applications for businesses and individuals. Development based in Ságvár, available across Hungary."
+        : "Mobilbarát weboldal, landing oldal, portfólió és egyedi webalkalmazás cégeknek és magánszemélyeknek. Ságvári webfejlesztés, online együttműködés országosan.",
       faq: en
         ? [
             [

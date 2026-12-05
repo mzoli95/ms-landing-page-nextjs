@@ -74,7 +74,7 @@ export async function generateMetadata() {
   return localizedMetadata(
     pageMetadata(
       "Weboldalak és egyedi szoftverek",
-      "Weboldal, webshop és egyedi üzleti alkalmazás Ságvár és Siófok térségében, online országszerte.",
+      "Weboldal, webshop és egyedi üzleti alkalmazás Ságváron, Siófokon és környékükön, online országszerte.",
       path,
     ),
     path,

@@ -9,15 +9,15 @@ const english: Record<string, [string, string]> = {
   ],
   "/services/fejlesztes": [
     "Websites and custom software",
-    "Websites, online shops and custom business applications in the Ságvár and Siófok area and remotely across Hungary.",
+    "Websites, online shops and custom business applications in Ságvár and the Siófok area and remotely across Hungary.",
   ],
   "/gyik": [
     "Frequently asked questions",
     "Answers about pricing, on-site visits, software development and monthly IT support.",
   ],
   "/": [
-    "IT support, web development and automation in Siófok",
-    "PC repairs, software development and automation in Ságvár and Siófok. Visits from HUF 4,900 and nationwide remote support at HUF 5,000 for the first 30 minutes.",
+    "IT support, web development and automation in Ságvár and Siófok",
+    "PC repairs, software development and automation in Ságvár and the Siófok area. Visits from HUF 4,900 and nationwide remote support at HUF 5,000 for the first 30 minutes.",
   ],
   "/about": [
     "About me",
@@ -25,7 +25,7 @@ const english: Record<string, [string, string]> = {
   ],
   "/contact": [
     "Contact",
-    "Get in touch about custom software, websites, Excel automation, reports or PC support. For individuals and businesses around Ságvár and Siófok, with remote support across Hungary.",
+    "Get in touch about custom software, websites, Excel automation, reports or PC support. For individuals and businesses in Ságvár and the Siófok area, with remote support across Hungary.",
   ],
   "/pricing": [
     "Prices",
@@ -48,12 +48,12 @@ const english: Record<string, [string, string]> = {
     "Custom software, websites, Excel automation, reports, PC builds, upgrades and diagnostics for individuals and businesses. Find the service that fits your needs.",
   ],
   "/services/pc-hardver": [
-    "PC builds, upgrades and diagnostics around Siófok",
-    "PC building, RAM and SSD upgrades, and diagnostics in Ságvár and Siófok. On-site within 60 km of Siófok by road. Remote support at HUF 5,000 for the first 30 minutes.",
+    "PC builds, upgrades and diagnostics in Ságvár and the Siófok area",
+    "PC building, RAM and SSD upgrades, and diagnostics in Ságvár and the Siófok area. On-site within 60 km of Siófok by road. Remote support at HUF 5,000 for the first 30 minutes.",
   ],
   "/siofok-informatika": [
-    "IT support and software development around Siófok",
-    "Software development, automation and PC support in the Ságvár and Siófok area. On-site within 60 km of Siófok by road and remote support across Hungary.",
+    "IT support and software development in Ságvár and the Siófok area",
+    "Software development, automation and PC support in Ságvár and the Siófok area. On-site within 60 km of Siófok by road and remote support across Hungary.",
   ],
   "/usecases": [
     "Common problems and practical solutions",

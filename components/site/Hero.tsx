@@ -13,8 +13,8 @@ export function Hero({ lang = "hu" }: { lang?: Lang }) {
           <div>
             <p className="text-xs font-semibold tracking-[0.14em] text-[#a9b5cd] uppercase">
               {en
-                ? "Individuals & businesses · Siófok"
-                : "Magánszemélyeknek és vállalkozásoknak · Siófok"}
+                ? "Individuals & businesses · Ságvár and the Siófok area"
+                : "Magánszemélyeknek és vállalkozásoknak · Ságvár, Siófok és környéke"}
             </p>
             <h1 className="mt-6 text-[clamp(2.6rem,4.7vw,4.5rem)] leading-[1.08] font-semibold tracking-[-0.055em] text-[#f6f8fd]">
               {en ? "IT that works." : "Az informatika működjön."}
@@ -27,8 +27,8 @@ export function Hero({ lang = "hu" }: { lang?: Lang }) {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-[#cbd5e1]">
               {en
-                ? "Computer support, business IT, custom software and practical automation — in person around Siófok and Ságvár, online across Hungary."
-                : "Számítógép-szerviz, céges informatika, egyedi szoftverek és praktikus automatizálás — személyesen Siófok és Ságvár környékén, online országszerte."}
+                ? "Computer support, business IT, custom software and practical automation — on-site in Ságvár and the Siófok area, online across Hungary."
+                : "Számítógép-szerviz, céges informatika, egyedi szoftverek és praktikus automatizálás — személyesen Ságváron, Siófokon és környékükön, online országszerte."}
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               <Link
