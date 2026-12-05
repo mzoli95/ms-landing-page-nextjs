@@ -6,6 +6,8 @@ import { AutomationSamples } from "./AutomationSamples";
 import { LandingMotion } from "./LandingMotion";
 import { HeroBackdrop } from "./HeroBackdrop";
 import sagvarPreview from "../public/images/sagvarert-preview.webp";
+import toyzumiPreview from "../public/portfolio/toyzumi/02-products.png";
+import monthlySupportPreview from "../public/images/landing-monthly-support.webp";
 import Link from "next/link";
 import {
   Building2,
@@ -507,7 +509,7 @@ export default async function HomePage() {
         title={en ? "Where could your business save time?" : "Melyik visszatérő feladat viszi el az idődet?"}
         description={en ? "Practical improvements first: we find the manual steps, then choose the simplest reliable solution." : "Először a folyamatot nézzük meg, nem a technológiát erőltetjük. Megkeressük a kézi lépéseket, majd a legegyszerűbb megbízható megoldást választjuk."}
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-landing-stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {(en ? [
             ["I spend hours in Excel", "Excel automation and reporting"],
             ["Quotes take too long", "Quote generator and integrations"],
@@ -519,7 +521,7 @@ export default async function HomePage() {
             ["Többféle PDF-et dolgozunk fel", "AI-alapú iratfeldolgozás"],
             ["Mindig nekem kell megoldani az IT-t", "Folyamatos céges IT-támogatás"],
           ]).map(([problem, solution]) => (
-            <Link key={problem} href="/contact" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg">
+            <Link key={problem} data-landing-reveal href="/contact" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg">
               <p className="font-bold text-slate-900">{problem}</p>
               <p className="mt-3 text-sm leading-6 text-blue-700 group-hover:underline">{solution}</p>
             </Link>
@@ -617,7 +619,7 @@ export default async function HomePage() {
           className={styles.projectsBand}
           title={en ? "Selected projects" : "Kiemelt projektek"}
         >
-          <div className="grid gap-5 md:grid-cols-2">
+          <div data-landing-stagger className="grid gap-5 md:grid-cols-2">
             <article
               data-landing-reveal
               className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
@@ -625,8 +627,6 @@ export default async function HomePage() {
               <Image
                 src={sagvarPreview}
                 placeholder="blur"
-                unoptimized
-                loading="lazy"
                 alt={
                   en
                     ? "Ságvárért community homepage"
@@ -660,9 +660,8 @@ export default async function HomePage() {
               className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
             >
               <Image
-                src="/portfolio/toyzumi/02-products.png"
-                width={1200}
-                height={750}
+                src={toyzumiPreview}
+                placeholder="blur"
                 sizes={halfWidthImage}
                 alt={en ? "ToyZumi product listing" : "ToyZumi terméklista"}
                 className="aspect-video w-full object-cover object-top"
@@ -703,8 +702,9 @@ export default async function HomePage() {
             : "Havi órakeret IT-ra és fejlesztésre"
         }
       >
-        <div data-landing-reveal className="grid gap-5 md:grid-cols-2">
+        <div data-landing-stagger className="grid gap-5 md:grid-cols-2">
           <article
+            data-landing-reveal
             id="havi-orakeret"
             className="scroll-mt-24 rounded-2xl bg-[#0f172a] p-6 text-white sm:p-8"
           >
@@ -727,9 +727,10 @@ export default async function HomePage() {
               {en ? "Ask about monthly hours" : "Érdekel a havi órakeret"}
             </Link>
           </article>
-          <div className="relative min-h-56 overflow-hidden rounded-2xl bg-slate-100 md:min-h-80">
+          <div data-landing-reveal className="relative min-h-56 overflow-hidden rounded-2xl bg-slate-100 md:min-h-80">
             <Image
-              src="/images/landing-monthly-support.webp"
+              src={monthlySupportPreview}
+              placeholder="blur"
               alt=""
               fill
               sizes={halfWidthImage}
