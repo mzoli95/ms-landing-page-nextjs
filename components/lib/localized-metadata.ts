@@ -25,7 +25,7 @@ const english: Record<string, [string, string]> = {
   ],
   "/contact": [
     "Contact",
-    "Get in touch about custom software, websites, Excel automation, reports or PC support. For individuals and businesses, with a free initial discussion.",
+    "Get in touch about custom software, websites, Excel automation, reports or PC support. For individuals and businesses around Ságvár and Siófok, with remote support across Hungary.",
   ],
   "/pricing": [
     "Prices",

@@ -2,7 +2,10 @@ import { getLangFromCookies } from "@/components/lib/i18n";
 import { site } from "@/components/lib/site";
 import { Section } from "@/components/ui/Section";
 
-export const metadata = { title: "Impresszum | Molnár Systems" };
+export const metadata = {
+  title: "Impresszum",
+  alternates: { canonical: "/impresszum" },
+};
 
 export default async function SiteInformationPage() {
   const en = (await getLangFromCookies()) === "en";

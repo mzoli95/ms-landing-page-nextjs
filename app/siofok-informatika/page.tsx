@@ -2,7 +2,6 @@ import { supportPricing } from "@/components/lib/support-pricing";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { pageMetadata } from "@/components/lib/metadata";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
@@ -13,34 +12,15 @@ import { editorial } from "@/components/lib/page-visuals";
 const description =
   "PC-szerviz, webfejlesztés és automatizálás Ságvár és Siófok térségében. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.";
 
-const hungarianMetadata: Metadata = {
-  ...pageMetadata(
-    "Informatikai segítség és programozó Siófok környékén",
-    description,
-    "/siofok-informatika",
-  ),
-  title: "Informatikai segítség és programozó Siófok környékén",
+const hungarianMetadata = pageMetadata(
+  "Informatikai segítség és webfejlesztés Siófok környékén",
   description,
-  alternates: { canonical: "/siofok-informatika" },
-  keywords: [
-    "programozó Siófok",
-    "webfejlesztő Siófok",
-    "informatikai segítség Siófok",
-    "számítógép szerviz Siófok",
-    "weboldal készítés Somogy megye",
-    "egyedi szoftver fejlesztés Somogy",
-    "adatbázis fejlesztés Siófok",
-  ],
-  openGraph: {
-    title: "Informatikai és fejlesztési segítség Siófok környékén",
-    description,
-    url: `${site.url}/siofok-informatika`,
-    type: "website",
-  },
-};
+  "/siofok-informatika",
+);
 
 const getGroups = (en: boolean) => [
   {
+    href: "/services/egyedi-fejlesztes",
     title: en
       ? "Custom development and programming"
       : "Egyedi fejlesztés és programozás",
@@ -63,6 +43,7 @@ const getGroups = (en: boolean) => [
       : "SQL vagy NoSQL adatmodell, Excel- és CSV-import, adattisztítás, migráció, keresés, jogosultságok és biztonsági mentés.",
   },
   {
+    href: "/services/diagnosztika-tavsegitseg",
     title: en ? "PCs, printers and networks" : "PC, nyomtató és hálózat",
     text: en
       ? "Troubleshooting, performance improvements, hardware upgrades, Windows configuration, printer and scanner setup, Wi-Fi and basic network support."
@@ -146,7 +127,7 @@ export default async function LocalItPage() {
         title={
           en
             ? "Local IT support and custom development"
-            : "Informatikai segítség és egyedi fejlesztés a közelből"
+            : "Informatikai segítség és egyedi fejlesztés Siófok környékén"
         }
         description={
           en
@@ -159,7 +140,16 @@ export default async function LocalItPage() {
           {groups.map((group) => (
             <Card key={group.title} className="p-6">
               <h2 className="text-lg font-black text-slate-950 dark:text-white">
-                {group.title}
+                {group.href ? (
+                  <Link
+                    className="underline underline-offset-4"
+                    href={group.href}
+                  >
+                    {group.title}
+                  </Link>
+                ) : (
+                  group.title
+                )}
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
                 {group.text}

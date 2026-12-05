@@ -1,36 +1,25 @@
 import type { MetadataRoute } from "next";
+import { getCases } from "@/components/lib/cases";
+import { getProjects } from "@/components/lib/projects";
+import { getServices } from "@/components/lib/services";
 import { site } from "@/components/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = `${site.url}`;
 
-  // Ide listázod a publikus oldalaidat (amiket indexelhet a Google)
   const routes = [
     "",
     "/portfolio",
     "/portfolio/demok",
-    "/portfolio/toyzumi",
-    "/portfolio/menutivo",
-    "/portfolio/molnar-diagnostic",
+    ...getProjects("hu").map(({ slug }) => `/portfolio/${slug}`),
     "/usecases",
-    "/usecases/kereslet-es-keszlet",
-    "/usecases/ettermi-rendeles",
-    "/usecases/lassu-szamitogep",
-    "/usecases/idopontfoglalas",
-    "/usecases/helyszini-arkalkulacio",
+    ...getCases("hu").map(({ slug }) => `/usecases/${slug}`),
     "/services",
     "/services/ai-automatizalas",
     "/services/ceges-it",
     "/services/fejlesztes",
     "/services/pc-hardver",
-    "/services/webfejlesztes",
-    "/services/pc-epites",
-    "/services/pc-bovites",
-    "/services/diagnosztika-tavsegitseg",
-    "/services/elektronikai-eszkozok",
-    "/services/egyedi-fejlesztes",
-    "/services/excel-automatizalas",
-    "/services/statisztikak-kimutatasok",
+    ...getServices("hu").map(({ slug }) => `/services/${slug}`),
     "/siofok-informatika",
     "/pricing",
     "/gyik",
@@ -42,7 +31,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((path) => ({
     url: `${baseUrl}${path}`,
-    changeFrequency: "weekly",
-    priority: path === "" ? 1 : 0.6,
   }));
 }

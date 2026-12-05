@@ -3,7 +3,8 @@ import { site } from "@/components/lib/site";
 import { Section } from "@/components/ui/Section";
 
 export const metadata = {
-  title: "Kapcsolatfelvételi adatkezelés | Molnár Systems",
+  title: "Kapcsolatfelvételi adatkezelés",
+  alternates: { canonical: "/adatkezeles" },
 };
 
 export default async function EnquiryPrivacyPage() {

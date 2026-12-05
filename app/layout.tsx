@@ -18,9 +18,6 @@ const baseMetadata: Metadata = {
   description:
     "Webfejlesztés és PC-segítség Ságvár és Siófok térségében. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.",
   metadataBase: new URL(`${site.url}`),
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/favicon-16.png", type: "image/png", sizes: "16x16" },
@@ -34,22 +31,6 @@ const baseMetadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
-  keywords: [
-    "belső rendszer fejlesztés",
-    "siófok fejlesztés",
-    "siófok webfejlesztés",
-    "siófoki programozó",
-    "somogy megye webfejlesztő",
-    "somogy megye programozó",
-    "siófok pc szerviz",
-    "siófok gépszerelő",
-    "somogy megye gépszerelő",
-    "excel automatizálás",
-    "kkv digitalizálás",
-    "riport dashboard",
-    "egyedi rendszer fejlesztés",
-    "szoftverfejlesztő Siófok",
-  ],
   openGraph: {
     title: `${site.name} – Egyedi fejlesztés és számítógépes segítség`,
     description:
@@ -60,7 +41,7 @@ const baseMetadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/social/share-hu-v4.png",
+        url: "/social/share-hu-v5.png",
         width: 1200,
         height: 630,
         alt: "Molnár Systems – Szoftverfejlesztés, automatizálás és PC-segítség",
@@ -72,7 +53,7 @@ const baseMetadata: Metadata = {
     title: `${site.name} – Egyedi fejlesztés és műszaki segítség`,
     description:
       "Siófoki webfejlesztés és programozás magánszemélyeknek és cégeknek, automatizálással és riportokkal.",
-    images: ["/social/share-hu-v4.png"],
+    images: ["/social/share-hu-v5.png"],
   },
   manifest: "/manifest.webmanifest",
   verification: {

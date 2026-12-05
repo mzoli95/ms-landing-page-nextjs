@@ -11,23 +11,11 @@ import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
 import { supportPricing } from "@/components/lib/support-pricing";
 
-const hungarianMetadata = {
-  ...pageMetadata(
-    "Kapcsolat",
-    "Írj egyedi szoftver, weboldal, Excel-automatizálás, kimutatás vagy PC-s segítség kapcsán. Az első egyeztetés KKV-knak és magánszemélyeknek is díjmentes.",
-    "/contact",
-  ),
-  alternates: { canonical: "/contact" },
-  title: "Kapcsolat",
-  description:
-    "Írj egyedi szoftver, weboldal, Excel-automatizálás, kimutatás vagy PC-s segítség kapcsán. Az első egyeztetés KKV-knak és magánszemélyeknek is díjmentes.",
-  keywords: [
-    "kapcsolat molnár systems",
-    "egyedi rendszer kapcsolat",
-    "automatizálás kapcsolat",
-    "webfejlesztés kapcsolat",
-  ],
-};
+const hungarianMetadata = pageMetadata(
+  "Kapcsolat",
+  "Kérj egyeztetést weboldalról, egyedi szoftverről, Excel-automatizálásról vagy PC-s segítségről. Ságvár és Siófok környékén, online országszerte.",
+  "/contact",
+);
 
 export default async function ContactPage({
   searchParams,

@@ -8,13 +8,13 @@ export function pageMetadata(
   image?: string,
   lang: "hu" | "en" = "hu",
 ): Metadata {
-  const shareImage = image ?? `/social/share-${lang}-v4.png`;
+  const shareImage = image ?? `/social/share-${lang}-v5.png`;
   return {
     title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title,
+      title: `${title} – ${site.name}`,
       description,
       url: path,
       siteName: site.name,
@@ -23,7 +23,11 @@ export function pageMetadata(
       images: [
         {
           url: shareImage,
-          alt: title,
+          alt: image
+            ? title
+            : lang === "en"
+              ? "Molnár Systems – websites, custom software and PC support"
+              : "Molnár Systems – weboldalak, egyedi szoftver és PC-s segítség",
           ...(!image ? { width: 1200, height: 630, type: "image/png" } : {}),
         },
       ],

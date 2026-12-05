@@ -4,7 +4,7 @@ import { getServices } from "../lib/services";
 
 export function JsonLd({ lang }: { lang: Lang }) {
   const en = lang === "en";
-  const services = getServices(lang).map((service) => service.title);
+  const services = getServices(lang);
   const areaServed = [
     { "@type": "Place", name: "Ságvár" },
     { "@type": "City", name: "Siófok" },
@@ -26,12 +26,12 @@ export function JsonLd({ lang }: { lang: Lang }) {
         name: site.name,
         url: site.url,
         logo: site.url + "/icon-512.png",
-        image: site.url + "/og-image.png",
+        image: `${site.url}/social/share-${lang}-v5.png`,
         email: site.email,
         ...(flags.showPhone ? { telephone: site.phone } : {}),
         areaServed,
         description,
-        knowsAbout: services,
+        knowsAbout: services.map(({ title }) => title),
       },
       {
         "@type": "WebSite",
@@ -46,21 +46,28 @@ export function JsonLd({ lang }: { lang: Lang }) {
         "@id": site.url + "#service",
         name: site.name,
         url: site.url,
-        image: site.url + "/og-image.png",
+        image: `${site.url}/social/share-${lang}-v5.png`,
         email: site.email,
         ...(flags.showPhone ? { telephone: site.phone } : {}),
         description,
         provider: { "@id": site.url + "#org" },
         areaServed,
-        serviceType: services,
+        serviceType: services.map(({ title }) => title),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: en
             ? "Software and PC services"
             : "Szoftveres és PC-s szolgáltatások",
-          itemListElement: services.map((name) => ({
+          itemListElement: services.map(({ slug, title, summary }) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name },
+            itemOffered: {
+              "@type": "Service",
+              "@id": `${site.url}/services/${slug}#service`,
+              name: title,
+              description: summary,
+              url: `${site.url}/services/${slug}`,
+              provider: { "@id": `${site.url}#org` },
+            },
           })),
         },
       },
