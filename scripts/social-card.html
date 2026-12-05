@@ -11,106 +11,108 @@
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      background: #f5f9fe;
+      padding: 38px 54px;
       color: #11253e;
       font-family: Arial, sans-serif;
-      padding: 42px 56px;
-      border: 1px solid #c8deef;
-      background-image: radial-gradient(
-        ellipse at 100% 0%,
-        #c8e8fd,
-        transparent 65%
-      );
+      background:
+        radial-gradient(ellipse at top right, #d2eafb, transparent 70%), #f5f9fe;
     }
     header {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 36px;
+      gap: 18px;
+      font-size: 32px;
       font-weight: 700;
     }
     header img {
-      width: 116px;
+      width: 100px;
       height: auto;
     }
-    header span {
-      border-left: 1px solid #aacbe3;
-      padding-left: 24px;
-    }
     h1 {
-      margin: 32px 0 10px;
+      margin: 28px 0 20px;
       font-size: 72px;
-      line-height: 1.1;
       letter-spacing: -2px;
+      line-height: 1.05;
     }
     .services {
-      font-size: 32px;
-      line-height: 1.5;
-      color: #35516c;
-      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
     }
-    .development {
-      margin-top: 20px;
-      font-size: 34px;
-      font-weight: 700;
-      color: #11253e;
-    }
-    .hardware {
-      display: flex;
-      align-items: baseline;
-      gap: 20px;
-      margin-top: 24px;
-      padding: 18px 22px;
-      border: 1px solid #b6d2e8;
+    article {
+      padding: 21px 24px;
+      color: #f5f9ff;
+      background: #173a56;
       border-radius: 16px;
-      background: #e4f2fc;
-      color: #07568b;
     }
-    .hardware h2 {
-      margin: 0;
+    h2 {
+      margin: 0 0 8px;
       font-size: 34px;
+      letter-spacing: -0.5px;
       line-height: 1.15;
     }
-    .hardware p {
+    article p {
+      margin: 0;
+      color: #d7edff;
       font-size: 28px;
+      line-height: 1.35;
+    }
+    .support {
+      margin: 18px 0 0;
+      color: #35516c;
+      font-size: 27px;
+      line-height: 1.2;
     }
     footer {
       position: absolute;
-      bottom: 32px;
-      left: 56px;
-      right: 56px;
-      border-top: 1px solid #b6d2e8;
-      padding-top: 16px;
+      bottom: 30px;
+      left: 54px;
+      right: 54px;
       display: flex;
-      align-items: flex-end;
       justify-content: space-between;
-      font-size: 24px;
-      line-height: 1.35;
+      align-items: flex-end;
+      gap: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #b6d2e8;
       color: #35516c;
+      font-size: 23px;
+      line-height: 1.35;
     }
     footer strong {
       color: #11253e;
+      white-space: nowrap;
     }
   </style>
   <header>
     <img src="../public/ms_logo.png" alt="" /><span>Molnár Systems</span>
   </header>
-  <h1 id="headline">AI-integráció és automatizálás</h1>
-  <p class="services" id="services">
-    Excel-folyamatok · Dokumentumfeldolgozás · Belső tudásbázisok
-  </p>
-  <p class="services development" id="development">
-    Egyedi fejlesztés és weboldalkészítés
-  </p>
-  <div class="hardware">
-    <h2 id="hardware">PC-szerviz és gépépítés</h2>
-    <p class="services" id="hardware-details">
-      Javítás · Bővítés · Távsegítség
-    </p>
+  <h1 id="headline">AI és egyedi fejlesztés</h1>
+  <div class="services">
+    <article>
+      <h2 id="automation">AI és automatizálás</h2>
+      <p>
+        <span id="automation-detail">Excel · Iratfeldolgozás</span><br /><span
+          id="automation-tools"
+          >AI-asszisztensek · Integrációk</span
+        >
+      </p>
+    </article>
+    <article>
+      <h2 id="development">Szoftver és webfejlesztés</h2>
+      <p>
+        <span id="development-detail">Weboldalak · Webshopok</span><br /><span
+          id="development-tools"
+          >Egyedi üzleti alkalmazások</span
+        >
+      </p>
+    </article>
   </div>
+  <p class="support" id="support">
+    Céges IT-támogatás · PC-szerviz és gépépítés
+  </p>
   <footer>
     <div>
-      <div id="audience">Magánszemélyeknek és vállalkozásoknak</div>
+      <div id="audience">Vállalkozásoknak és magánszemélyeknek</div>
       <div id="area">Ságvár, Siófok és környéke · Online országszerte</div>
     </div>
     <strong>molnarsystems.hu</strong>
@@ -118,20 +120,21 @@
   <script>
     if (new URLSearchParams(location.search).get("lang") === "en") {
       document.documentElement.lang = "en";
-      document.querySelector("#audience").textContent =
-        "For individuals and businesses";
-      document.querySelector("#headline").textContent =
-        "AI integration and automation";
-      document.querySelector("#services").textContent =
-        "Excel workflows · Document processing · Internal knowledge bases";
-      document.querySelector("#development").textContent =
-        "Custom software and websites";
-      document.querySelector("#hardware").textContent =
-        "PC repairs and custom builds";
-      document.querySelector("#hardware-details").textContent =
-        "Repairs · Upgrades · Remote support";
-      document.querySelector("#area").textContent =
-        "Ságvár and the Siófok area · Online across Hungary";
+      const copy = {
+        headline: "AI and custom development",
+        automation: "AI and automation",
+        "automation-detail": "Excel · Document processing",
+        "automation-tools": "AI assistants · Integrations",
+        development: "Software and websites",
+        "development-detail": "Websites · Online stores",
+        "development-tools": "Custom business applications",
+        support: "Business IT support · PC repairs and builds",
+        audience: "For businesses and individuals",
+        area: "Ságvár and the Siófok area · Online across Hungary",
+      };
+      for (const [id, text] of Object.entries(copy)) {
+        document.getElementById(id).textContent = text;
+      }
     }
   </script>
 </html>

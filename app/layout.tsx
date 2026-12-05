@@ -41,7 +41,7 @@ const baseMetadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/social/share-hu-v8.png",
+        url: "/social/share-hu-v9.png",
         width: 1200,
         height: 630,
         alt: "Molnár Systems – Szoftverfejlesztés, automatizálás és PC-segítség",
@@ -53,7 +53,7 @@ const baseMetadata: Metadata = {
     title: `${site.name} – Egyedi fejlesztés és műszaki segítség`,
     description:
       "Webfejlesztés és programozás Ságváron, Siófokon és környékükön, magánszemélyeknek és cégeknek.",
-    images: ["/social/share-hu-v8.png"],
+    images: ["/social/share-hu-v9.png"],
   },
   manifest: "/manifest.webmanifest",
   verification: {
