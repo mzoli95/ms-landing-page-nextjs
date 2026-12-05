@@ -170,7 +170,7 @@ export default async function HomePage() {
             </div>
           </div>
           <HeroBackdrop />
-          <div className="contents min-[1120px]:grid min-[1120px]:grid-cols-2 min-[1120px]:items-end min-[1120px]:gap-5">
+          <div className="contents min-[1120px]:grid min-[1120px]:grid-cols-2 min-[1120px]:items-start min-[1120px]:gap-5">
             <Link
               href="/pricing?category=hardware"
               className="group order-last grid w-full max-w-[36rem] min-[1120px]:order-none gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[420px]:grid-cols-2"
@@ -199,23 +199,23 @@ export default async function HomePage() {
             </Link>
             <aside
               aria-labelledby="hero-business-insights"
-              className="order-last min-w-0 min-[1120px]:order-none"
+              className="relative order-last min-w-0 min-[1120px]:order-none"
             >
               <h2
                 id="hero-business-insights"
-                className="mb-2 text-sm font-bold text-(--hero-accent)"
+                className="mb-2 text-sm font-bold text-(--hero-accent) min-[1120px]:absolute min-[1120px]:inset-s-0 min-[1120px]:bottom-full"
               >
                 {en ? "Did you know?" : "Tudtad?"}
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <article className="flex flex-col rounded-xl border border-(--hero-border) bg-(--hero-card) p-4">
                   <h3 className="text-sm font-bold">
-                    {en ? "A clearer view of your stock" : "Pontosabb készletnyilvántartás"}
+                    {en ? "How much is actually in stock?" : "Miből mennyi van raktáron?"}
                   </h3>
                   <p className="mt-1 flex-1 text-sm leading-5 text-(--hero-copy)">
                     {en
-                      ? "Top Labels replaced paper and spreadsheets with a shared stock system. Inventory became more accurate and orders were easier to fulfil."
-                      : "A Top Labels közös készletnyilvántartásra váltott. Pontosabb lett a készlet, és gördülékenyebb a rendelések teljesítése."}
+                      ? "Top Labels tracked stock on paper and in spreadsheets, and items sometimes ran out. Now the team can check stock levels in one place."
+                      : "A Top Labelsnél papíron és táblázatban vezették a készletet, így néha elfogyott egy-egy tétel. Most egy helyen látják, miből mennyi van."}
                   </p>
                   <a
                     className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-(--hero-accent) underline underline-offset-4"
