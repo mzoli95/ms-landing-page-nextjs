@@ -214,8 +214,8 @@ export default async function HomePage() {
                   </h3>
                   <p className="mt-1 flex-1 text-sm leading-5 text-(--hero-copy)">
                     {en
-                      ? "Top Labels tracked stock on paper and in spreadsheets, and items sometimes ran out. Now the team can check stock levels in one place."
-                      : "A Top Labelsnél papíron és táblázatban vezették a készletet, így néha elfogyott egy-egy tétel. Most egy helyen látják, miből mennyi van."}
+                      ? "A label manufacturer tracked stock on paper and in spreadsheets. The team sometimes noticed too late that an item had run out. With one shared system, everyone can see what is in stock."
+                      : "Egy címkegyártó cégnél papíron és táblázatokban vezették a készletet, ezért néha későn vették észre, ha valami elfogyott. A közös nyilvántartásban mindenki látja, miből mennyi van raktáron."}
                   </p>
                   <a
                     className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-(--hero-accent) underline underline-offset-4"
