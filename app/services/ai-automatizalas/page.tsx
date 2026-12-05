@@ -121,6 +121,18 @@ export default async function AutomationPage() {
               : "A betanítási pilotról egyeztetnék"}
           </Button>
         </article>
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+          <h2 className="text-xl font-bold">{en ? "How we handle your data" : "Hogyan kezeljük az adataidat?"}</h2>
+          <p className="mt-2 leading-7 text-slate-600">
+            {en
+              ? "We start with sample or anonymised data. Before using real documents, we agree who can access them, which external services may process them, and when they are deleted. For uncertain results, we define a human review step."
+              : "Mintaadatokkal vagy anonimizált adatokkal kezdünk. Éles dokumentumok használata előtt egyeztetjük a hozzáféréseket, a bevonható külső szolgáltatókat és a törlési határidőt. A bizonytalan eredményekhez emberi ellenőrzést tervezünk."}
+          </p>
+          <Button href="/pricing" className="mt-4">
+            {en ? "See starting prices" : "Induló árak megtekintése"}
+          </Button>
+        </div>
+        <TimeEstimate en={en} />
         <div className="mt-9">
           <AutomationSamples en={en} heading="h2" />
         </div>
@@ -139,3 +151,4 @@ export async function generateMetadata() {
     path,
   );
 }
+import { TimeEstimate } from "./TimeEstimate";

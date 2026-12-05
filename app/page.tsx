@@ -51,6 +51,8 @@ const heroCardTitle =
 const heroCardDetail =
   "mt-2 block text-[13px] leading-snug text-(--hero-copy) sm:text-base";
 
+const serviceOrder = ["ai-automatizalas", "ai-felmeres", "fejlesztes", "vallalkozas", "weboldalak", "otthon"];
+
 export default async function HomePage() {
   const lang = await getLangFromCookies();
   const en = lang === "en";
@@ -265,6 +267,7 @@ export default async function HomePage() {
               <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">{en ? "Document processing, email triage, internal assistants and connected workflows — with human review where it matters." : "Iratfeldolgozás, e-mail-rendezés, belső asszisztensek és összekapcsolt folyamatok – emberi ellenőrzéssel ott, ahol számít."}</p>
             </div>
             <Link href="#automatizalas" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800">{en ? "Explore AI solutions" : "AI-megoldások megtekintése"}</Link>
+            <Link href="#ai-demok" className={textLink + " shrink-0"}>{en ? "Try the demos" : "Demók kipróbálása"}</Link>
           </div>
         </Container>
       </section>
@@ -396,7 +399,7 @@ export default async function HomePage() {
             {
               id: "ai-felmeres",
               scenario: null,
-              image: "/images/editorial-development.webp",
+              image: editorial.planning,
               samples: en
                 ? ["Process review", "Quick-win roadmap", "ROI estimate"]
                 : ["Folyamatfelmérés", "Gyors nyereségek", "Megtérülési becslés"],
@@ -405,10 +408,10 @@ export default async function HomePage() {
               desc: en
                 ? "We map one business process and identify the first realistic AI or automation improvement — without selling you a black box."
                 : "Feltérképezünk egy üzleti folyamatot, és megmutatjuk az első reális AI- vagy automatizálási lehetőséget – fekete doboz és felesleges fejlesztés nélkül.",
-              href: "/contact?topic=ai-assessment",
+              href: "/contact?topic=ai-automation",
               cta: en ? "Book an assessment" : "AI-felmérést kérek",
             },
-          ].map(
+          ].sort((a, b) => serviceOrder.indexOf(a.id) - serviceOrder.indexOf(b.id)).map(
             ({
               id,
               Icon,
@@ -549,12 +552,14 @@ export default async function HomePage() {
                 <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{text}</p>
                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-700">
                   <span className="text-sm font-bold text-blue-700 dark:text-blue-300">{price}</span>
-                  <Link href="/contact?topic=ai" className="text-sm font-semibold text-slate-900 underline underline-offset-4 dark:text-white">{en ? "Discuss" : "Egyeztetek"}</Link>
+                  <Link href="/contact?topic=ai-automation" className="text-sm font-semibold text-slate-900 underline underline-offset-4 dark:text-white">{en ? "Discuss" : "Egyeztetek"}</Link>
                 </div>
               </article>
             ))}
           </div>
-          <AutomationSamples en={en} />
+          <div id="ai-demok" className="scroll-mt-24">
+            <AutomationSamples en={en} />
+          </div>
           <div className="grid gap-4 md:grid-cols-3">
             {examples.map(({ Icon, title, text }) => (
               <article
@@ -724,6 +729,9 @@ export default async function HomePage() {
       </Section>
 
       <Section title={en ? "How we work together" : "Így indul a közös munka"}>
+        <p className="mb-5 text-lg font-semibold">
+          {en ? "6+ years of software development experience" : "Több mint 6 év szoftverfejlesztői tapasztalat"}
+        </p>
         <Steps lang={lang} />
         <p className="mt-6 max-w-2xl leading-7 text-slate-600">
           {en
