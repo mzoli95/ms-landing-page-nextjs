@@ -51,14 +51,7 @@ const heroCardTitle =
 const heroCardDetail =
   "mt-2 block text-[13px] leading-snug text-(--hero-copy) sm:text-base";
 
-const serviceOrder = [
-  "ai-automatizalas",
-  "ai-felmeres",
-  "fejlesztes",
-  "vallalkozas",
-  "weboldalak",
-  "otthon",
-];
+const serviceOrder = ["ai-automatizalas", "ai-felmeres", "fejlesztes", "vallalkozas", "weboldalak", "otthon"];
 
 export default async function HomePage() {
   const lang = await getLangFromCookies();
@@ -269,29 +262,12 @@ export default async function HomePage() {
         <Container className="py-6 sm:py-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700 dark:text-blue-300">
-                {en ? "Featured service" : "Kiemelt szolgáltatás"}
-              </p>
-              <h2 className="mt-1 text-xl font-bold text-slate-950 sm:text-2xl dark:text-white">
-                {en
-                  ? "AI that removes repetitive admin work"
-                  : "AI, ami leveszi a válladról az ismétlődő adminisztrációt"}
-              </h2>
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">
-                {en
-                  ? "Document processing, email triage, internal assistants and connected workflows — with human review where it matters."
-                  : "Iratfeldolgozás, e-mail-rendezés, belső asszisztensek és összekapcsolt folyamatok – emberi ellenőrzéssel ott, ahol számít."}
-              </p>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700 dark:text-blue-300">{en ? "Featured service" : "Kiemelt szolgáltatás"}</p>
+              <h2 className="mt-1 text-xl font-bold text-slate-950 sm:text-2xl dark:text-white">{en ? "AI that removes repetitive admin work" : "AI, ami leveszi a válladról az ismétlődő adminisztrációt"}</h2>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">{en ? "Document processing, email triage, internal assistants and connected workflows — with human review where it matters." : "Iratfeldolgozás, e-mail-rendezés, belső asszisztensek és összekapcsolt folyamatok – emberi ellenőrzéssel ott, ahol számít."}</p>
             </div>
-            <Link
-              href="#automatizalas"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800"
-            >
-              {en ? "Explore AI solutions" : "AI-megoldások megtekintése"}
-            </Link>
-            <Link href="#ai-demok" className={textLink + " shrink-0"}>
-              {en ? "Try the demos" : "Demók kipróbálása"}
-            </Link>
+            <Link href="#automatizalas" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800">{en ? "Explore AI solutions" : "AI-megoldások megtekintése"}</Link>
+            <Link href="#ai-demok" className={textLink + " shrink-0"}>{en ? "Try the demos" : "Demók kipróbálása"}</Link>
           </div>
         </Container>
       </section>
@@ -410,20 +386,10 @@ export default async function HomePage() {
               scenario: null,
               image: "/images/landing-workstation.webp",
               samples: en
-                ? [
-                    "AI document processing",
-                    "Email triage",
-                    "Workflow automation",
-                  ]
-                : [
-                    "AI iratfeldolgozás",
-                    "E-mail-rendezés",
-                    "Folyamatautomatizálás",
-                  ],
+                ? ["AI document processing", "Email triage", "Workflow automation"]
+                : ["AI iratfeldolgozás", "E-mail-rendezés", "Folyamatautomatizálás"],
               Icon: Workflow,
-              title: en
-                ? "AI and business automation"
-                : "AI és üzleti automatizálás",
+              title: en ? "AI and business automation" : "AI és üzleti automatizálás",
               desc: en
                 ? "Turn repetitive documents, emails and spreadsheet work into a clear, reviewable workflow with AI where it actually helps."
                 : "A visszatérő dokumentum-, e-mail- és Excel-munkát átlátható, ellenőrizhető folyamattá alakítjuk – AI-val ott, ahol tényleg segít.",
@@ -436,11 +402,7 @@ export default async function HomePage() {
               image: editorial.planning,
               samples: en
                 ? ["Process review", "Quick-win roadmap", "ROI estimate"]
-                : [
-                    "Folyamatfelmérés",
-                    "Gyors nyereségek",
-                    "Megtérülési becslés",
-                  ],
+                : ["Folyamatfelmérés", "Gyors nyereségek", "Megtérülési becslés"],
               Icon: ChartNoAxesCombined,
               title: en ? "AI opportunity assessment" : "Céges AI-felmérés",
               desc: en
@@ -449,86 +411,82 @@ export default async function HomePage() {
               href: "/contact?topic=ai-automation",
               cta: en ? "Book an assessment" : "AI-felmérést kérek",
             },
-          ]
-            .sort(
-              (a, b) => serviceOrder.indexOf(a.id) - serviceOrder.indexOf(b.id),
-            )
-            .map(
-              ({
-                id,
-                Icon,
-                title,
-                desc,
-                href,
-                cta,
-                image,
-                samples,
-                scenario,
-              }) => (
-                <article
-                  data-landing-reveal
-                  id={id}
-                  key={id}
-                  className="group scroll-mt-24 flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white target:border-blue-500"
-                >
-                  {image && (
-                    <div className="overflow-hidden border-b border-slate-200 bg-slate-100">
-                      <Image
-                        src={image}
-                        alt=""
-                        width={960}
-                        height={540}
-                        sizes="(min-width: 1152px) 550px, (min-width: 768px) 50vw, 100vw"
-                        className="aspect-[2/1] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <h3 className="flex items-center gap-2.5 text-xl font-bold">
-                      <Icon
-                        aria-hidden="true"
-                        className="shrink-0 size-6 text-blue-600 dark:text-blue-300"
-                      />
-                      <span>{title}</span>
-                    </h3>
-                    <p className="mb-3 mt-3 flex-1 leading-7 text-slate-600">
-                      {desc}
-                    </p>
-                    {scenario && (
-                      <dl className="my-3 grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
-                        <div>
-                          <dt className="font-bold text-slate-900">
-                            {en ? "What is getting stuck?" : "Mi akad el?"}
-                          </dt>
-                          <dd className="text-slate-600">{scenario[0]}</dd>
-                        </div>
-                        <div>
-                          <dt className="font-bold text-slate-900">
-                            {en
-                              ? "What I would do"
-                              : "Mit nézek meg vagy állítok be?"}
-                          </dt>
-                          <dd className="text-slate-600">{scenario[1]}</dd>
-                        </div>
-                      </dl>
-                    )}
-                    <ul className="my-3 flex flex-wrap gap-2 text-sm text-slate-700">
-                      {samples.map((sample) => (
-                        <li
-                          key={sample}
-                          className="rounded-md bg-slate-50 px-2.5 py-1.5"
-                        >
-                          {sample}
-                        </li>
-                      ))}
-                    </ul>
-                    <Link className={textLink} href={href}>
-                      {cta}
-                    </Link>
+          ].sort((a, b) => serviceOrder.indexOf(a.id) - serviceOrder.indexOf(b.id)).map(
+            ({
+              id,
+              Icon,
+              title,
+              desc,
+              href,
+              cta,
+              image,
+              samples,
+              scenario,
+            }) => (
+              <article
+                data-landing-reveal
+                id={id}
+                key={id}
+                className="group scroll-mt-24 flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white target:border-blue-500"
+              >
+                {image && (
+                  <div className="overflow-hidden border-b border-slate-200 bg-slate-100">
+                    <Image
+                      src={image}
+                      alt=""
+                      width={960}
+                      height={540}
+                      sizes="(min-width: 1152px) 550px, (min-width: 768px) 50vw, 100vw"
+                      className="aspect-[2/1] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                    />
                   </div>
-                </article>
-              ),
-            )}
+                )}
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <h3 className="flex items-center gap-2.5 text-xl font-bold">
+                    <Icon
+                      aria-hidden="true"
+                      className="shrink-0 size-6 text-blue-600 dark:text-blue-300"
+                    />
+                    <span>{title}</span>
+                  </h3>
+                  <p className="mb-3 mt-3 flex-1 leading-7 text-slate-600">
+                    {desc}
+                  </p>
+                  {scenario && (
+                    <dl className="my-3 grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6">
+                      <div>
+                        <dt className="font-bold text-slate-900">
+                          {en ? "What is getting stuck?" : "Mi akad el?"}
+                        </dt>
+                        <dd className="text-slate-600">{scenario[0]}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-bold text-slate-900">
+                          {en
+                            ? "What I would do"
+                            : "Mit nézek meg vagy állítok be?"}
+                        </dt>
+                        <dd className="text-slate-600">{scenario[1]}</dd>
+                      </div>
+                    </dl>
+                  )}
+                  <ul className="my-3 flex flex-wrap gap-2 text-sm text-slate-700">
+                    {samples.map((sample) => (
+                      <li
+                        key={sample}
+                        className="rounded-md bg-slate-50 px-2.5 py-1.5"
+                      >
+                        {sample}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link className={textLink} href={href}>
+                    {cta}
+                  </Link>
+                </div>
+              </article>
+            ),
+          )}
         </div>
         <Link className={textLink + " mt-4"} href="/services">
           {en ? "Browse every service" : "Összes szolgáltatás"}
@@ -537,50 +495,25 @@ export default async function HomePage() {
 
       <Section
         tone="slate"
-        eyebrow={
-          en ? "Start with the problem" : "Induljunk abból, ami most elakad"
-        }
-        title={
-          en
-            ? "Where could your business save time?"
-            : "Melyik visszatérő feladat viszi el az idődet?"
-        }
-        description={
-          en
-            ? "Practical improvements first: we find the manual steps, then choose the simplest reliable solution."
-            : "Először a folyamatot nézzük meg, nem a technológiát erőltetjük. Megkeressük a kézi lépéseket, majd a legegyszerűbb megbízható megoldást választjuk."
-        }
+        eyebrow={en ? "Start with the problem" : "Induljunk abból, ami most elakad"}
+        title={en ? "Where could your business save time?" : "Melyik visszatérő feladat viszi el az idődet?"}
+        description={en ? "Practical improvements first: we find the manual steps, then choose the simplest reliable solution." : "Először a folyamatot nézzük meg, nem a technológiát erőltetjük. Megkeressük a kézi lépéseket, majd a legegyszerűbb megbízható megoldást választjuk."}
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {(en
-            ? [
-                ["I spend hours in Excel", "Excel automation and reporting"],
-                ["Quotes take too long", "Quote generator and integrations"],
-                ["Documents arrive in many formats", "AI document processing"],
-                [
-                  "Our IT only works when I fix it",
-                  "Ongoing business IT support",
-                ],
-              ]
-            : [
-                ["Órákat töltök Excelben", "Excel-automatizálás és riportok"],
-                ["Túl lassú az ajánlatadás", "Ajánlatgenerátor és integrációk"],
-                ["Többféle PDF-et dolgozunk fel", "AI-alapú iratfeldolgozás"],
-                [
-                  "Mindig nekem kell megoldani az IT-t",
-                  "Folyamatos céges IT-támogatás",
-                ],
-              ]
-          ).map(([problem, solution]) => (
-            <Link
-              key={problem}
-              href="/contact"
-              className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg"
-            >
+          {(en ? [
+            ["I spend hours in Excel", "Excel automation and reporting"],
+            ["Quotes take too long", "Quote generator and integrations"],
+            ["Documents arrive in many formats", "AI document processing"],
+            ["Our IT only works when I fix it", "Ongoing business IT support"],
+          ] : [
+            ["Órákat töltök Excelben", "Excel-automatizálás és riportok"],
+            ["Túl lassú az ajánlatadás", "Ajánlatgenerátor és integrációk"],
+            ["Többféle PDF-et dolgozunk fel", "AI-alapú iratfeldolgozás"],
+            ["Mindig nekem kell megoldani az IT-t", "Folyamatos céges IT-támogatás"],
+          ]).map(([problem, solution]) => (
+            <Link key={problem} href="/contact" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg">
               <p className="font-bold text-slate-900">{problem}</p>
-              <p className="mt-3 text-sm leading-6 text-blue-700 group-hover:underline">
-                {solution}
-              </p>
+              <p className="mt-3 text-sm leading-6 text-blue-700 group-hover:underline">{solution}</p>
             </Link>
           ))}
         </div>
@@ -599,90 +532,27 @@ export default async function HomePage() {
           <div className="mb-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {(en
               ? [
-                  [
-                    "AI document processing",
-                    "Invoices, PDFs and delivery notes become reviewable data.",
-                    "From 149,000 HUF",
-                  ],
-                  [
-                    "Intelligent email handling",
-                    "Classify incoming requests, draft replies and create follow-up tasks.",
-                    "From 99,000 HUF",
-                  ],
-                  [
-                    "Company AI assistant",
-                    "A permission-aware assistant that answers from your internal documents.",
-                    "From 249,000 HUF",
-                  ],
-                  [
-                    "Business process automation",
-                    "Connect the tools you already use and remove repetitive copying.",
-                    "From 129,000 HUF",
-                  ],
-                  [
-                    "AI opportunity assessment",
-                    "A practical review that identifies where AI can save time in your company.",
-                    "39,900 HUF",
-                  ],
-                  [
-                    "AI training for teams",
-                    "Hands-on, safe AI workflows for everyday office work.",
-                    "29,900 HUF / session",
-                  ],
+                  ["AI document processing", "Invoices, PDFs and delivery notes become reviewable data.", "From 149,000 HUF"],
+                  ["Intelligent email handling", "Classify incoming requests, draft replies and create follow-up tasks.", "From 99,000 HUF"],
+                  ["Company AI assistant", "A permission-aware assistant that answers from your internal documents.", "From 249,000 HUF"],
+                  ["Business process automation", "Connect the tools you already use and remove repetitive copying.", "From 129,000 HUF"],
+                  ["AI opportunity assessment", "A practical review that identifies where AI can save time in your company.", "39,900 HUF"],
+                  ["AI training for teams", "Hands-on, safe AI workflows for everyday office work.", "29,900 HUF / session"],
                 ]
               : [
-                  [
-                    "AI-alapú iratfeldolgozás",
-                    "Számlák, PDF-ek és szállítólevelek adataiból ellenőrizhető adatlap.",
-                    "149 000 Ft-tól",
-                  ],
-                  [
-                    "Intelligens e-mail-feldolgozás",
-                    "Beérkező megkeresések kategorizálása, választervezetek és feladatok.",
-                    "99 000 Ft-tól",
-                  ],
-                  [
-                    "Céges AI-asszisztens",
-                    "Jogosultságkezelt asszisztens a saját dokumentumaid és tudásanyagod alapján.",
-                    "249 000 Ft-tól",
-                  ],
-                  [
-                    "Üzleti folyamatok automatizálása",
-                    "A már használt eszközök összekapcsolása, ismétlődő másolás nélkül.",
-                    "129 000 Ft-tól",
-                  ],
-                  [
-                    "Céges AI-felmérés",
-                    "Gyakorlati áttekintés arról, hol takaríthat meg időt az AI.",
-                    "39 900 Ft",
-                  ],
-                  [
-                    "AI-oktatás vállalkozásoknak",
-                    "Biztonságos, mindennap használható AI-munkafolyamatok a csapatnak.",
-                    "29 900 Ft / alkalom",
-                  ],
-                ]
-            ).map(([title, text, price]) => (
-              <article
-                key={title}
-                className="flex flex-col rounded-2xl border border-blue-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900"
-              >
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  {title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                  {text}
-                </p>
+                  ["AI-alapú iratfeldolgozás", "Számlák, PDF-ek és szállítólevelek adataiból ellenőrizhető adatlap.", "149 000 Ft-tól"],
+                  ["Intelligens e-mail-feldolgozás", "Beérkező megkeresések kategorizálása, választervezetek és feladatok.", "99 000 Ft-tól"],
+                  ["Céges AI-asszisztens", "Jogosultságkezelt asszisztens a saját dokumentumaid és tudásanyagod alapján.", "249 000 Ft-tól"],
+                  ["Üzleti folyamatok automatizálása", "A már használt eszközök összekapcsolása, ismétlődő másolás nélkül.", "129 000 Ft-tól"],
+                  ["Céges AI-felmérés", "Gyakorlati áttekintés arról, hol takaríthat meg időt az AI.", "39 900 Ft"],
+                  ["AI-oktatás vállalkozásoknak", "Biztonságos, mindennap használható AI-munkafolyamatok a csapatnak.", "29 900 Ft / alkalom"],
+                ]).map(([title, text, price]) => (
+              <article key={title} className="flex flex-col rounded-2xl border border-blue-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{text}</p>
                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-700">
-                  <span className="text-sm font-bold text-blue-700 dark:text-blue-300">
-                    {price}
-                  </span>
-                  <Link
-                    href="/contact?topic=ai-automation"
-                    className="text-sm font-semibold text-slate-900 underline underline-offset-4 dark:text-white"
-                  >
-                    {en ? "Discuss" : "Egyeztetek"}
-                  </Link>
+                  <span className="text-sm font-bold text-blue-700 dark:text-blue-300">{price}</span>
+                  <Link href="/contact?topic=ai-automation" className="text-sm font-semibold text-slate-900 underline underline-offset-4 dark:text-white">{en ? "Discuss" : "Egyeztetek"}</Link>
                 </div>
               </article>
             ))}
@@ -860,9 +730,7 @@ export default async function HomePage() {
 
       <Section title={en ? "How we work together" : "Így indul a közös munka"}>
         <p className="mb-5 text-lg font-semibold">
-          {en
-            ? "6+ years of software development experience"
-            : "Több mint 6 év szoftverfejlesztői tapasztalat"}
+          {en ? "6+ years of software development experience" : "Több mint 6 év szoftverfejlesztői tapasztalat"}
         </p>
         <Steps lang={lang} />
         <p className="mt-6 max-w-2xl leading-7 text-slate-600">
