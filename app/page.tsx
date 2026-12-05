@@ -210,12 +210,12 @@ export default async function HomePage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <article className="flex flex-col rounded-xl border border-(--hero-border) bg-(--hero-card) p-4">
                   <h3 className="text-sm font-bold">
-                    {en ? "How much is actually in stock?" : "Miből mennyi van raktáron?"}
+                    {en ? "Inaccurate stock can delay orders" : "Pontatlan készlet, késő rendelés"}
                   </h3>
                   <p className="mt-1 flex-1 text-sm leading-5 text-(--hero-copy)">
                     {en
-                      ? "A label manufacturer tracked stock on paper and in spreadsheets. The team sometimes noticed too late that an item had run out. With one shared system, everyone can see what is in stock."
-                      : "Egy címkegyártó cégnél papíron és táblázatokban vezették a készletet, ezért néha későn vették észre, ha valami elfogyott. A közös nyilvántartásban mindenki látja, miből mennyi van raktáron."}
+                      ? "A label manufacturer ran out of stock and missed order deadlines while tracking inventory on paper and in spreadsheets. A shared system shows what is available in real time."
+                      : "A papíros és táblázatos készletvezetés miatt egy címkegyártónál előfordult készlethiány, és rendelések csúsztak. A közös rendszerben rögtön látszik, mi van raktáron."}
                   </p>
                   <a
                     className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-(--hero-accent) underline underline-offset-4"
@@ -592,17 +592,17 @@ export default async function HomePage() {
       >
         <div data-landing-stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {(en ? [
-            ["I spend hours in Excel", "Excel automation and reporting"],
-            ["Quotes take too long", "Quote generator and integrations"],
-            ["Documents arrive in many formats", "AI document processing"],
-            ["Our IT only works when I fix it", "Ongoing business IT support"],
+            ["I build the monthly report from eight Excel files", "Combine files and refresh the report automatically", "/services/excel-automatizalas"],
+            ["The site visit is done, but the quote takes all evening", "Calculate materials and labour on site", "/usecases/helyszini-arkalkulacio"],
+            ["Documents arrive in many formats", "AI document processing", "#ai-demok"],
+            ["Our IT only works when I fix it", "Ongoing business IT support", "/services/ceges-it"],
           ] : [
-            ["Órákat töltök Excelben", "Excel-automatizálás és riportok"],
-            ["Túl lassú az ajánlatadás", "Ajánlatgenerátor és integrációk"],
-            ["Többféle PDF-et dolgozunk fel", "AI-alapú iratfeldolgozás"],
-            ["Mindig nekem kell megoldani az IT-t", "Folyamatos céges IT-támogatás"],
-          ]).map(([problem, solution]) => (
-            <Link key={problem} data-landing-reveal href="/contact" className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg">
+            ["Havonta nyolc Excel-fájlból rakom össze a riportot", "Fájlok összefűzése és automatikus riportfrissítés", "/services/excel-automatizalas"],
+            ["A helyszíni felmérés kész, az ajánlaton még este is dolgozom", "Anyagköltség és munkadíj kiszámítása a helyszínen", "/usecases/helyszini-arkalkulacio"],
+            ["Többféle PDF-et dolgozunk fel", "AI-alapú iratfeldolgozás", "#ai-demok"],
+            ["Mindig nekem kell megoldani az IT-t", "Folyamatos céges IT-támogatás", "/services/ceges-it"],
+          ]).map(([problem, solution, href]) => (
+            <Link key={problem} data-landing-reveal href={href} className="group rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-lg">
               <p className="font-bold text-slate-900">{problem}</p>
               <p className="mt-3 text-sm leading-6 text-blue-700 group-hover:underline">{solution}</p>
             </Link>
