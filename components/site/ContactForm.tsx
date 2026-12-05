@@ -228,6 +228,11 @@ export function ContactForm({
             <span>{t.contactForm.helpLabel}</span>
           </div>
 
+          {topic === "callback" && (
+            <p className="mb-2 text-sm text-slate-600">
+              {en ? "Include your phone number, a convenient time and a brief note about what you need." : "Az üzenetben add meg a telefonszámodat, mikor érdemes hívni, és röviden azt is, miben segíthetek."}
+            </p>
+          )}
           <div className="relative">
             <textarea
               name="details"
@@ -240,7 +245,9 @@ export function ContactForm({
               maxLength={MAX_DETAILS_LENGTH}
               className="block min-h-40 w-full resize-y rounded-xl border border-slate-300 bg-white px-3 py-3 text-base leading-6 text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
               placeholder={
-                topic === "hardware"
+                topic === "callback"
+                  ? en ? "Phone number, preferred time and what you need help with." : "Telefonszám, alkalmas időpont és a megkeresés oka."
+                  : topic === "hardware"
                   ? en
                     ? "Device model, the issue and where you need help."
                     : "Az eszköz típusa, a tapasztalt hiba és a helyszín, ahol segítséget kérsz."

@@ -58,7 +58,7 @@ export function Navbar({
   const links = [
     {
       href: "/services",
-      label: en ? "How I can help" : "Miben segítek?",
+      label: en ? "Services" : "Szolgáltatások",
       Icon: Layers3,
     },
     {

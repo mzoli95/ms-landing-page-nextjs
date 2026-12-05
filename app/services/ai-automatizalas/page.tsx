@@ -128,7 +128,7 @@ export default async function AutomationPage() {
               ? "We start with sample or anonymised data. Before using real documents, we agree who can access them, which external services may process them, and when they are deleted. For uncertain results, we define a human review step."
               : "Mintaadatokkal vagy anonimizált adatokkal kezdünk. Éles dokumentumok használata előtt egyeztetjük a hozzáféréseket, a bevonható külső szolgáltatókat és a törlési határidőt. A bizonytalan eredményekhez emberi ellenőrzést tervezünk."}
           </p>
-          <Button href="/pricing" className="mt-4">
+          <Button href="/pricing?category=ai" className="mt-4">
             {en ? "See starting prices" : "Induló árak megtekintése"}
           </Button>
         </div>

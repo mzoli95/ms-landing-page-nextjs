@@ -121,14 +121,30 @@ export function PricingGrid({
     return "development";
   };
   const featured = getFocusedOffers(lang);
+  const aiPlans: Plan[] = (en ? [
+    ["Company AI assessment", "39,900 HUF", "Identify a suitable first workflow and how to measure it."],
+    ["AI document processing", "From 149,000 HUF", "Extract key fields from sample documents for human review."],
+    ["Company AI assistant", "From 249,000 HUF", "Answer questions using approved internal documents."],
+  ] : [
+    ["Céges AI-felmérés", "39 900 Ft", "Kiválasztjuk az első alkalmas folyamatot és a mérés módját."],
+    ["AI-alapú iratfeldolgozás", "149 000 Ft-tól", "Adatok kinyerése mintadokumentumokból, emberi ellenőrzéssel."],
+    ["Céges AI-asszisztens", "249 000 Ft-tól", "Válaszok jóváhagyott belső dokumentumok alapján."],
+  ]).map(([name, price, hint]) => ({ name, price, hint, features: [] }));
   const groups = [
+    {
+      id: "ai",
+      label: en ? "AI and automation" : "AI és automatizálás",
+      title: en ? "AI and business automation" : "AI és üzleti automatizálás",
+      items: [...aiPlans, ...plans.slice(0, 2)],
+      hardware: false,
+    },
     {
       id: "development",
       label: en ? "Development" : "Fejlesztés",
       title: en
         ? "Software, websites and automation"
         : "Szoftver, weboldal és automatizálás",
-      items: plans.slice(0, 8),
+      items: plans.slice(2, 8),
       hardware: false,
     },
     {
@@ -183,12 +199,14 @@ export function PricingGrid({
                 id={
                   group.hardware
                     ? `price-pc-${pcPlans.indexOf(plan)}`
-                    : `price-plan-${plans.indexOf(plan)}`
+                    : aiPlans.includes(plan)
+                      ? `price-ai-${aiPlans.indexOf(plan)}`
+                      : `price-plan-${plans.indexOf(plan)}`
                 }
                 plan={plan}
                 lang={lang}
                 hardware={group.hardware}
-                topic={group.hardware ? "hardware" : topicFor(plan)}
+                topic={group.hardware ? "hardware" : aiPlans.includes(plan) ? "ai-automation" : topicFor(plan)}
               />
             )),
           }))}

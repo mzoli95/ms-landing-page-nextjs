@@ -278,7 +278,7 @@ export default async function HomePage() {
         description={
           en
             ? "Start with what is getting in your way. Here is what we could change in a typical situation."
-            : "Induljunk abból, ami most elakad. Mutatok két tipikus helyzetet és azt, mit lehet rajtuk javítani."
+            : "Induljunk abból, ami most elakad. Nézd meg, milyen feladatokban tudok segíteni."
         }
       >
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

@@ -58,6 +58,9 @@ export default async function HardwarePage() {
           <Button href="/pricing?category=hardware" variant="ghost">
             {en ? "Service fees" : "Szervizdíjak"}
           </Button>
+          <Button href="/contact?topic=callback" variant="ghost">
+            {en ? "Request a callback" : "Visszahívást kérek"}
+          </Button>
         </div>
         <h2 className="mb-4 text-2xl font-bold text-slate-900">
           {en ? "Choose the help you need" : "Miben segíthetek?"}

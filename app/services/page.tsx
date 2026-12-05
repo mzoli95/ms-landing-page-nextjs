@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Code2, Monitor, Workflow } from "lucide-react";
+import { Code2, Headset, Monitor, Workflow } from "lucide-react";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { pageMetadata } from "@/components/lib/metadata";
 import { Section } from "@/components/ui/Section";
-import { Button } from "@/components/ui/Button";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
@@ -18,7 +17,7 @@ const hungarianMetadata = pageMetadata(
 export default async function ServicesPage() {
   const lang = await getLangFromCookies();
   const en = lang === "en";
-  const areas = [
+  const [hardware, development, automation] = [
     {
       href: "/services/pc-hardver",
       Icon: Monitor,
@@ -76,6 +75,15 @@ export default async function ServicesPage() {
         : "Megnézem az AI-megoldásokat",
     },
   ];
+  const areas = [automation, development, {
+    href: "/services/ceges-it",
+    Icon: Headset,
+    image: editorial.business,
+    title: en ? "Monthly business IT support" : "Céges IT-támogatás",
+    description: en ? "Set aside monthly hours for recurring IT tasks." : "Havi órakeret az időről időre felmerülő informatikai feladatokra.",
+    examples: en ? ["Workstations and access", "Website updates"] : ["Munkaállomások és hozzáférések", "Weboldalfrissítések"],
+    action: en ? "See monthly support" : "A havi támogatás részletei",
+  }, hardware];
 
   return (
     <Section
@@ -98,7 +106,7 @@ export default async function ServicesPage() {
       <LegacyServiceLinks />
       <nav
         aria-label={en ? "Service areas" : "Szolgáltatási területek"}
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-4 sm:grid-cols-2"
       >
         {areas.map(
           ({ href, Icon, image, title, description, examples, action }) => (
@@ -110,7 +118,7 @@ export default async function ServicesPage() {
               <EditorialImage
                 src={image}
                 className="aspect-[2/1] rounded-none border-x-0 border-t-0"
-                sizes="(min-width:1152px) 356px, (min-width:640px) 48vw, 100vw"
+                sizes="(min-width:1152px) 550px, (min-width:640px) 48vw, 100vw"
               />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h2 className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900">
@@ -133,23 +141,6 @@ export default async function ServicesPage() {
           ),
         )}
       </nav>
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900">
-            {en
-              ? "Need help every month?"
-              : "Rendszeresen adódik IT-s feladat?"}
-          </h2>
-          <p className="mt-2 text-sm leading-6 text-slate-600">
-            {en
-              ? "Agree monthly hours for IT support, website updates or small development tasks."
-              : "Havi órakeretet is egyeztethetünk IT-segítségre, weboldalfrissítésre vagy kisebb fejlesztésekre."}
-          </p>
-        </div>
-        <Button href="/services/ceges-it">
-          {en ? "See monthly support details" : "A havi támogatás részletei"}
-        </Button>
-      </div>
     </Section>
   );
 }

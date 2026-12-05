@@ -1,4 +1,5 @@
 export const contactTopics = [
+  { id: "callback", hu: "Visszahívást kérek", en: "Request a callback" },
   {
     id: "ai-automation",
     hu: "AI, automatizálás vagy integráció",
