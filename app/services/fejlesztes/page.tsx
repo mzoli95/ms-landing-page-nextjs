@@ -2,7 +2,6 @@ import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { pageMetadata } from "@/components/lib/metadata";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { editorial } from "@/components/lib/page-visuals";
-import { ServicesPreview } from "@/components/site/ServicesPreview";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -49,7 +48,23 @@ export default async function DevelopmentPage() {
             {en ? "Custom development" : "Egyedi fejlesztés"}
           </Button>
         </div>
-        <ServicesPreview lang={lang} />
+        <dl className="grid gap-4 md:grid-cols-2">
+          {(en ? [
+            ["Enquiries get lost in email", "A shared enquiry view can show who owns each request and when to follow up."],
+            ["The same order is entered twice", "An integration can pass order data between the website and the system you already use."],
+          ] : [
+            ["Elvesznek a megkeresések az e-mailek között", "Közös nyilvántartásban látható, ki foglalkozik az adott kéréssel, és mikor kell válaszolni."],
+            ["Ugyanazt a rendelést kétszer kell rögzíteni", "Egy összekötés átadhatja a rendelési adatokat a weboldal és a már használt rendszer között."],
+          ]).map(([problem, solution]) => (
+            <div key={problem} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <dt className="font-bold">{problem}</dt>
+              <dd className="mt-2 leading-7 text-slate-600">{solution}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button href="/contact?topic=development" className="mt-6">
+          {en ? "Discuss my workflow" : "Elmondom, mi akad el"}
+        </Button>
       </Section>
     </>
   );

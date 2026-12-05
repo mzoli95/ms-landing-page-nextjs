@@ -37,8 +37,8 @@ export default async function AboutPage() {
       }
       description={
         en
-          ? "I build software, websites and automation around the work people actually do. I also help with computers and device setup, in person or remotely."
-          : "A mindennapi munkához készítek szoftvert, weboldalt és automatizálást. Számítógépes gondoknál és eszközbeállításnál is segítek, személyesen vagy távolról."
+          ? "I’m a computer engineer with more than six years of software development experience. You work directly with me from the first discussion to handover."
+          : "Mérnökinformatikus vagyok, több mint hat év szoftverfejlesztői tapasztalattal. Az első egyeztetéstől az átadásig közvetlenül velem dolgozol."
       }
       visual={<EditorialImage src={editorial.about} />}
     >

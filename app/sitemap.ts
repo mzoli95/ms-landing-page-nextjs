@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/usecases/helyszini-arkalkulacio",
     "/services",
     "/services/ai-automatizalas",
+    "/services/ceges-it",
     "/services/fejlesztes",
     "/services/pc-hardver",
     "/services/webfejlesztes",

@@ -146,8 +146,8 @@ export default async function ServicesPage() {
               : "Havi órakeretet is egyeztethetünk IT-segítségre, weboldalfrissítésre vagy kisebb fejlesztésekre."}
           </p>
         </div>
-        <Button href="/contact?topic=monthly-support">
-          {en ? "Ask about monthly support" : "Érdekel a havi órakeret"}
+        <Button href="/services/ceges-it">
+          {en ? "See monthly support details" : "A havi támogatás részletei"}
         </Button>
       </div>
     </Section>

@@ -342,7 +342,7 @@ export default async function HomePage() {
               desc: en
                 ? "Help with day-to-day computer issues, device setup and agreed ongoing support."
                 : "Eszközbeállítás, napi számítógépes gondok és weboldal-karbantartás. Visszatérő feladatokhoz előre egyeztetett havi órakeretet is kérhetsz.",
-              href: "#havi-orakeret",
+              href: "/services/ceges-it",
               cta: en ? "See monthly support" : "Megnézem a havi órakeretet",
             },
             {
