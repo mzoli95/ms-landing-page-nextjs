@@ -8,7 +8,7 @@ export function pageMetadata(
   image?: string,
   lang: "hu" | "en" = "hu",
 ): Metadata {
-  const shareImage = image ?? `/social/share-${lang}-v6.png`;
+  const shareImage = image ?? `/social/share-${lang}-v7.png`;
   return {
     title,
     description,
