@@ -170,32 +170,58 @@ export default async function HomePage() {
             </div>
           </div>
           <HeroBackdrop />
-          <Link
-            href="/pricing?category=hardware"
-            className="group order-last grid w-full max-w-[36rem] gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[420px]:grid-cols-2 min-[1120px]:order-none"
-          >
-            {[
-              { Icon: MapPin, info: visit },
-              { Icon: Headset, info: remote },
-            ].map(({ Icon, info: [label, detail] }) => (
-              <span key={label} className="flex items-start gap-2.5">
-                <Icon
-                  className="mt-0.5 size-4 shrink-0 text-(--hero-accent)"
-                  aria-hidden="true"
-                />
-                <span>
-                  <span className="block text-sm font-bold">{label}</span>
-                  <span className="mt-0.5 block text-xs leading-5 text-(--hero-copy)">
-                    {detail}
+          <div className="order-last grid gap-5 min-[1120px]:order-none min-[1120px]:grid-cols-2 min-[1120px]:items-end">
+            <Link
+              href="/pricing?category=hardware"
+              className="group grid w-full max-w-[36rem] gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[420px]:grid-cols-2"
+            >
+              {[
+                { Icon: MapPin, info: visit },
+                { Icon: Headset, info: remote },
+              ].map(({ Icon, info: [label, detail] }) => (
+                <span key={label} className="flex items-start gap-2.5">
+                  <Icon
+                    className="mt-0.5 size-4 shrink-0 text-(--hero-accent)"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <span className="block text-sm font-bold">{label}</span>
+                    <span className="mt-0.5 block text-xs leading-5 text-(--hero-copy)">
+                      {detail}
+                    </span>
                   </span>
                 </span>
+              ))}
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-(--hero-accent) group-hover:underline min-[420px]:col-span-2">
+                <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                {en ? "Travel and support fees" : "Kiszállási és szervizdíjak"}
               </span>
-            ))}
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-(--hero-accent) group-hover:underline min-[420px]:col-span-2">
-              <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
-              {en ? "Travel and support fees" : "Kiszállási és szervizdíjak"}
-            </span>
-          </Link>
+            </Link>
+            <Link
+              href="/portfolio#sagvar-project-title"
+              prefetch={false}
+              className="group hidden w-full max-w-md items-start gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 transition-colors hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[1120px]:flex min-[1120px]:justify-self-end"
+            >
+              <PanelsTopLeft
+                className="mt-0.5 size-5 shrink-0 text-(--hero-accent)"
+                aria-hidden="true"
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold group-hover:underline">
+                  {en ? "Ságvárért community portal" : "Ságvárért közösségi portál"}
+                </span>
+                <span className="mt-1 block text-sm leading-5 text-(--hero-copy)">
+                  {en
+                    ? "Local ideas, issue reports and events in one place."
+                    : "Helyi ötletek, hibabejelentések és programok egy felületen."}
+                </span>
+              </span>
+              <ArrowUpRight
+                className="mt-0.5 size-4 shrink-0 text-(--hero-accent)"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
           <div className="min-w-0">
             <nav
               aria-label={
