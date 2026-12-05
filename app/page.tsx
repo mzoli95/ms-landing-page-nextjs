@@ -130,8 +130,8 @@ export default async function HomePage() {
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-(--hero-copy) sm:mt-6 sm:text-lg sm:leading-8">
               {en
-                ? "AI and automation, custom software and dependable IT support for small and medium-sized businesses. On-site support in Ságvár, Siófok and around Lake Balaton. Remote support across Hungary."
-                : "Automatizálás, mesterséges intelligencia, egyedi szoftverek és megbízható informatikai támogatás kis- és középvállalkozásoknak. Helyszíni segítség Ságváron, Siófokon és a Balaton környékén. Online országszerte segítek."}
+                ? "AI and automation, custom software and dependable IT support for small and medium-sized businesses. On-site visits in Ságvár, Siófok and up to 60 km from Siófok by road. Remote support across Hungary."
+                : "Automatizálás, mesterséges intelligencia, egyedi szoftverek és megbízható informatikai támogatás kis- és középvállalkozásoknak. Kiszállás Ságvárra, Siófokra és Siófoktól közúton 60 km-ig. Távsegítség országszerte."}
             </p>
             <div className="mt-5 grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-stretch gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
