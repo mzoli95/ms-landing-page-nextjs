@@ -3,9 +3,6 @@ import {
   ArrowRight,
   BellRing,
   Check,
-  Monitor,
-  Palette,
-  Globe,
 } from "lucide-react";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { pageMetadata } from "@/components/lib/metadata";
@@ -71,50 +68,6 @@ export default async function LocalDemosPage() {
         </Container>
       </section>
 
-      <Container>
-        <div className="grid gap-5 border-b border-slate-200 py-9 md:grid-cols-3">
-          {[
-            {
-              icon: Monitor,
-              title: en ? "See the complete flow" : "Lásd a teljes folyamatot",
-              text: en
-                ? "Website and workflow screenshots for each demo: bookings, estimates, stock and document approvals. Select a view below and click the image to enlarge it."
-                : "Weboldal és munkafolyamatok képei: foglalás, kalkuláció, készlet és dokumentumjóváhagyás. Válts az alábbi nézetek között, majd kattints a képre a nagyításhoz.",
-            },
-            {
-              icon: Palette,
-              title: en
-                ? "Your brand, your structure"
-                : "Saját arculat, saját felépítés",
-              text: en
-                ? "Colours, images, services and section order can change. A single landing page or a site with several pages can use the same core."
-                : "Színek, képek, szolgáltatások és szekciósorrend is alakítható. Egyoldalas bemutatkozó és többoldalas webhely is épülhet az alapra.",
-            },
-            {
-              icon: Globe,
-              title: en
-                ? "Local today, online when ready"
-                : "Most helyben, később online",
-              text: en
-                ? "Web demos can move to hosting with production settings. The inventory app runs directly on Windows, with a local database and optional data imports."
-                : "A webes demók tárhelyre költöztethetők éles beállításokkal. A raktárkezelő közvetlenül Windowson fut, helyi adatbázissal és választható adatimporttal.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="min-w-0">
-              <item.icon
-                aria-hidden="true"
-                className="h-5 w-5 text-blue-700 dark:text-blue-300"
-              />
-              <h2 className="mt-3 text-base font-bold text-slate-900">
-                {item.title}
-              </h2>
-              <p className="mt-2 text-sm leading-7 text-slate-600">
-                {item.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Container>
 
       {demos.map((demo, index) => (
         <section

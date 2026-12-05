@@ -13,7 +13,7 @@ import styles from "@/components/site/PortfolioShowcase.module.css";
 
 const hungarianMetadata = pageMetadata(
   "Portfólió – ToyZumi és saját fejlesztésű alkalmazások",
-  "ToyZumi, Inventory, Documents, Menutivo és Mancs Műhely: saját fejlesztésű alkalmazások képernyőképekkel, technológiákkal és megoldott technikai feladatokkal.",
+  "Weboldalak és alkalmazások a Molnár Systems portfóliójából: Édes Kötelék, Ságvárért, ToyZumi, Menutivo és további üzleti megoldások.",
   "/portfolio",
 );
 
@@ -51,6 +51,7 @@ export default async function PortfolioPage() {
                   {en ? "View projects" : "Projektek megtekintése"}
                 </Link>
                 <Link href="#sagvar-project-title">Ságvárért</Link>
+                <Link href="#edes-kotelek">Édes Kötelék</Link>
                 <Link href="/about">
                   <ArrowUpRight size={15} aria-hidden="true" />
                   {en ? "About me" : "Rólam"}
@@ -117,6 +118,37 @@ export default async function PortfolioPage() {
         </Container>
       </section>
 
+      <Container className="pb-8">
+        <article
+          id="edes-kotelek"
+          className="grid scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white md:grid-cols-[1.4fr_1fr] md:items-center"
+        >
+          <div className="relative aspect-[16/10]">
+            <Image
+              src="/images/edes-kotelek-cover.jpg"
+              alt={en ? "Pastry from the Édes Kötelék demo homepage" : "Sütemény az Édes Kötelék demó nyitóoldaláról"}
+              fill
+              sizes="(min-width: 768px) 55vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-6 sm:p-8">
+            <p className="text-sm font-semibold text-slate-600">
+              {en ? "Confectionery website project" : "Cukrászati weboldalprojekt"}
+            </p>
+            <h2 className="mt-2 text-3xl font-bold text-slate-900">Édes Kötelék</h2>
+            <p className="mt-2 max-w-xl leading-7 text-slate-600">
+              {en
+                ? "The aim is to help customers discover what the confectionery offers and find out how to enquire."
+                : "A weboldal célja, hogy a vásárlók könnyen megismerjék a cukrászat kínálatát, és megtalálják, hogyan érdeklődhetnek."}
+            </p>
+            <a href="https://edes-kotelek-demo.vercel.app/" className="mt-4 inline-flex min-h-11 items-center font-semibold text-blue-700 underline underline-offset-4 dark:text-blue-300">
+              {en ? "Open the demo" : "Demó megnyitása"}
+            </a>
+          </div>
+        </article>
+      </Container>
+
       <section
         className={styles.archiveSection}
         aria-labelledby="more-projects-title"
@@ -143,14 +175,6 @@ export default async function PortfolioPage() {
             excludeIds={featuredProjectIds}
             compact
           />
-          <article className="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
-            <h3 className="text-xl font-bold">Édes Csábítás</h3>
-            <p className="mt-2 text-slate-600">
-              {en
-                ? "A website project for a confectionery business."
-                : "Cukrászati weboldalprojekt."}
-            </p>
-          </article>
           <p className={styles.footnote}>
             {en
               ? "Local demos use fictional businesses and sample data."
