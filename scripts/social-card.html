@@ -37,6 +37,12 @@
       border-left: 1px solid #aacbe3;
       padding-left: 24px;
     }
+    header .audience {
+      margin-left: auto;
+      color: #35516c;
+      font-size: 24px;
+      font-weight: 600;
+    }
     h1 {
       margin: 40px 0 12px;
       font-size: 76px;
@@ -76,15 +82,16 @@
   </style>
   <header>
     <img src="../public/ms_logo.png" alt="" /><span>Molnár Systems</span>
+    <div class="audience" id="audience">
+      Magánszemélyeknek és vállalkozásoknak
+    </div>
   </header>
-  <h1 id="headline">Weboldal. Saját program.</h1>
+  <h1 id="headline">Egyedi szoftver és weboldal</h1>
   <p class="services" id="services">
-    Számítógépre is · Excel-feladatok · Kimutatások
+    AI-integráció · Excel- és folyamatautomatizálás
   </p>
-  <h2 class="hardware" id="hardware">PC-javítás és gyorsítás</h2>
-  <p class="services" id="hardware-details">
-    Gépépítés · Bővítés · Segítség távolról is
-  </p>
+  <h2 class="hardware" id="hardware">PC-szerviz és gépépítés</h2>
+  <p class="services" id="hardware-details">Javítás · Bővítés · Távsegítség</p>
   <footer>
     <span id="area">Siófok környékén · Online országosan</span
     ><strong>molnarsystems.hu</strong>
@@ -92,14 +99,16 @@
   <script>
     if (new URLSearchParams(location.search).get("lang") === "en") {
       document.documentElement.lang = "en";
+      document.querySelector("#audience").textContent =
+        "For individuals and businesses";
       document.querySelector("#headline").textContent =
-        "Websites. Custom apps.";
+        "Custom software and websites";
       document.querySelector("#services").textContent =
-        "Desktop apps too · Excel tasks · Reports";
+        "AI integration · Excel and workflow automation";
       document.querySelector("#hardware").textContent =
-        "PC repairs and speed-ups";
+        "PC repairs and custom builds";
       document.querySelector("#hardware-details").textContent =
-        "PC builds · Upgrades · Remote help too";
+        "Repairs · Upgrades · Remote support";
       document.querySelector("#area").textContent =
         "Siófok area · Online across Hungary";
     }
