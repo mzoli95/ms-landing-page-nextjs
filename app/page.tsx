@@ -40,6 +40,10 @@ const hungarianMetadata = pageMetadata(
   "/",
 );
 
+const landingWidth = "xl:max-w-7xl 2xl:max-w-[84rem]";
+const halfWidthImage =
+  "(min-width: 1536px) 638px, (min-width: 1280px) 606px, (min-width: 1152px) 542px, (min-width: 768px) 50vw, 100vw";
+
 const button =
   "primary-action inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-blue-300 dark:hover:bg-blue-200";
 const textLink =
@@ -112,7 +116,7 @@ export default async function HomePage() {
   return (
     <LandingMotion>
       <section className={styles.hero}>
-        <Container className="grid gap-5 pt-9 pb-12 sm:gap-7 sm:pt-16 sm:pb-16 xl:max-w-7xl 2xl:max-w-[84rem]">
+        <Container className={landingWidth + " grid gap-5 pt-9 pb-12 sm:gap-7 sm:pt-16 sm:pb-16"}>
           <div>
             <p className="text-sm font-bold tracking-widest text-(--hero-accent) uppercase">
               {en
@@ -259,20 +263,23 @@ export default async function HomePage() {
       </section>
 
       <section className="border-b border-slate-200 bg-blue-50/80 dark:border-slate-800 dark:bg-slate-950">
-        <Container className="py-6 sm:py-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <Container className={landingWidth + " py-6 sm:py-8"}>
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue-700 dark:text-blue-300">{en ? "Featured service" : "Kiemelt szolgáltatás"}</p>
               <h2 className="mt-1 text-xl font-bold text-slate-950 sm:text-2xl dark:text-white">{en ? "AI that removes repetitive admin work" : "AI, ami leveszi a válladról az ismétlődő adminisztrációt"}</h2>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">{en ? "Document processing, email triage, internal assistants and connected workflows — with human review where it matters." : "Iratfeldolgozás, e-mail-rendezés, belső asszisztensek és összekapcsolt folyamatok – emberi ellenőrzéssel ott, ahol számít."}</p>
             </div>
-            <Link href="#automatizalas" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800">{en ? "Explore AI solutions" : "AI-megoldások megtekintése"}</Link>
-            <Link href="#ai-demok" className={textLink + " shrink-0"}>{en ? "Try the demos" : "Demók kipróbálása"}</Link>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="#automatizalas" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-800">{en ? "Explore AI solutions" : "AI-megoldások megtekintése"}</Link>
+              <Link href="#ai-demok" className={textLink + " shrink-0"}>{en ? "Try the demos" : "Demók kipróbálása"}</Link>
+            </div>
           </div>
         </Container>
       </section>
 
       <Section
+        containerClassName={landingWidth}
         className={styles.servicesBand}
         title={en ? "What can I help you with?" : "Miben segíthetek?"}
         description={
@@ -436,7 +443,7 @@ export default async function HomePage() {
                       alt=""
                       width={960}
                       height={540}
-                      sizes="(min-width: 1152px) 550px, (min-width: 768px) 50vw, 100vw"
+                      sizes="(min-width: 1536px) 419px, (min-width: 1280px) 398px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className="aspect-[2/1] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                     />
                   </div>
@@ -494,6 +501,7 @@ export default async function HomePage() {
       </Section>
 
       <Section
+        containerClassName={landingWidth}
         tone="slate"
         eyebrow={en ? "Start with the problem" : "Induljunk abból, ami most elakad"}
         title={en ? "Where could your business save time?" : "Melyik visszatérő feladat viszi el az idődet?"}
@@ -521,6 +529,7 @@ export default async function HomePage() {
 
       <div id="automatizalas" className="scroll-mt-24">
         <Section
+          containerClassName={landingWidth}
           className={styles.automationBand}
           eyebrow={en ? "AI and automation" : "AI és automatizálás"}
           title={
@@ -604,6 +613,7 @@ export default async function HomePage() {
 
       <div id="projektek" className="scroll-mt-24">
         <Section
+          containerClassName={landingWidth}
           className={styles.projectsBand}
           title={en ? "Selected projects" : "Kiemelt projektek"}
         >
@@ -624,7 +634,7 @@ export default async function HomePage() {
                 }
                 width={1120}
                 height={630}
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes={halfWidthImage}
                 className="aspect-video w-full border-b border-slate-200 bg-slate-100 object-contain"
               />
               <div className="flex flex-1 flex-col p-6">
@@ -653,7 +663,7 @@ export default async function HomePage() {
                 src="/portfolio/toyzumi/02-products.png"
                 width={1200}
                 height={750}
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes={halfWidthImage}
                 alt={en ? "ToyZumi product listing" : "ToyZumi terméklista"}
                 className="aspect-video w-full object-cover object-top"
               />
@@ -685,6 +695,7 @@ export default async function HomePage() {
       </div>
 
       <Section
+        containerClassName={landingWidth}
         tone="band"
         title={
           en
@@ -721,14 +732,14 @@ export default async function HomePage() {
               src="/images/landing-monthly-support.webp"
               alt=""
               fill
-              sizes="(min-width: 1152px) 550px, (min-width: 768px) 50vw, 100vw"
+              sizes={halfWidthImage}
               className="object-cover"
             />
           </div>
         </div>
       </Section>
 
-      <Section title={en ? "How we work together" : "Így indul a közös munka"}>
+      <Section containerClassName={landingWidth} title={en ? "How we work together" : "Így indul a közös munka"}>
         <p className="mb-5 text-lg font-semibold">
           {en ? "6+ years of software development experience" : "Több mint 6 év szoftverfejlesztői tapasztalat"}
         </p>
@@ -743,6 +754,7 @@ export default async function HomePage() {
         </Link>
       </Section>
       <Section
+        containerClassName={landingWidth}
         tone="slate"
         title={en ? "Frequently asked questions" : "Gyakori kérdések"}
       >
@@ -756,6 +768,7 @@ export default async function HomePage() {
         </Link>
       </Section>
       <Section
+        containerClassName={landingWidth}
         className={styles.contactBand}
         title={
           en

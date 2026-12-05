@@ -9,6 +9,7 @@ export function Section({
   description,
   children,
   className,
+  containerClassName,
   visual,
   tone,
 }: {
@@ -18,6 +19,7 @@ export function Section({
   description?: string;
   children?: React.ReactNode;
   className?: string;
+  containerClassName?: string;
   visual?: React.ReactNode;
   tone?: "cool" | "slate" | "warm" | "band" | "plain";
 }) {
@@ -27,7 +29,7 @@ export function Section({
       data-tone={tone ?? (heading === "h1" ? "cool" : "plain")}
       className={cn(styles.section, "py-12 sm:py-20", className)}
     >
-      <Container>
+      <Container className={containerClassName}>
         <div
           className={
             visual

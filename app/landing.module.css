@@ -1,17 +1,6 @@
-@keyframes sectionArrival {
-  from {
-    opacity: 0.5;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes chartArrival {
   from {
-    transform: scaleY(0.18);
+    transform: scaleY(0.45);
   }
   to {
     transform: scaleY(1);
@@ -19,27 +8,47 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(
-    [data-landing-motion]
-      [data-landing-reveal][data-entered]:not(:focus-within):not(:target)
-  ) {
-    animation: sectionArrival 580ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+  .motion :global([data-landing-reveal]) {
+    transition:
+      opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 440ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  :global(
-    [data-landing-motion] [data-landing-reveal][data-entered] [data-chart-bar]
-  ) {
+  .motion
+    :global(
+      [data-reveal-pending]:not(:focus-within):not(:target):not(:has(:target))
+    ) {
+    opacity: 0.66;
+    translate: 0 12px;
+  }
+
+  .motion :global([data-landing-reveal]:focus-within),
+  .motion :global([data-landing-reveal]:target),
+  .motion :global([data-landing-reveal]:has(:target)) {
+    transition: none;
+  }
+
+  .motion :global([data-landing-reveal][data-entered] [data-chart-bar]) {
     transform-origin: bottom;
-    animation: chartArrival 650ms cubic-bezier(0.2, 0.75, 0.3, 1) 130ms both;
+    animation: chartArrival 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
   }
 
-  :global(
-    [data-landing-motion]
-      [data-landing-reveal][data-entered]
-      li:nth-child(even)
-      [data-chart-bar]
-  ) {
-    animation-delay: 220ms;
+  .motion
+    :global(
+      [data-landing-reveal][data-entered] li:nth-child(even) [data-chart-bar]
+    ) {
+    animation-delay: 145ms;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .motion
+    :global(
+      [data-landing-reveal][data-entered]:nth-child(even):not(
+          :focus-within
+        ):not(:target):not(:has(:target))
+    ) {
+    transition-delay: 65ms;
   }
 }
 
@@ -104,6 +113,21 @@
 
 :global(.dark) .heroPrimary:hover {
   background: #c6e0ed;
+}
+
+@media (min-width: 1120px) {
+  .heroBackdrop {
+    inset-inline-end: max(0px, calc((100% - 96rem) / 2));
+    opacity: 0.8;
+    filter: saturate(0.78);
+    mask-image:
+      linear-gradient(90deg, transparent 12%, #000 55% 83%, transparent),
+      linear-gradient(180deg, #000 52%, transparent 98%);
+  }
+
+  :global(.dark) .heroBackdrop {
+    opacity: 0.86;
+  }
 }
 
 @media (max-width: 1119px) {
