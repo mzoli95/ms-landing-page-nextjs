@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
-import { LayoutGrid, List } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight, LayoutGrid, List } from "lucide-react";
 import styles from "./PriceView.module.css";
 
 export function PriceView({
@@ -22,7 +22,6 @@ export function PriceView({
       : undefined,
   );
   const [page, setPage] = useState(1);
-  const heading = useRef<HTMLHeadingElement>(null);
   const selected = groups.find((group) => group.id === category);
   const items = selected?.items ?? groups.flatMap((group) => group.items);
   const pageSize = 6;
@@ -33,12 +32,6 @@ export function PriceView({
   function chooseCategory(id?: string) {
     setCategory(id);
     setPage(1);
-  }
-
-  function goToPage(nextPage: number) {
-    setPage(nextPage);
-    heading.current?.focus();
-    heading.current?.scrollIntoView({ block: "start" });
   }
 
   return (
@@ -96,32 +89,29 @@ export function PriceView({
       </div>
       <h2
         id={selected ? `pricing-${selected.id}` : "all-prices"}
-        ref={heading}
-        tabIndex={-1}
         className="scroll-mt-24 text-xl font-bold text-slate-900"
       >
         {selected?.title ?? (en ? "All prices" : "Teljes árlista")}
       </h2>
-      <p className="mb-4 mt-2 text-sm text-slate-600" aria-live="polite">
+      <div className="mb-5 mt-3 flex flex-wrap items-center justify-between gap-3">
+      <p className="text-sm tabular-nums text-slate-600" aria-live="polite">
         {en
           ? `${start + 1}–${end} of ${items.length} services`
           : `${start + 1}–${end}. tétel · Összesen ${items.length}`}
       </p>
-      <div data-price-grid className="grid gap-5 md:grid-cols-2">
-        {items.slice(start, end)}
-      </div>
       {pageCount > 1 && (
         <nav
           aria-label={en ? "Price list pages" : "Árlista lapozása"}
-          className="mt-6 flex flex-wrap items-center gap-2"
+          className={styles.pagination}
         >
           <button
             type="button"
             disabled={page === 1}
-            className={filterClass}
-            onClick={() => goToPage(page - 1)}
+            className={pageButtonClass}
+            aria-label={en ? "Previous page" : "Előző oldal"}
+            onClick={() => setPage(page - 1)}
           >
-            {en ? "Previous" : "Előző"}
+            <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
           {Array.from({ length: pageCount }, (_, index) => index + 1).map(
             (number) => (
@@ -130,8 +120,8 @@ export function PriceView({
                 key={number}
                 aria-label={en ? `Page ${number}` : `${number}. oldal`}
                 aria-current={page === number ? "page" : undefined}
-                onClick={() => goToPage(number)}
-                className={filterClass}
+                onClick={() => setPage(number)}
+                className={pageButtonClass}
               >
                 {number}
               </button>
@@ -140,13 +130,18 @@ export function PriceView({
           <button
             type="button"
             disabled={page === pageCount}
-            className={filterClass}
-            onClick={() => goToPage(page + 1)}
+            className={pageButtonClass}
+            aria-label={en ? "Next page" : "Következő oldal"}
+            onClick={() => setPage(page + 1)}
           >
-            {en ? "Next" : "Következő"}
+            <ChevronRight className="size-4" aria-hidden="true" />
           </button>
         </nav>
       )}
+      </div>
+      <div data-price-grid className="grid gap-5 md:grid-cols-2">
+        {items.slice(start, end)}
+      </div>
       {(!category || category === "hardware") && (
         <p className="mt-6 rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-600">
           {travel}
@@ -158,3 +153,5 @@ export function PriceView({
 
 const filterClass =
   "inline-flex min-h-11 items-center rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-900 hover:bg-blue-50 dark:hover:bg-blue-950 aria-pressed:border-blue-500 aria-pressed:underline aria-current:border-blue-500 aria-current:underline disabled:opacity-45";
+
+const pageButtonClass = styles.pageButton;

@@ -39,7 +39,11 @@ export default async function ContactPage({
     >
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
-          <ContactForm lang={lang} initialTopic={initialTopic} />
+          <ContactForm
+            key={initialTopic}
+            lang={lang}
+            initialTopic={initialTopic}
+          />
         </div>
 
         <div className="space-y-5">

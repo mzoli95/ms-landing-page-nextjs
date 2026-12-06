@@ -125,15 +125,18 @@ export default async function HomePage() {
                 ? "Local IT support and development"
                 : "Helyi IT-segítség és fejlesztés"}
             </p>
-            <h1 className="mt-3 max-w-[39rem] text-[clamp(1.9rem,8vw,2.4rem)] leading-[1.08] font-bold tracking-tight text-balance sm:mt-5 sm:text-6xl">
-              {en
-                ? "Less admin. More time for your business."
-                : "Kevesebb adminisztráció. Több idő a vállalkozásodra."}
+            <h1 className="mt-3 max-w-[42rem] text-[clamp(1.75rem,5.5vw,3.25rem)] leading-[1.12] font-bold tracking-tight sm:mt-5">
+              <span className="block text-balance">
+                {en ? "Less admin." : "Kevesebb adminisztráció."}
+              </span>
+              <span className="block text-balance">
+                {en ? "More time for your business." : "Több idő a vállalkozásodra."}
+              </span>
             </h1>
             <p className="mt-4 max-w-lg text-base leading-7 text-(--hero-copy) sm:mt-6 sm:text-lg sm:leading-8">
               {en
-                ? "AI and automation, custom software and dependable IT support for small and medium-sized businesses. I offer on-site visits in Ságvár, Siófok and within 60 km of Siófok. Remote IT support and development are available across Hungary."
-                : "Automatizálás, mesterséges intelligencia, egyedi szoftverek és megbízható informatikai támogatás kis- és középvállalkozásoknak. Ságváron, valamint Siófokon és 60 km-es körzetében kiszállással is segítek. Az ország többi részén is számíthatsz rám online, akár távsegítségre, akár fejlesztésre van szükséged."}
+                ? "I help small businesses reduce admin with AI, automation and custom software. IT support is available around Siófok and remotely across Hungary."
+                : "AI-val, automatizálással és egyedi szoftverrel csökkentem a kisvállalkozások adminisztrációját. IT-támogatást Siófok környékén személyesen, országszerte online nyújtok."}
             </p>
             <div className="mt-5 grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-stretch gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
@@ -170,7 +173,7 @@ export default async function HomePage() {
             </div>
           </div>
           <HeroBackdrop />
-          <div className="contents min-[1120px]:grid min-[1120px]:grid-cols-2 min-[1120px]:items-start min-[1120px]:gap-5">
+          <div className="contents min-[1120px]:grid min-[1120px]:grid-cols-2 min-[1120px]:gap-5">
             <Link
               href="/pricing?category=hardware"
               className="group order-last grid w-full max-w-[36rem] min-[1120px]:order-none gap-3 rounded-xl border border-(--hero-border) bg-(--hero-card) p-4 hover:border-(--hero-edge) hover:bg-(--hero-hover) min-[420px]:grid-cols-2"
@@ -186,62 +189,35 @@ export default async function HomePage() {
                   />
                   <span>
                     <span className="block text-sm font-bold">{label}</span>
-                    <span className="mt-0.5 block text-xs leading-5 text-(--hero-copy)">
+                    <span className="mt-0.5 block text-sm leading-6 text-(--hero-copy)">
                       {detail}
                     </span>
                   </span>
                 </span>
               ))}
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-(--hero-accent) group-hover:underline min-[420px]:col-span-2">
+              <span className="flex items-center gap-1.5 text-sm font-semibold text-(--hero-accent) group-hover:underline min-[420px]:col-span-2">
                 <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
                 {en ? "Travel and support fees" : "Kiszállási és szervizdíjak"}
               </span>
             </Link>
             <aside
-              aria-labelledby="hero-business-insights"
-              className="relative order-last min-w-0 min-[1120px]:order-none"
+              aria-labelledby="automation-insights"
+              className="order-last grid min-w-0 grid-cols-[auto_1fr] items-center gap-4 rounded-xl bg-[#173447] px-4 py-4 text-white sm:gap-5 sm:px-5 min-[1120px]:order-none dark:border dark:border-sky-800 dark:bg-[#102a3b]"
             >
-              <h2
-                id="hero-business-insights"
-                className="mb-2 text-sm font-bold text-(--hero-accent) min-[1120px]:absolute min-[1120px]:inset-s-0 min-[1120px]:bottom-full"
-              >
-                {en ? "Did you know?" : "Tudtad?"}
-              </h2>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <article className="flex flex-col rounded-xl border border-(--hero-border) bg-(--hero-card) p-4">
-                  <h3 className="text-sm font-bold">
-                    {en ? "Inaccurate stock can delay orders" : "Pontatlan készlet, késő rendelés"}
-                  </h3>
-                  <p className="mt-1 flex-1 text-sm leading-5 text-(--hero-copy)">
-                    {en
-                      ? "A label manufacturer ran out of stock and missed order deadlines while tracking inventory on paper and in spreadsheets. A shared system shows what is available in real time."
-                      : "A papíros és táblázatos készletvezetés miatt egy címkegyártónál előfordult készlethiány, és rendelések csúsztak. A közös rendszerben rögtön látszik, mi van raktáron."}
-                  </p>
-                  <a
-                    className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-(--hero-accent) underline underline-offset-4"
-                    href="https://www.nist.gov/mep/successstories/2024/top-labels-inc-inventory-management-system"
-                  >
-                    {en ? "Case study · NIST" : "NIST-esettanulmány"}
-                    <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
-                  </a>
-                </article>
-                <article className="flex flex-col rounded-xl border border-(--hero-border) bg-(--hero-card) p-4">
-                  <h3 className="text-sm font-bold">
-                    {en ? "20 minutes a day adds up" : "Napi 20 perc is összeadódik"}
-                  </h3>
-                  <p className="mt-1 flex-1 text-sm leading-5 text-(--hero-copy)">
-                    {en
-                      ? "If copying data takes 20 minutes a day, that is 6 hours and 40 minutes over 20 working days."
-                      : "Ha napi 20 perc megy el adatmásolásra, az 20 munkanap alatt 6 óra 40 perc."}
-                  </p>
-                  <Link
-                    className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-(--hero-accent) underline underline-offset-4"
-                    href="#ai-demok"
-                  >
-                    {en ? "See automation demos" : "Automatizálási demók"}
-                    <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
-                  </Link>
-                </article>
+              <div className="border-r border-sky-200/30 pr-4 sm:pr-5">
+                <h2 id="automation-insights" className="text-sm font-semibold text-sky-200">
+                  {en ? "Did you know?" : "Tudtad?"}
+                </h2>
+                <p className="mt-1 whitespace-nowrap text-xl font-bold tracking-tight sm:text-2xl">
+                  {en ? "Onboarding with AI" : "Betanítás AI-val"}
+                </p>
+              </div>
+              <div>
+                <p className="text-sm leading-5 text-sky-50">
+                  {en
+                    ? "New colleagues can ask an AI assistant about company procedures and get answers from approved internal guides. Experienced teammates spend less time answering the same routine questions."
+                    : "Az új kolléga egy belső AI-asszisztenstől kérdezhet a céges folyamatokról. Az asszisztens a jóváhagyott útmutatókból válaszol, így kevesebb ismétlődő kérdés szakítja meg a tapasztalt kollégák munkáját."}
+                </p>
               </div>
             </aside>
           </div>
@@ -652,6 +628,12 @@ export default async function HomePage() {
           <div id="ai-demok" className="scroll-mt-24">
             <AutomationSamples en={en} />
           </div>
+          <p className="my-4 text-sm leading-6 text-slate-600">
+            {en ? "Inaccurate stock records can delay orders." : "A pontatlan készletadat késleltetheti a rendeléseket."}{" "}
+            <a className="font-semibold underline underline-offset-4" href="https://www.nist.gov/mep/successstories/2024/top-labels-inc-inventory-management-system">
+              {en ? "NIST case study" : "NIST-esettanulmány"}
+            </a>
+          </p>
           <div className="grid gap-4 md:grid-cols-3">
             {examples.map(({ Icon, title, text }) => (
               <article

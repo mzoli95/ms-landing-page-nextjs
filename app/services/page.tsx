@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Code2, Headset, Monitor, Workflow } from "lucide-react";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { pageMetadata } from "@/components/lib/metadata";
@@ -6,7 +5,6 @@ import { Section } from "@/components/ui/Section";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
-import { LegacyServiceLinks } from "./LegacyServiceLinks";
 
 const hungarianMetadata = pageMetadata(
   "Szolgáltatások – PC-szerviz, fejlesztés, AI és integráció",
@@ -103,21 +101,21 @@ export default async function ServicesPage() {
       }
       className="!pt-9 sm:!pt-14"
     >
-      <LegacyServiceLinks />
       <nav
         aria-label={en ? "Service areas" : "Szolgáltatási területek"}
         className="grid gap-4 sm:grid-cols-2"
       >
         {areas.map(
           ({ href, Icon, image, title, description, examples, action }) => (
-            <Link
+            <a
               key={href}
               href={href}
-              className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-blue-500"
+              id={href === "/services/pc-hardver" ? "hardware" : href === "/services/fejlesztes" ? "digital" : undefined}
+              className="group flex min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
             >
               <EditorialImage
                 src={image}
-                className="aspect-[2/1] rounded-none border-x-0 border-t-0"
+                className="aspect-[2.4/1] max-h-48 rounded-none border-x-0 border-t-0"
                 sizes="(min-width:1152px) 550px, (min-width:640px) 48vw, 100vw"
               />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
@@ -133,11 +131,13 @@ export default async function ServicesPage() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <span className="mt-auto border-t border-slate-200 pt-4 text-sm font-bold text-blue-700 group-hover:underline dark:text-blue-300">
-                  {action}
-                </span>
+                <div className="mt-auto pt-2">
+                  <span className="inline-flex min-h-11 items-center rounded-xl bg-blue-50 px-4 py-2 text-sm font-bold text-blue-800 group-hover:underline dark:bg-blue-950 dark:text-blue-200">
+                    {action}
+                  </span>
+                </div>
               </div>
-            </Link>
+            </a>
           ),
         )}
       </nav>
