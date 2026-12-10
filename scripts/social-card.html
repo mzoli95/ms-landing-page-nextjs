@@ -11,7 +11,7 @@
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      padding: 38px 54px;
+      padding: 24px 54px;
       color: #11253e;
       font-family: Arial, sans-serif;
       background:
@@ -57,9 +57,24 @@
       font-size: 28px;
       line-height: 1.35;
     }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .plans span {
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: #173a56;
+      color: #f5f9ff;
+      text-align: center;
+      font-size: 25px;
+      font-weight: 700;
+    }
     footer {
       position: absolute;
-      bottom: 30px;
+      bottom: 18px;
       left: 54px;
       right: 54px;
       display: flex;
@@ -108,6 +123,11 @@
       <h2 id="hardware">PC-szerviz és gépépítés</h2>
       <p id="hardware-detail">Diagnosztika · Bővítés</p>
     </article>
+  </div>
+  <div class="plans">
+    <span>IT Start</span>
+    <span>IT Business</span>
+    <span>IT Partner</span>
   </div>
   <footer>
     <div>

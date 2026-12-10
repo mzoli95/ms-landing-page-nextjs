@@ -7,7 +7,6 @@ import { LandingMotion } from "./LandingMotion";
 import { HeroBackdrop } from "./HeroBackdrop";
 import sagvarPreview from "../public/images/sagvarert-preview.webp";
 import toyzumiPreview from "../public/portfolio/toyzumi/02-products.png";
-import monthlySupportPreview from "../public/images/landing-monthly-support.webp";
 import Link from "next/link";
 import {
   Building2,
@@ -288,6 +287,38 @@ export default async function HomePage() {
           </div>
         </Container>
       </section>
+
+
+      <Section
+        containerClassName={landingWidth}
+        tone="band"
+        title={en ? "Long-term IT partnership" : "Hosszú távú IT-együttműködés"}
+        description={
+          en
+            ? "A monthly allowance for IT support, maintenance and development. We agree on priorities and how unused hours are handled before work begins."
+            : "Tervezhető havi órakeret IT-támogatásra, karbantartásra és fejlesztésre. Indulás előtt egyeztetjük a feladatokat és a fel nem használt órák kezelését."
+        }
+      >
+        <div id="havi-orakeret" className="grid scroll-mt-24 gap-4 md:grid-cols-3">
+          {[
+            { name: "IT Start", price: "79 000", hours: 5, hu: "IT-segítség, hibajavítás és weboldalfrissítés.", en: "IT help, fixes and website updates." },
+            { name: "IT Business", price: "149 000", hours: 10, hu: "Kisebb fejlesztések, automatizálás és integráció.", en: "Small developments, automation and integration." },
+            { name: "IT Partner", price: "289 000", hours: 20, hu: "Folyamatos fejlesztési keret és havi szakmai egyeztetés.", en: "Ongoing development time and a monthly planning call." },
+          ].map((plan) => (
+            <article key={plan.name} className="flex flex-col gap-3 rounded-2xl bg-[#173a56] p-5 text-white sm:p-6">
+              <h3 className="text-xl font-bold text-white">{plan.name}</h3>
+              <p className="text-2xl font-bold text-white">
+                {plan.price} {en ? "HUF" : "Ft"} <span className="text-sm font-medium text-sky-100">{en ? "/ month" : "/ hó"}</span>
+              </p>
+              <p className="font-semibold text-sky-100">{plan.hours} {en ? "hours / month" : "óra / hó"}</p>
+              <p className="text-sm leading-6 text-sky-50">{en ? plan.en : plan.hu}</p>
+            </article>
+          ))}
+        </div>
+        <Link className={button + " mt-5"} href="/contact?topic=monthly-support">
+          {en ? "Discuss monthly support" : "Egyeztessünk a havi órakeretről"}
+        </Link>
+      </Section>
 
       <section className="border-b border-slate-200 bg-blue-50/80 dark:border-slate-800 dark:bg-slate-950">
         <Container className={landingWidth + " py-6 sm:py-8"}>
@@ -756,53 +787,6 @@ export default async function HomePage() {
         </Section>
       </div>
 
-      <Section
-        containerClassName={landingWidth}
-        tone="band"
-        title={
-          en
-            ? "Help you can plan for each month"
-            : "Havi órakeret IT-ra és fejlesztésre"
-        }
-      >
-        <div data-landing-stagger className="grid gap-5 md:grid-cols-2">
-          <article
-            data-landing-reveal
-            id="havi-orakeret"
-            className="scroll-mt-24 rounded-2xl bg-[#0f172a] p-6 text-white sm:p-8"
-          >
-            <h3 className="flex items-center gap-2.5 text-xl font-bold">
-              <CalendarClock
-                aria-hidden="true"
-                className="shrink-0 size-6 text-teal-300"
-              />
-              <span>{en ? "Ongoing support" : "Rendszeres támogatás"}</span>
-            </h3>
-            <p className="mt-3 leading-7 text-[#cbd5e1]">
-              {en
-                ? "Use agreed monthly hours for IT help, website updates or small development tasks. We agree on the schedule, fee and treatment of unused hours upfront."
-                : "Az előre egyeztetett órákat IT-segítségre, weboldalfrissítésre vagy kisebb fejlesztésre használhatod. Indulás előtt rögzítjük a díjat, az óraszámot és a fel nem használt órák kezelését."}
-            </p>
-            <Link
-              className={button + " mt-5"}
-              href="/contact?topic=monthly-support"
-            >
-              {en ? "Ask about monthly hours" : "Érdekel a havi órakeret"}
-            </Link>
-          </article>
-          <div data-landing-reveal className="relative min-h-56 overflow-hidden rounded-2xl bg-slate-100 md:min-h-80">
-            <Image
-              src={monthlySupportPreview}
-              placeholder="blur"
-              alt=""
-              fill
-              sizes={halfWidthImage}
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </Section>
-
       <Section containerClassName={landingWidth} title={en ? "How we work together" : "Így indul a közös munka"}>
         <p className="mb-5 text-lg font-semibold">
           {en ? "6+ years of software development experience" : "Több mint 6 év szoftverfejlesztői tapasztalat"}
@@ -865,6 +849,7 @@ export async function generateMetadata() {
   const shareDescription = en
     ? "AI integration, Excel automation, websites and custom business apps. PC repair and builds for individuals too, in Ságvár and the Siófok area."
     : "AI-integráció, Excel-automatizálás, weboldalak és egyedi alkalmazások vállalkozásoknak. PC-szerviz és gépépítés magánszemélyeknek is, Ságváron, Siófokon és környékükön.";
+  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it.png`;
   return {
     ...metadata,
     title: { absolute: title },
@@ -872,11 +857,13 @@ export async function generateMetadata() {
       ...metadata.openGraph,
       title: shareTitle,
       description: shareDescription,
+      images: [{ url: shareImage, width: 1200, height: 630, type: "image/png", alt: shareDescription }],
     },
     twitter: {
       ...metadata.twitter,
       title: shareTitle,
       description: shareDescription,
+      images: [shareImage],
     },
   };
 }
