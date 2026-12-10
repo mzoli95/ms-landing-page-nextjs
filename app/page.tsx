@@ -849,7 +849,7 @@ export async function generateMetadata() {
   const shareDescription = en
     ? "AI integration, Excel automation, websites and custom business apps. PC repair and builds for individuals too, in Ságvár and the Siófok area."
     : "AI-integráció, Excel-automatizálás, weboldalak és egyedi alkalmazások vállalkozásoknak. PC-szerviz és gépépítés magánszemélyeknek is, Ságváron, Siófokon és környékükön.";
-  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it.png`;
+  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it-v2.png`;
   return {
     ...metadata,
     title: { absolute: title },

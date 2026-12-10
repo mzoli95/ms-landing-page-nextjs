@@ -11,7 +11,7 @@
       width: 1200px;
       height: 630px;
       overflow: hidden;
-      padding: 24px 54px;
+      padding: 20px 54px;
       color: #11253e;
       font-family: Arial, sans-serif;
       background:
@@ -29,18 +29,18 @@
       height: auto;
     }
     h1 {
-      margin: 20px 0 16px;
-      font-size: 66px;
+      margin: 12px 0 12px;
+      font-size: 60px;
       letter-spacing: -2px;
       line-height: 1.05;
     }
     .services {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 12px;
     }
     article {
-      padding: 15px 24px;
+      padding: 12px 24px;
       color: #f5f9ff;
       background: #173a56;
       border-radius: 16px;
@@ -63,14 +63,20 @@
       gap: 16px;
       margin-top: 12px;
     }
-    .plans span {
-      padding: 8px 18px;
-      border-radius: 12px;
-      background: #173a56;
-      color: #f5f9ff;
-      text-align: center;
-      font-size: 25px;
-      font-weight: 700;
+    .plans article {
+      padding: 10px 15px;
+    }
+    .plans h2 {
+      font-size: 26px;
+      margin-bottom: 3px;
+    }
+    .plans p {
+      font-size: 19px;
+    }
+    .plans strong {
+      display: block;
+      margin-top: 3px;
+      font-size: 23px;
     }
     footer {
       position: absolute;
@@ -81,10 +87,10 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 20px;
-      padding-top: 15px;
+      padding-top: 7px;
       border-top: 1px solid #b6d2e8;
       color: #35516c;
-      font-size: 23px;
+      font-size: 21px;
       line-height: 1.35;
     }
     footer strong {
@@ -125,9 +131,9 @@
     </article>
   </div>
   <div class="plans">
-    <span>IT Start</span>
-    <span>IT Business</span>
-    <span>IT Partner</span>
+    <article><h2>IT Start</h2><p id="start-for">Kisebb vállalkozásoknak</p><strong id="start-price">79 000 Ft/hó · 5 óra</strong></article>
+    <article><h2>IT Business</h2><p id="business-for">Fejlődő vállalkozásoknak</p><strong id="business-price">149 000 Ft/hó · 10 óra</strong></article>
+    <article><h2>IT Partner</h2><p id="partner-for">Folyamatos fejlesztéshez</p><strong id="partner-price">289 000 Ft/hó · 20 óra</strong></article>
   </div>
   <footer>
     <div>
@@ -151,6 +157,12 @@
         "support-detail": "Monthly support · Remote help",
         hardware: "PC repairs and builds",
         "hardware-detail": "Diagnostics · Upgrades",
+        "start-for": "For smaller businesses",
+        "start-price": "79,000 HUF/month · 5 hrs",
+        "business-for": "For growing businesses",
+        "business-price": "149,000 HUF/month · 10 hrs",
+        "partner-for": "For ongoing development",
+        "partner-price": "289,000 HUF/month · 20 hrs",
         audience: "For businesses and individuals",
         area: "Ságvár and the Siófok area · Online across Hungary",
       };
