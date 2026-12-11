@@ -1,11 +1,11 @@
-import { withVat } from "@/components/lib/price-vat";
+import { withVat, type PriceBasis } from "@/components/lib/price-vat";
 
-export function PriceAmount({ price, en }: { price: string; en: boolean }) {
-  const [net, tax] = withVat(price, en, true).split("\n");
+export function PriceAmount({ price, en, basis }: { price: string; en: boolean; basis?: PriceBasis }) {
+  const [amount, tax] = withVat(price, en, true, basis).split("\n");
 
   return (
     <span className="block">
-      {net}
+      {amount}
       {tax && <span className="mt-1 block text-xs leading-5 font-medium">{tax}</span>}
     </span>
   );

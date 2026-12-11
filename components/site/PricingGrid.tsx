@@ -1,4 +1,4 @@
-import { supportPricing } from "@/components/lib/support-pricing";
+import { getTravelPricing } from "@/components/lib/support-pricing";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import type { Lang } from "@/components/lib/i18n";
@@ -10,7 +10,7 @@ import { PriceView } from "./PriceView";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
 import { PriceAmount } from "@/components/site/PriceAmount";
-import { withVat } from "@/components/lib/price-vat";
+import { withVat, type PriceBasis } from "@/components/lib/price-vat";
 
 type Plan = {
   name: string;
@@ -28,6 +28,7 @@ function PlanCard({
   hardware = false,
   topic = "development",
   showDetails = true,
+  basis,
 }: {
   id?: string;
   plan: Plan;
@@ -35,6 +36,7 @@ function PlanCard({
   hardware?: boolean;
   topic?: string;
   showDetails?: boolean;
+  basis?: PriceBasis;
 }) {
   const t = getDictionary(lang);
 
@@ -55,21 +57,21 @@ function PlanCard({
       </div>
 
       <div className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
-        <PriceAmount price={plan.price} en={lang === "en"} />
+        <PriceAmount price={plan.price} en={lang === "en"} basis={basis} />
       </div>
 
-      <div className="mt-2 text-sm text-slate-600">{withVat(plan.hint, lang === "en")}</div>
+      <div className="mt-2 text-sm text-slate-600">{withVat(plan.hint, lang === "en", false, basis)}</div>
 
       <ul data-price-features className="mt-5 space-y-2 text-sm text-slate-600">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-900" />
-            <span className="leading-6">{withVat(f, lang === "en")}</span>
+            <span className="leading-6">{withVat(f, lang === "en", false, basis)}</span>
           </li>
         ))}
       </ul>
 
-      <OfferExamples examples={plan.examples} lang={lang} />
+      <OfferExamples examples={plan.examples} lang={lang} basis={basis} />
 
       {showDetails && (
         <details className="group mt-5 border-t border-slate-200 pt-4">
@@ -152,9 +154,9 @@ export function ItReviewOffers({ lang }: { lang: Lang }) {
           : "Tudd meg, hol érdemes beavatkozni a meglévő rendszeredben, és melyik teendővel célszerű kezdeni."}
       </p>
       <div className="grid gap-4 lg:grid-cols-3">
-        <PlanCard id="rendszer-atvilagitas" plan={audit} lang={lang} topic="it-review" showDetails={false} />
-        <PlanCard id="it-tanacsadas" plan={getDictionary(lang).pricingGrid.plans[12]} lang={lang} topic="it-consulting" showDetails={false} />
-        <PlanCard id="sebezhetoseg-vizsgalat" plan={security} lang={lang} topic="security-review" showDetails={false} />
+        <PlanCard id="rendszer-atvilagitas" plan={audit} lang={lang} topic="it-review" showDetails={false} basis="net" />
+        <PlanCard id="it-tanacsadas" plan={getDictionary(lang).pricingGrid.plans[12]} lang={lang} topic="it-consulting" showDetails={false} basis="net" />
+        <PlanCard id="sebezhetoseg-vizsgalat" plan={security} lang={lang} topic="security-review" showDetails={false} basis="net" />
       </div>
     </section>
   );
@@ -164,10 +166,12 @@ export function PricingGrid({
   lang = "hu",
   mode = "full",
   expandedCategory,
+  singlePrices = false,
 }: {
   lang?: Lang;
   mode?: "full" | "teaser" | "link-only";
   expandedCategory?: string;
+  singlePrices?: boolean;
 }) {
   const t = getDictionary(lang);
   const en = lang === "en";
@@ -228,7 +232,7 @@ export function PricingGrid({
           key={expandedCategory ?? "all"}
           en={en}
           initialCategory={expandedCategory}
-          travel={supportPricing[lang].travel}
+          travel={getTravelPricing(lang, singlePrices ? "gross" : undefined)}
           groups={groups.map((group) => ({
             id: group.id,
             title: group.title,
@@ -244,6 +248,7 @@ export function PricingGrid({
                 plan={plan}
                 lang={lang}
                 hardware={group.hardware}
+                basis={singlePrices ? group.hardware ? "gross" : "net" : undefined}
                 topic={group.hardware ? "hardware" : group.id === "ai" ? "ai-automation" : topicFor(plan)}
               />
             )),
@@ -268,6 +273,7 @@ export function PricingGrid({
               lang={lang}
               topic={plan.topic}
               hardware={plan.topic === "hardware"}
+              basis={singlePrices ? plan.topic === "hardware" ? "gross" : "net" : undefined}
               showDetails={false}
             />
           ))}

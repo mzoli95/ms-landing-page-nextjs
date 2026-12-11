@@ -1,13 +1,16 @@
 import type { Lang } from "@/components/lib/i18n";
 import type { OfferExample } from "@/components/lib/focused-offers";
 import { PriceAmount } from "@/components/site/PriceAmount";
+import type { PriceBasis } from "@/components/lib/price-vat";
 
 export function OfferExamples({
   examples,
   lang,
+  basis,
 }: {
   examples?: OfferExample[];
   lang: Lang;
+  basis?: PriceBasis;
 }) {
   if (!examples?.length) return null;
   const en = lang === "en";
@@ -32,7 +35,7 @@ export function OfferExamples({
               {example.deliverable}
             </dd>
             <dd className="mt-2 text-sm font-semibold leading-6 text-slate-900">
-              <PriceAmount price={example.price} en={en} />
+              <PriceAmount price={example.price} en={en} basis={basis} />
               <span className="block font-normal">{example.time}</span>
             </dd>
           </div>

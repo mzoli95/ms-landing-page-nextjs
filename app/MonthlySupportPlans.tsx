@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useRef } from "react";
 import { ArrowRight, Check, Clock3, Headset, Layers3, Workflow, X } from "lucide-react";
-import { formatForints, vatSummary } from "@/components/lib/price-vat";
+import { formatForints, formatGrossForints } from "@/components/lib/price-vat";
 
 const plans = [
   {
@@ -45,7 +45,7 @@ const plans = [
   },
 ] as const;
 
-function PlanCard({ index, en, contactClassName }: { index: number; en: boolean; contactClassName: string }) {
+function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en: boolean; contactClassName: string; netOnly: boolean }) {
   const plan = plans[index];
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -53,6 +53,7 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
   const summary = plan.summary[en ? 1 : 0];
   const serviceTitleIndex = en ? 2 : 0;
   const monthlyUnit = en ? " / month" : " / hó";
+  const grossLabel = en ? "Gross" : "Bruttó";
   const standardPrice = en
     ? `Standard net fee: ${formatForints(plan.standardPrice, en)}${monthlyUnit}`
     : `Normál nettó havidíj: ${formatForints(plan.standardPrice, en)}${monthlyUnit}`;
@@ -66,13 +67,15 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
         {formatForints(plan.introductoryPrice, en)}
         <span className="text-sm font-medium tracking-normal text-sky-100">{monthlyUnit}</span>
       </p>
-      <p className="mt-2 text-xs leading-5 text-sky-50">{vatSummary(plan.introductoryPrice, en, monthlyUnit)}</p>
+      {!netOnly && <p className="mt-2 text-sm leading-5 text-sky-50">
+        {grossLabel} {formatGrossForints(plan.introductoryPrice, en)}{monthlyUnit}
+      </p>}
     </div>
   );
   const regularPrice = (
     <div className="mt-3 border-t border-white/20 pt-2 text-xs leading-5 text-sky-100">
       <p className="font-semibold">{standardPrice}</p>
-      <p>{vatSummary(plan.standardPrice, en, monthlyUnit)}</p>
+      {!netOnly && <p>{grossLabel} {formatGrossForints(plan.standardPrice, en)}{monthlyUnit}</p>}
     </div>
   );
   const hourBadge = (
@@ -189,11 +192,11 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
   );
 }
 
-export function MonthlySupportPlans({ en, contactClassName }: { en: boolean; contactClassName: string }) {
+export function MonthlySupportPlans({ en, contactClassName, netOnly = false }: { en: boolean; contactClassName: string; netOnly?: boolean }) {
   return (
     <div id="havi-orakeret" className="scroll-mt-24">
       <div className="grid gap-4 md:grid-cols-3">
-        {plans.map((plan, index) => <PlanCard key={plan.name} index={index} en={en} contactClassName={contactClassName} />)}
+        {plans.map((plan, index) => <PlanCard key={plan.name} index={index} en={en} contactClassName={contactClassName} netOnly={netOnly} />)}
       </div>
       <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-700 dark:text-slate-300">
         {en

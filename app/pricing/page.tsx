@@ -33,8 +33,8 @@ export default async function PricingPage({
     >
       <p className="mb-5 max-w-3xl leading-7 text-slate-600">
         {lang === "en"
-          ? "For custom work, we confirm the scope, total payable amount and any recurring costs in the quote before work begins."
-          : "Egyedi munkánál az ajánlatban előre rögzítjük a feladatokat, a fizetendő végösszeget és az esetleges havi költségeket."}
+          ? "Business fees exclude VAT. Consumer PC service and travel fees include VAT. For custom work, the quote confirms the scope and total payable amount."
+          : "A céges szolgáltatások árai nettó díjak. A lakossági PC-szerviz és a kiszállás díjai bruttó összegek. Egyedi munkánál az ajánlatban rögzítjük a feladatokat és a fizetendő végösszeget."}
         {" "}
         <Link href="#havi-orakeret" className="font-semibold underline underline-offset-4">
           {lang === "en" ? "Monthly IT support" : "Havi IT-támogatás"}
@@ -48,10 +48,11 @@ export default async function PricingPage({
             ? "New customers pay the introductory fee for the first three months, subject to availability. The standard fee applies from month four."
             : "Új ügyfeleknek az első három hónapban induló ár jár a szabad kapacitás erejéig. A negyedik hónaptól a normál havidíj érvényes."}
         </p>
-        <MonthlySupportPlans en={en} contactClassName="primary-action inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 dark:bg-blue-300 dark:hover:bg-blue-200" />
+        <MonthlySupportPlans en={en} netOnly contactClassName="primary-action inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 dark:bg-blue-300 dark:hover:bg-blue-200" />
       </section>
       <PricingGrid
         lang={lang}
+        singlePrices
         expandedCategory={typeof category === "string" ? category : undefined}
       />
     </Section>

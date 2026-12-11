@@ -1,4 +1,5 @@
 const VAT_PERCENT = 27;
+export type PriceBasis = "net" | "gross";
 const amount = String.raw`\d{1,3}(?:[ ,\u00a0\u202f]\d{3})+|\d+`;
 const range = String.raw`(?:${amount})(?:[–-](?:${amount}))?`;
 const pricePattern = new RegExp(
@@ -14,28 +15,30 @@ export function formatForints(value: number, en: boolean): string {
   return en ? `${formatted} HUF` : `${formatted} Ft`;
 }
 
-function vatAndGross(values: number[], en: boolean, ending: string): string {
-  const sum = (factor: number) => {
-    const formatted = values.map((value) => formatForints(value * factor / 100, en));
-    if (formatted.length === 2) {
-      formatted[0] = formatted[0].replace(/ (?:Ft|HUF)$/, "");
-    }
-    return formatted.join("–") + ending;
-  };
-  const vat = sum(VAT_PERCENT);
-  const gross = sum(100 + VAT_PERCENT);
-  return en ? `${VAT_PERCENT}% VAT: ${vat} · Gross: ${gross}` : `${VAT_PERCENT}% áfa: ${vat} · Bruttó: ${gross}`;
+function formatPriceRange(values: number[], factor: number, en: boolean): string {
+  const formatted = values.map((value) => formatForints(value * factor / 100, en));
+  if (formatted.length === 2) {
+    formatted[0] = formatted[0].replace(/ (?:Ft|HUF)$/, "");
+  }
+  return formatted.join("–");
 }
 
-export function vatSummary(net: number, en: boolean, unit = ""): string {
-  return vatAndGross([net], en, unit);
+export function formatGrossForints(net: number, en: boolean): string {
+  return formatForints(net * (100 + VAT_PERCENT) / 100, en);
 }
 
-export function withVat(text: string, en: boolean, separate = false): string {
+export function withVat(text: string, en: boolean, separate = false, basis?: PriceBasis): string {
   return text.replace(pricePattern, (match: string, prefix: string | undefined, suffix: string | undefined, unit: string | undefined, starting: string | undefined) => {
-    const values = (prefix ?? suffix ?? "").split(/[–-]/).map((value) => Number(value.replace(/[^\d]/g, "")));
-    const breakdown = vatAndGross(values, en, (unit ?? "") + (starting ?? ""));
     const net = `${en ? "net" : "nettó"} ${match}`;
+    if (basis === "net") return net;
+
+    const values = (prefix ?? suffix ?? "").split(/[–-]/).map((value) => Number(value.replace(/[^\d]/g, "")));
+    const ending = (unit ?? "") + (starting ?? "");
+    const gross = formatPriceRange(values, 100 + VAT_PERCENT, en) + ending;
+    if (basis === "gross") return `${en ? "gross" : "bruttó"} ${gross}`;
+
+    const vat = formatPriceRange(values, VAT_PERCENT, en) + ending;
+    const breakdown = `${VAT_PERCENT}% ${en ? "VAT" : "áfa"}: ${vat} · ${en ? "Gross" : "Bruttó"}: ${gross}`;
     return separate ? `${net}\n${breakdown}` : `${net} (${breakdown})`;
   });
 }
