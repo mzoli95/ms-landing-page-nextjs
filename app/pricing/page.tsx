@@ -1,7 +1,7 @@
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { pageMetadata } from "@/components/lib/metadata";
 import { Section } from "@/components/ui/Section";
-import { PricingGrid } from "@/components/site/PricingGrid";
+import { ItReviewOffers, PricingGrid } from "@/components/site/PricingGrid";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
 import Link from "next/link";
@@ -9,7 +9,7 @@ import { MonthlySupportPlans } from "@/app/MonthlySupportPlans";
 
 const hungarianMetadata = pageMetadata(
   "Árlista – PC-szerviz, weboldalak és fejlesztés",
-  "Nettó és bruttó díjak PC-szervizre, kiszállásra, fejlesztésre, automatizálásra és havidíjas IT-támogatásra.",
+  "Nettó és bruttó díjak rendszerátvilágításra, IT-tanácsadásra, sebezhetőségvizsgálatra, fejlesztésre és IT-támogatásra.",
   "/pricing",
 );
 
@@ -40,6 +40,7 @@ export default async function PricingPage({
           {lang === "en" ? "Monthly IT support" : "Havi IT-támogatás"}
         </Link>
       </p>
+      <ItReviewOffers lang={lang} />
       <section className="mb-10" aria-labelledby="monthly-prices-title">
         <h2 id="monthly-prices-title" className="mb-2 text-2xl font-bold">{en ? "Monthly IT support plans" : "Havi IT-támogatási csomagok"}</h2>
         <p className="mb-4 text-sm leading-6 text-slate-700 dark:text-slate-300">

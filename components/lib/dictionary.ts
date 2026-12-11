@@ -951,13 +951,12 @@ const hu: Dictionary = {
         ],
       },
       {
-        name: "Tanácsadás és tervezés",
-        price: "12 000 Ft / óra",
-        hint: "Gyors szakmai döntéstámogatás elakadás esetén",
+        name: "IT-tanácsadás",
+        price: "18 000 Ft / óra",
+        hint: "Egy konkrét technikai döntés átbeszélése, 60 percben.",
         features: [
-          "Rendszer- és folyamatátvilágítás",
-          "Konkrét, priorizált javaslatlista",
-          "Igény esetén a tanácsadás kivitelezésbe fordítható",
+          "Például rendszerkiválasztás, fejlesztési terv vagy költségbecslés áttekintése",
+          "Rövid írásos összefoglaló a javasolt következő lépésekről",
         ],
       },
       {
@@ -1979,13 +1978,12 @@ const en: Dictionary = {
         ],
       },
       {
-        name: "Consulting and planning",
-        price: "12,000 HUF / hour",
-        hint: "Fast expert input when you are blocked",
+        name: "IT consulting",
+        price: "18,000 HUF / hour",
+        hint: "A 60-minute session on a specific technical decision.",
         features: [
-          "Review of workflows and systems",
-          "Concrete prioritized recommendation list",
-          "Can later be turned into implementation if needed",
+          "For example, choosing a system or reviewing a development plan or cost estimate",
+          "A short written summary of the recommended next steps",
         ],
       },
       {

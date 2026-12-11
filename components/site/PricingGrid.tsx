@@ -103,6 +103,63 @@ function PlanCard({
   );
 }
 
+export function ItReviewOffers({ lang }: { lang: Lang }) {
+  const en = lang === "en";
+  const audit: Plan = en ? {
+    name: "Existing system review",
+    price: "From 49,900 HUF",
+    hint: "A technical review of one existing application or small IT environment.",
+    features: [
+      "Review agreed components, accounts, update status and existing backups",
+      "Written list of findings and recommendations in priority order",
+    ],
+  } : {
+    name: "Meglévő rendszer átvilágítása",
+    price: "49 900 Ft-tól",
+    hint: "Egy meglévő alkalmazás vagy kisebb informatikai környezet felmérése.",
+    features: [
+      "Az egyeztetett rendszerelemek, hozzáférések, frissítések és mentések áttekintése",
+      "Írásos összefoglaló a megállapításokról és a javasolt teendők sorrendjéről",
+    ],
+  };
+  const security: Plan = en ? {
+    name: "Vulnerability assessment",
+    price: "From 99,000 HUF",
+    hint: "A baseline review of known weaknesses in one agreed website or web application.",
+    features: [
+      "Written authorisation from the owner and an agreed scope before work begins",
+      "Risk-ranked findings with remediation recommendations. Fixes and rechecks are quoted separately.",
+    ],
+  } : {
+    name: "Sebezhetőségi állapotfelmérés",
+    price: "99 000 Ft-tól",
+    hint: "Egy egyeztetett weboldal vagy webalkalmazás ellenőrzése ismert sérülékenységek szempontjából.",
+    features: [
+      "A munkához előre rögzített hatókör és a tulajdonos írásos engedélye szükséges",
+      "Kockázat szerint rangsorolt megállapítások és javítási javaslatok. A javítás és az utóellenőrzés külön ajánlat alapján kérhető.",
+    ],
+  };
+
+  return (
+    <section id="it-atvilagitas" aria-labelledby="it-review-title"
+      className="mb-10 scroll-mt-24 rounded-3xl border border-sky-200 bg-sky-50 p-4 sm:p-6 dark:border-sky-900 dark:bg-slate-950">
+      <h2 id="it-review-title" className="text-2xl font-bold text-slate-950 dark:text-white">
+        {en ? "IT reviews, consulting and security" : "IT-átvilágítás, tanácsadás és biztonság"}
+      </h2>
+      <p className="mt-2 mb-5 max-w-3xl text-sm leading-6 text-slate-700 dark:text-slate-300">
+        {en
+          ? "Find out what needs attention in the system you already use, and get a clear plan for what to do next."
+          : "Tudd meg, hol érdemes beavatkozni a meglévő rendszeredben, és melyik teendővel célszerű kezdeni."}
+      </p>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <PlanCard id="rendszer-atvilagitas" plan={audit} lang={lang} topic="it-review" showDetails={false} />
+        <PlanCard id="it-tanacsadas" plan={getDictionary(lang).pricingGrid.plans[12]} lang={lang} topic="it-consulting" showDetails={false} />
+        <PlanCard id="sebezhetoseg-vizsgalat" plan={security} lang={lang} topic="security-review" showDetails={false} />
+      </div>
+    </section>
+  );
+}
+
 export function PricingGrid({
   lang = "hu",
   mode = "full",
@@ -152,11 +209,9 @@ export function PricingGrid({
     },
     {
       id: "consulting",
-      label: en ? "Consulting" : "Tanácsadás",
-      title: en
-        ? "Consulting and development hours"
-        : "Tanácsadás és fejlesztési órakeretek",
-      items: [plans[12], plans[15]],
+      label: en ? "Development rate" : "Fejlesztési óradíj",
+      title: en ? "Custom development rate" : "Egyedi fejlesztés óradíja",
+      items: [plans[15]],
       hardware: false,
     },
   ];

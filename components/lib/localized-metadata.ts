@@ -33,7 +33,7 @@ const english: Record<string, [string, string]> = {
   ],
   "/pricing": [
     "Prices",
-    "Net prices, VAT and gross totals for PC services, travel, development, automation and monthly IT support.",
+    "Net prices, VAT and gross totals for IT reviews, consulting, vulnerability assessments, development and monthly support.",
   ],
   "/portfolio": [
     "Portfolio – ToyZumi and custom applications",
