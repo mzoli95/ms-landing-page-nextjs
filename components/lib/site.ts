@@ -1,8 +1,11 @@
+const phone = "+36707268393";
+
 export const site = {
   name: "Molnár Systems",
   url: "https://www.molnarsystems.hu",
   email: "zoltan@molnarsystems.hu",
-  phone: "+36707268393",
+  phone,
+  phoneDisplay: phone.replace(/^(\+36)(\d{2})(\d{3})(\d{4})$/, "$1 $2 $3 $4"),
   location:
     "Ságvár, Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
   tagline:
@@ -13,5 +16,5 @@ export const site = {
 
 export const flags = {
   comingSoon: false, //true,
-  showPhone: false,
+  showPhone: true,
 };

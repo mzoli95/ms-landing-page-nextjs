@@ -8,10 +8,11 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
 import { Button } from "@/components/ui/Button";
+import { withVat } from "@/components/lib/price-vat";
 
 const hungarianMetadata = pageMetadata(
   "PC-építés, bővítés és diagnosztika Ságváron, Siófokon és környékükön",
-  "PC-építés, RAM/SSD-bővítés és diagnosztika Ságváron, Siófokon és környékükön. Kiszállás Siófoktól 60 km-ig, országos távsegítség 5 000 Ft az első 30 percre.",
+  "PC-építés, RAM/SSD-bővítés és diagnosztika Ságváron és Siófok környékén. Kiszállás Siófoktól 60 km-ig, távsegítség országszerte.",
   "/services/pc-hardver",
 );
 
@@ -74,9 +75,9 @@ export default async function HardwarePage() {
                 : "Mit tartalmaz az induló díj?"}
             </h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              {en
+              {withVat(en
                 ? "Remote help or a basic assessment starts at 5,000 HUF for the first 30 minutes. PC assembly and basic testing starts at 12,000 HUF. Parts, longer repairs and travel are agreed separately."
-                : "Távsegítség vagy alapellenőrzés 5 000 Ft-tól, az első legfeljebb 30 percre. PC-összeszerelés és alapellenőrzés 12 000 Ft-tól. Az alkatrész, hosszabb javítás és kiszállás díját külön egyeztetjük."}
+                : "Távsegítség vagy alapellenőrzés 5 000 Ft-tól, az első legfeljebb 30 percre. PC-összeszerelés és alapellenőrzés 12 000 Ft-tól. Az alkatrész, hosszabb javítás és kiszállás díját külön egyeztetjük.", en)}
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 p-6">

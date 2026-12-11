@@ -9,6 +9,7 @@ import {
   Layers3,
   Lightbulb,
   Menu,
+  Phone,
   ReceiptText,
   UserRound,
   X,
@@ -19,7 +20,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import type { Lang } from "@/components/lib/i18n";
 import type { Theme } from "@/components/lib/theme.shared";
-import { flags } from "@/components/lib/site";
+import { flags, site } from "@/components/lib/site";
 
 export function Navbar({
   lang,
@@ -128,6 +129,7 @@ export function Navbar({
             alt=""
             width={46}
             height={46}
+            loading="eager"
             className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"
           />
           <span
@@ -202,6 +204,15 @@ export function Navbar({
               <div className="grid grid-cols-2 gap-2">
                 {links.map((item) => navLink(item, true))}
               </div>
+              {flags.showPhone && (
+                <a
+                  href={`tel:${site.phone}`}
+                  className={styles.mobileLink + " flex min-h-11 items-center gap-2 rounded-xl px-2.5 text-sm font-semibold sm:px-3"}
+                >
+                  <Phone className="size-4 shrink-0" aria-hidden="true" />
+                  {site.phoneDisplay}
+                </a>
+              )}
               <div>
                 <p
                   className={

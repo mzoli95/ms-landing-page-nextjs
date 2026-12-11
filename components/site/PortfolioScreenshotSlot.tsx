@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import Image from "@/components/ui/LoadingImage";
 import { ImageIcon, Maximize2, X } from "lucide-react";
 
 export function PortfolioScreenshotSlot({

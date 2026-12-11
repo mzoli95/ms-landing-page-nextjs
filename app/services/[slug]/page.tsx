@@ -13,6 +13,8 @@ import { OfferExamples } from "@/components/site/OfferExamples";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { getServiceVisual } from "@/components/lib/page-visuals";
 import { supportPricing } from "@/components/lib/support-pricing";
+import { PriceAmount } from "@/components/site/PriceAmount";
+import { withVat } from "@/components/lib/price-vat";
 
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
   return service
     ? pageMetadata(
         search?.title ?? service.title,
-        search?.description ?? service.summary,
+        withVat(search?.description ?? service.summary, lang === "en"),
         `/services/${slug}`,
         undefined,
         lang,
@@ -90,7 +92,7 @@ export default async function ServicePage({ params }: Props) {
                       mainEntity: search.faq.map(([name, text]) => ({
                         "@type": "Question",
                         name,
-                        acceptedAnswer: { "@type": "Answer", text },
+                        acceptedAnswer: { "@type": "Answer", text: withVat(text, en) },
                       })),
                     },
                   ]
@@ -117,26 +119,26 @@ export default async function ServicePage({ params }: Props) {
             : "Magánszemélyeknek és vállalkozásoknak"
         }
         title={service.title}
-        description={service.summary}
+        description={withVat(service.summary, en)}
         visual={<EditorialImage src={getServiceVisual(slug)} />}
       >
         <div className="grid items-start gap-10 lg:grid-cols-[1.35fr_0.85fr]">
           <article className="space-y-9">
-            <p className="text-lg leading-8 text-slate-600">{service.intro}</p>
+            <p className="text-lg leading-8 text-slate-600">{withVat(service.intro, en)}</p>
             {focusedOffer && (
               <section className="rounded-2xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-900 dark:bg-blue-950/40">
                 <h2 className="text-xl font-bold text-slate-900">
                   {focusedOffer.name}
                 </h2>
                 <p className="mt-3 text-2xl font-bold text-slate-900">
-                  {focusedOffer.price}
+                  <PriceAmount price={focusedOffer.price} en={en} />
                 </p>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
-                  {focusedOffer.hint}
+                  {withVat(focusedOffer.hint, en)}
                 </p>
                 <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-slate-600">
                   {focusedOffer.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
+                    <li key={feature}>{withVat(feature, en)}</li>
                   ))}
                 </ul>
                 <OfferExamples examples={focusedOffer.examples} lang={lang} />
@@ -154,7 +156,7 @@ export default async function ServicePage({ params }: Props) {
               </h2>
               <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-slate-600">
                 {service.examples.map((text) => (
-                  <li key={text}>{text}</li>
+                  <li key={text}>{withVat(text, en)}</li>
                 ))}
               </ul>
             </div>
@@ -170,7 +172,7 @@ export default async function ServicePage({ params }: Props) {
                   >
                     <span className="font-mono text-blue-600">0{i + 1}</span>
                     <span className="text-sm leading-7 text-slate-600">
-                      {text}
+                      {withVat(text, en)}
                     </span>
                   </li>
                 ))}
@@ -182,10 +184,10 @@ export default async function ServicePage({ params }: Props) {
               {en ? "Starting fee" : "Induló díj"}
             </p>
             <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
-              {service.price}
+              <PriceAmount price={service.price} en={en} />
             </p>
             <p className="mt-5 text-sm leading-7 text-slate-600">
-              {service.scope}
+              {withVat(service.scope, en)}
             </p>
             <p className="mt-4 text-xs leading-6 text-slate-500">
               {en
@@ -231,7 +233,7 @@ export default async function ServicePage({ params }: Props) {
                     {question}
                   </summary>
                   <p className="mt-4 text-sm leading-7 text-slate-600">
-                    {answer}
+                    {withVat(answer, en)}
                   </p>
                 </details>
               ))}

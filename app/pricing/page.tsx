@@ -5,10 +5,11 @@ import { PricingGrid } from "@/components/site/PricingGrid";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
 import Link from "next/link";
+import { MonthlySupportPlans } from "@/app/MonthlySupportPlans";
 
 const hungarianMetadata = pageMetadata(
   "Árlista – PC-szerviz, weboldalak és fejlesztés",
-  "PC-szerviz, kiszállás, távsegítség, egyedi szoftver és automatizálás díjai. Távsegítség országszerte 5 000 Ft az első 30 percre.",
+  "Nettó és bruttó díjak PC-szervizre, kiszállásra, fejlesztésre, automatizálásra és havidíjas IT-támogatásra.",
   "/pricing",
 );
 
@@ -19,6 +20,7 @@ export default async function PricingPage({
 }) {
   const { category } = await searchParams;
   const lang = await getLangFromCookies();
+  const en = lang === "en";
   const t = getDictionary(lang);
 
   return (
@@ -34,10 +36,19 @@ export default async function PricingPage({
           ? "For custom work, we confirm the scope, total payable amount and any recurring costs in the quote before work begins."
           : "Egyedi munkánál az ajánlatban előre rögzítjük a feladatokat, a fizetendő végösszeget és az esetleges havi költségeket."}
         {" "}
-        <Link href="/services/ceges-it" className="font-semibold underline underline-offset-4">
+        <Link href="#havi-orakeret" className="font-semibold underline underline-offset-4">
           {lang === "en" ? "Monthly IT support" : "Havi IT-támogatás"}
         </Link>
       </p>
+      <section className="mb-10" aria-labelledby="monthly-prices-title">
+        <h2 id="monthly-prices-title" className="mb-2 text-2xl font-bold">{en ? "Monthly IT support plans" : "Havi IT-támogatási csomagok"}</h2>
+        <p className="mb-4 text-sm leading-6 text-slate-700 dark:text-slate-300">
+          {en
+            ? "New customers pay the introductory fee for the first three months, subject to availability. The standard fee applies from month four."
+            : "Új ügyfeleknek az első három hónapban induló ár jár a szabad kapacitás erejéig. A negyedik hónaptól a normál havidíj érvényes."}
+        </p>
+        <MonthlySupportPlans en={en} contactClassName="primary-action inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 dark:bg-blue-300 dark:hover:bg-blue-200" />
+      </section>
       <PricingGrid
         lang={lang}
         expandedCategory={typeof category === "string" ? category : undefined}

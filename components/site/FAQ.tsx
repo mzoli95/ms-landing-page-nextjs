@@ -1,4 +1,5 @@
 import { supportPricing } from "@/components/lib/support-pricing";
+import { withVat } from "@/components/lib/price-vat";
 import { getDictionary } from "@/components/lib/dictionary";
 import { Card } from "@/components/ui/Card";
 import { ChevronDown } from "lucide-react";
@@ -52,7 +53,7 @@ export function getFaqGroups(lang: Lang) {
           },
         ];
 
-  const firstPrice = getDictionary(lang).pricingGrid.plans[0].price;
+  const firstPrice = withVat(getDictionary(lang).pricingGrid.plans[0].price, lang === "en");
   faqs.unshift(
     lang === "en"
       ? {
@@ -95,12 +96,12 @@ export function getFaqGroups(lang: Lang) {
   faqs.unshift(
     lang === "en"
       ? {
-          q: "What does 5,000 HUF include?",
-          a: "The first 30 minutes of remote help or a basic device assessment. A simple issue may be fixed within the session, but longer repairs, parts and travel require a separate quote.",
+          q: "What does the remote support fee include?",
+          a: `${withVat(supportPricing.en.remote[1], true)} covers the first 30 minutes of remote help or a basic device assessment. Extra work, parts and on-site visits are quoted separately.`,
         }
       : {
-          q: "Mit tartalmaz az 5 000 Ft-os segítség?",
-          a: "Az első, legfeljebb 30 perces távsegítséget vagy alapellenőrzést. Egy egyszerű hiba megoldása beleférhet, de hosszabb javítás, alkatrész és kiszállás külön egyeztetést igényel.",
+          q: "Mit tartalmaz a távsegítség díja?",
+          a: `A ${withVat(supportPricing.hu.remote[1], false)} az első, legfeljebb 30 perces távsegítség vagy alapellenőrzés díja. További munkára, alkatrészre és kiszállásra külön ajánlatot adok.`,
         },
   );
   const [remote, individual, price, location, ...development] = faqs;

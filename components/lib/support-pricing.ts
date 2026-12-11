@@ -1,26 +1,32 @@
 import type { Lang } from "./i18n";
+import { formatForints, withVat } from "./price-vat";
+
+const travelBase = 4_900;
+const travelRate = 180;
+const remoteFee = 5_000;
+const exampleTravel = travelBase + 2 * 10 * travelRate;
 
 export const supportPricing = {
   hu: {
     coverage: "Ságvár, Siófok és környéke · Távsegítség országszerte",
-    visit: ["Kiszállás 4 900 Ft-tól", "Siófok 60 km-es körzetében"],
-    remote: ["Távsegítség 5 000 Ft", "Az első 30 perc, országszerte"],
+    visit: ["Kiszállás", `${formatForints(travelBase, false)}-tól`, "Siófok 60 km-es körzetében"],
+    remote: ["Távsegítség", formatForints(remoteFee, false), "Az első 30 perc, országszerte"],
     travel:
-      "Kiszállás Siófoktól legfeljebb 60 km-re, közúti távolság alapján. Egy irányban 20 km-ig a kiszállási díj 4 900 Ft. A 20 km feletti szakasz díja +180 Ft/km oda és vissza. Például egy 30 km-re lévő címnél a díj 8 500 Ft (4 900 Ft + 2 × 10 km × 180 Ft). A pontos díjat, valamint az esetleges parkolási és útdíjat indulás előtt egyeztetjük. A munkadíj külön fizetendő.",
+      `Kiszállás Siófoktól legfeljebb 60 km-re, közúti távolság alapján. Egy irányban 20 km-ig az alapdíj ${withVat(formatForints(travelBase, false), false)}. A 20 km feletti szakasz díja ${withVat(formatForints(travelRate, false) + "/km", false)} oda és vissza. Például egy 30 km-re lévő címnél az alapdíjhoz összesen 20 km felára adódik, így a kiszállás ${withVat(formatForints(exampleTravel, false), false)}. A pontos díjat és az esetleges parkolási vagy útdíjat indulás előtt egyeztetjük. A munkadíj külön fizetendő.`,
   },
   en: {
     coverage: "Ságvár and the Siófok area · Remote support across Hungary",
-    visit: ["Visits from HUF 4,900", "Within 60 km of Siófok"],
-    remote: ["Remote support · HUF 5,000", "First 30 minutes, across Hungary"],
+    visit: ["On-site visits", `From ${formatForints(travelBase, true)}`, "Within 60 km of Siófok"],
+    remote: ["Remote support", formatForints(remoteFee, true), "First 30 minutes, across Hungary"],
     travel:
-      "On-site visits up to 60 km from Siófok by road. The travel fee is HUF 4,900 up to 20 km one way. Only the distance above 20 km is charged at an extra HUF 180/km in each direction. For example, an address 30 km away costs HUF 8,500 in travel (HUF 4,900 + 2 × 10 km × HUF 180). The exact fee and any parking or toll charges are agreed before the visit. Labour is charged separately.",
+      `On-site visits up to 60 km from Siófok by road. The base fee for up to 20 km each way is ${withVat(formatForints(travelBase, true), true)}. The additional distance above 20 km costs ${withVat(formatForints(travelRate, true) + "/km", true)} in each direction. An address 30 km away adds 20 km to the base fee, making the travel charge ${withVat(formatForints(exampleTravel, true), true)}. We agree the exact fee and any parking or toll charges before the visit. Labour is quoted separately.`,
   },
 } satisfies Record<
   Lang,
   {
     coverage: string;
-    visit: [string, string];
-    remote: [string, string];
+    visit: [string, string, string];
+    remote: [string, string, string];
     travel: string;
   }
 >;

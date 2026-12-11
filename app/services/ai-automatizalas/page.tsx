@@ -3,6 +3,7 @@ import { AutomationSamples } from "@/app/AutomationSamples";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { getLangFromCookies } from "@/components/lib/i18n";
 import { getDictionary } from "@/components/lib/dictionary";
+import { PriceAmount } from "@/components/site/PriceAmount";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { pageMetadata } from "@/components/lib/metadata";
 import { editorial } from "@/components/lib/page-visuals";
@@ -86,7 +87,7 @@ export default async function AutomationPage() {
           {offers.map(({ name, price, features }) => (
             <article key={name} className="rounded-2xl border border-sky-200 bg-sky-50 p-5 dark:border-slate-700 dark:bg-slate-900">
               <h2 className="text-xl font-bold">{name}</h2>
-              <p className="mt-2 font-semibold">{price}</p>
+              <p className="mt-2 font-semibold"><PriceAmount price={price} en={en} /></p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6">
                 {features.map((feature) => <li key={feature}>{feature}</li>)}
               </ul>

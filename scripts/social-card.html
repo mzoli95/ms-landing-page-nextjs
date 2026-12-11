@@ -47,7 +47,7 @@
       gap: 12px;
     }
     article {
-      padding: 12px 24px;
+      padding: 10px 24px;
       color: #f5f9ff;
       background: #173a56;
       border-radius: 16px;
@@ -61,7 +61,7 @@
     article p {
       margin: 0;
       color: #d7edff;
-      font-size: 28px;
+      font-size: 26px;
       line-height: 1.35;
     }
     .plans {
@@ -83,7 +83,13 @@
     .plans strong {
       display: block;
       margin-top: 3px;
-      font-size: 23px;
+      font-size: 21px;
+    }
+    .plans span {
+      display: block;
+      margin-top: 2px;
+      color: #d7edff;
+      font-size: 15px;
     }
     footer {
       position: absolute;
@@ -107,7 +113,7 @@
   </style>
   <header>
     <img src="../public/ms_logo.png" alt="" /><span>Molnár Systems</span>
-    <small id="offer">Induló ajánlat · szabad kapacitásig</small>
+    <small id="offer">Induló ár · első 3 hónap</small>
   </header>
   <h1 id="headline">AI és egyedi fejlesztés</h1>
   <div class="services">
@@ -139,9 +145,9 @@
     </article>
   </div>
   <div class="plans">
-    <article><h2>IT Start</h2><p id="start-for">Kisebb vállalkozásoknak</p><strong id="start-price">40 000 Ft/hó · 8 óra</strong></article>
-    <article><h2>IT Business</h2><p id="business-for">Fejlődő vállalkozásoknak</p><strong id="business-price">80 000 Ft/hó · 16 óra</strong></article>
-    <article><h2>IT Partner</h2><p id="partner-for">Folyamatos fejlesztéshez</p><strong id="partner-price">160 000 Ft/hó · 32 óra</strong></article>
+    <article><h2>IT Start</h2><p id="start-for">Havi 4 óra</p><strong id="start-price">Nettó 40 000 Ft/hó</strong><span id="start-tax">27% áfa 10 800 Ft · Bruttó 50 800 Ft</span></article>
+    <article><h2>IT Business</h2><p id="business-for">Havi 8 óra</p><strong id="business-price">Nettó 80 000 Ft/hó</strong><span id="business-tax">27% áfa 21 600 Ft · Bruttó 101 600 Ft</span></article>
+    <article><h2>IT Partner</h2><p id="partner-for">Havi 16 óra</p><strong id="partner-price">Nettó 160 000 Ft/hó</strong><span id="partner-tax">27% áfa 43 200 Ft · Bruttó 203 200 Ft</span></article>
   </div>
   <footer>
     <div>
@@ -165,13 +171,16 @@
         "support-detail": "Monthly support · Remote help",
         hardware: "PC repairs and builds",
         "hardware-detail": "Diagnostics · Upgrades",
-        "start-for": "For smaller businesses",
-        "start-price": "40,000 HUF/month · 8 hrs",
-        "business-for": "For growing businesses",
-        "business-price": "80,000 HUF/month · 16 hrs",
-        "partner-for": "For ongoing development",
-        "partner-price": "160,000 HUF/month · 32 hrs",
-        offer: "Introductory offer · subject to availability",
+        "start-for": "4 hours per month",
+        "start-price": "Net 40,000 HUF/month",
+        "start-tax": "27% VAT 10,800 HUF · Gross 50,800 HUF",
+        "business-for": "8 hours per month",
+        "business-price": "Net 80,000 HUF/month",
+        "business-tax": "27% VAT 21,600 HUF · Gross 101,600 HUF",
+        "partner-for": "16 hours per month",
+        "partner-price": "Net 160,000 HUF/month",
+        "partner-tax": "27% VAT 43,200 HUF · Gross 203,200 HUF",
+        offer: "Introductory fees · first 3 months",
         audience: "Custom long-term IT partnerships available",
         area: "Ságvár and the Siófok area · Online across Hungary",
       };

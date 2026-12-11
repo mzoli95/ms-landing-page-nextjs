@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/LoadingImage";
 import sagvarPreview from "../../public/images/sagvarert-preview.webp";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { localizedMetadata } from "@/components/lib/localized-metadata";

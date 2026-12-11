@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useId, useRef } from "react";
 import { ArrowRight, Check, Clock3, Headset, Layers3, Workflow, X } from "lucide-react";
+import { formatForints, vatSummary } from "@/components/lib/price-vat";
 
 const plans = [
   {
     name: "IT Start",
     icon: Headset,
-    introductoryPrice: "40 000",
-    standardPrice: "55 000",
+    introductoryPrice: 40_000,
+    standardPrice: 55_000,
     hours: 4,
     summary: ["Biztos háttér a mindennapi IT-feladatokhoz.", "Reliable support for everyday IT needs."],
     services: [
@@ -20,8 +21,8 @@ const plans = [
   {
     name: "IT Business",
     icon: Workflow,
-    introductoryPrice: "80 000",
-    standardPrice: "105 000",
+    introductoryPrice: 80_000,
+    standardPrice: 105_000,
     hours: 8,
     summary: ["Kevesebb kézi munka, több idő az ügyfeleidre.", "Less manual work, more time for your customers."],
     services: [
@@ -33,8 +34,8 @@ const plans = [
   {
     name: "IT Partner",
     icon: Layers3,
-    introductoryPrice: "160 000",
-    standardPrice: "210 000",
+    introductoryPrice: 160_000,
+    standardPrice: 210_000,
     hours: 16,
     summary: ["Közösen megtervezzük, mit fejlesszünk, és hónapról hónapra haladunk vele.", "Plan improvements together and deliver them month by month."],
     services: [
@@ -51,19 +52,28 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
   const includedPlans = plans.slice(0, index + 1);
   const summary = plan.summary[en ? 1 : 0];
   const serviceTitleIndex = en ? 2 : 0;
-  const currency = en ? "HUF" : "Ft";
-  const monthlyUnit = en ? "/ month" : "/ hó";
+  const monthlyUnit = en ? " / month" : " / hó";
   const standardPrice = en
-    ? `Standard fee: ${plan.standardPrice} ${currency} ${monthlyUnit}`
-    : `Normál havidíj: ${plan.standardPrice} ${currency} ${monthlyUnit}`;
+    ? `Standard net fee: ${formatForints(plan.standardPrice, en)}${monthlyUnit}`
+    : `Normál nettó havidíj: ${formatForints(plan.standardPrice, en)}${monthlyUnit}`;
   const hours = en ? `${plan.hours} hours every month` : `Havi ${plan.hours} óra`;
   const introLabel = en ? "Introductory price · first 3 months" : "Induló ár · első 3 hónap";
   const PlanIcon = plan.icon;
   const price = (
-    <p className="text-[clamp(1.75rem,2.7vw,2.5rem)] leading-none font-extrabold tracking-tight tabular-nums">
-      {plan.introductoryPrice} <span className="text-lg tracking-normal">{currency}</span>{" "}
-      <span className="text-sm font-medium tracking-normal text-sky-100">{monthlyUnit}</span>
-    </p>
+    <div>
+      <p className="text-[clamp(1.75rem,2.7vw,2.5rem)] leading-none font-extrabold tracking-tight tabular-nums">
+        <span className="text-sm font-medium tracking-normal text-sky-100">{en ? "net" : "nettó"}</span>{" "}
+        {formatForints(plan.introductoryPrice, en)}
+        <span className="text-sm font-medium tracking-normal text-sky-100">{monthlyUnit}</span>
+      </p>
+      <p className="mt-2 text-xs leading-5 text-sky-50">{vatSummary(plan.introductoryPrice, en, monthlyUnit)}</p>
+    </div>
+  );
+  const regularPrice = (
+    <div className="mt-3 border-t border-white/20 pt-2 text-xs leading-5 text-sky-100">
+      <p className="font-semibold">{standardPrice}</p>
+      <p>{vatSummary(plan.standardPrice, en, monthlyUnit)}</p>
+    </div>
   );
   const hourBadge = (
     <p className="flex w-fit items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-sm font-semibold text-sky-50">
@@ -80,8 +90,8 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
         </div>
         <p className="mt-4 mb-2 text-xs font-semibold text-teal-100">{introLabel}</p>
         {price}
-        <p className="mt-2 mb-4 text-sm text-sky-100">{standardPrice}</p>
-        {hourBadge}
+        {regularPrice}
+        <div className="mt-3">{hourBadge}</div>
       </header>
       <p className="px-5 pt-4 text-sm leading-6 text-slate-700 lg:min-h-20 sm:px-6 dark:text-slate-300">{summary}</p>
       <div className="space-y-4 px-5 pt-3 pb-5 text-sm text-slate-800 sm:px-6 dark:text-slate-200">
@@ -137,7 +147,7 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
             <div>
               <p className="mb-2 text-xs font-semibold text-teal-100">{introLabel}</p>
               {price}
-              <p className="mt-2 text-sm text-sky-100">{standardPrice}</p>
+              {regularPrice}
             </div>
             {hourBadge}
           </div>

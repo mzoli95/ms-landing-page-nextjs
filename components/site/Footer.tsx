@@ -18,6 +18,11 @@ export function Footer({ lang }: { lang: Lang }) {
             <div className="mt-1 text-sm text-slate-600">
               {supportPricing[lang].coverage}
             </div>
+            {flags.showPhone && !disabled && (
+              <a className="mt-2 inline-block text-sm font-semibold text-slate-700 hover:underline" href={`tel:${site.phone}`}>
+                {site.phoneDisplay}
+              </a>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">

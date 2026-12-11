@@ -75,14 +75,13 @@ export default async function ContactPage({
 
               {flags.showPhone && (
                 <div>
-                  <span className="font-semibold text-slate-900">
-                    <a
-                      href={`tel:${site.phone.replace(/\s+/g, "")}`}
-                      className="underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
-                    >
-                      {site.phone}
-                    </a>{" "}
-                  </span>{" "}
+                  <span className="font-semibold text-slate-900">{lang === "en" ? "Phone" : "Telefon"}:</span>{" "}
+                  <a
+                    href={`tel:${site.phone}`}
+                    className="underline decoration-slate-300 underline-offset-4 hover:text-slate-900"
+                  >
+                    {site.phoneDisplay}
+                  </a>
                 </div>
               )}
 

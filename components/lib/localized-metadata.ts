@@ -21,7 +21,7 @@ const english: Record<string, [string, string]> = {
   ],
   "/": [
     "IT support, web development and automation in Ságvár and Siófok",
-    "PC repairs, software development and automation in Ságvár and the Siófok area. Visits from HUF 4,900 and nationwide remote support at HUF 5,000 for the first 30 minutes.",
+    "PC repairs, software development and automation in Ságvár and the Siófok area. Local visits and nationwide remote support.",
   ],
   "/about": [
     "About me",
@@ -33,7 +33,7 @@ const english: Record<string, [string, string]> = {
   ],
   "/pricing": [
     "Prices",
-    "Starting fees for custom development, websites, automation and PC services. Remote help and basic diagnostics from HUF 5,000, with the scope agreed in advance.",
+    "Net prices, VAT and gross totals for PC services, travel, development, automation and monthly IT support.",
   ],
   "/portfolio": [
     "Portfolio – ToyZumi and custom applications",
@@ -53,7 +53,7 @@ const english: Record<string, [string, string]> = {
   ],
   "/services/pc-hardver": [
     "PC builds, upgrades and diagnostics in Ságvár and the Siófok area",
-    "PC building, RAM and SSD upgrades, and diagnostics in Ságvár and the Siófok area. On-site within 60 km of Siófok by road. Remote support at HUF 5,000 for the first 30 minutes.",
+    "PC building, RAM and SSD upgrades, and diagnostics in Ságvár and the Siófok area. On-site within 60 km of Siófok by road and nationwide remote support.",
   ],
   "/siofok-informatika": [
     "IT support and software development in Ságvár and the Siófok area",

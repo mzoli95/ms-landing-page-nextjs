@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/LoadingImage";
 import { cn } from "@/components/lib/utils";
 
 export function EditorialImage({

@@ -9,6 +9,8 @@ import { OfferExamples } from "@/components/site/OfferExamples";
 import { PriceView } from "./PriceView";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
+import { PriceAmount } from "@/components/site/PriceAmount";
+import { withVat } from "@/components/lib/price-vat";
 
 type Plan = {
   name: string;
@@ -53,16 +55,16 @@ function PlanCard({
       </div>
 
       <div className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
-        {plan.price}
+        <PriceAmount price={plan.price} en={lang === "en"} />
       </div>
 
-      <div className="mt-2 text-sm text-slate-600">{plan.hint}</div>
+      <div className="mt-2 text-sm text-slate-600">{withVat(plan.hint, lang === "en")}</div>
 
       <ul data-price-features className="mt-5 space-y-2 text-sm text-slate-600">
         {plan.features.map((f) => (
           <li key={f} className="flex items-start gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-900" />
-            <span className="leading-6">{f}</span>
+            <span className="leading-6">{withVat(f, lang === "en")}</span>
           </li>
         ))}
       </ul>
@@ -145,17 +147,8 @@ export function PricingGrid({
       title: en
         ? "PC service, device setup and remote help"
         : "PC-szerviz, eszközbeállítás és távsegítség",
-      items: pcPlans,
+      items: pcPlans.filter((plan) => !/\/\s*(hó|month)/.test(plan.price)),
       hardware: true,
-    },
-    {
-      id: "support",
-      label: en ? "Monthly support" : "Havi támogatás",
-      title: en
-        ? "Maintenance for a single website or application"
-        : "Egy weboldal vagy alkalmazás karbantartása",
-      items: plans.slice(8, 10),
-      hardware: false,
     },
     {
       id: "consulting",
@@ -196,7 +189,7 @@ export function PricingGrid({
                 plan={plan}
                 lang={lang}
                 hardware={group.hardware}
-                topic={group.hardware ? "hardware" : group.id === "ai" ? "ai-automation" : group.id === "support" ? "monthly-support" : topicFor(plan)}
+                topic={group.hardware ? "hardware" : group.id === "ai" ? "ai-automation" : topicFor(plan)}
               />
             )),
           }))}

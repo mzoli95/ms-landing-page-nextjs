@@ -1,7 +1,8 @@
 import { supportPricing } from "@/components/lib/support-pricing";
+import { PriceAmount } from "@/components/site/PriceAmount";
 import { getDictionary } from "@/components/lib/dictionary";
 import { editorial } from "@/components/lib/page-visuals";
-import Image from "next/image";
+import Image from "@/components/ui/LoadingImage";
 import styles from "./landing.module.css";
 import { AutomationSamples } from "./AutomationSamples";
 import { LandingMotion } from "./LandingMotion";
@@ -37,7 +38,7 @@ import { Section } from "@/components/ui/Section";
 
 const hungarianMetadata = pageMetadata(
   "Helyi IT-segítség, webfejlesztés és automatizálás",
-  "PC-szerviz, szoftverfejlesztés és automatizálás Ságváron, Siófokon és környékükön. Kiszállás 4 900 Ft-tól, országos távsegítség 5 000 Ft az első 30 percre.",
+  "PC-szerviz, szoftverfejlesztés és automatizálás Ságváron, Siófokon és környékükön. Helyi kiszállás és országos távsegítség.",
   "/",
 );
 
@@ -180,7 +181,7 @@ export default async function HomePage() {
               {[
                 { Icon: MapPin, info: visit },
                 { Icon: Headset, info: remote },
-              ].map(({ Icon, info: [label, detail] }) => (
+              ].map(({ Icon, info: [label, price, detail] }) => (
                 <span key={label} className="flex items-start gap-2.5">
                   <Icon
                     className="mt-0.5 size-4 shrink-0 text-(--hero-accent)"
@@ -188,6 +189,7 @@ export default async function HomePage() {
                   />
                   <span>
                     <span className="block text-sm font-bold">{label}</span>
+                    <span className="block text-sm font-semibold"><PriceAmount price={price} en={en} /></span>
                     <span className="mt-0.5 block text-sm leading-6 text-(--hero-copy)">
                       {detail}
                     </span>
@@ -572,7 +574,7 @@ export default async function HomePage() {
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{text}</p>
                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-slate-700">
-                  <span className="text-sm font-bold text-blue-700 dark:text-blue-300">{price}</span>
+                  <span className="text-sm font-bold text-blue-700 dark:text-blue-300"><PriceAmount price={price} en={en} /></span>
                   <Link href="/contact?topic=ai-automation" className="text-sm font-semibold text-slate-900 underline underline-offset-4 dark:text-white">{en ? "Discuss" : "Egyeztetek"}</Link>
                 </div>
               </article>
@@ -771,7 +773,7 @@ export async function generateMetadata() {
   const shareDescription = en
     ? "AI integration, Excel automation, websites and custom business apps. PC repair and builds for individuals too, in Ságvár and the Siófok area."
     : "AI-integráció, Excel-automatizálás, weboldalak és egyedi alkalmazások vállalkozásoknak. PC-szerviz és gépépítés magánszemélyeknek is, Ságváron, Siófokon és környékükön.";
-  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it-v7.png`;
+  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it-v8.png`;
   return {
     ...metadata,
     title: { absolute: title },

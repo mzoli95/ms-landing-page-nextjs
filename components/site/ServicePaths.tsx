@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { getServices } from "@/components/lib/services";
 import type { Lang } from "@/components/lib/i18n";
+import { PriceAmount } from "@/components/site/PriceAmount";
 
 export function ServicePaths({
   lang,
@@ -56,7 +57,7 @@ export function ServicePaths({
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
               <span className="text-sm font-bold text-slate-900">
-                {service.price}
+                <PriceAmount price={service.price} en={en} />
               </span>
               <span className="text-sm font-semibold text-blue-700 group-hover:underline dark:text-blue-300">
                 {en ? "Details" : "Részletek"}

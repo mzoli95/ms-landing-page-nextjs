@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/LoadingImage";
 
 export function ProjectPreviewStrip({
   images,

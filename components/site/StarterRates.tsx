@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getDictionary } from "@/components/lib/dictionary";
 import type { Lang } from "@/components/lib/i18n";
+import { PriceAmount } from "@/components/site/PriceAmount";
+import { withVat } from "@/components/lib/price-vat";
 
 export function StarterRates({ lang }: { lang: Lang }) {
   const { plans } = getDictionary(lang).pricingGrid;
@@ -21,10 +23,10 @@ export function StarterRates({ lang }: { lang: Lang }) {
               {service.name}
             </h3>
             <p className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-              {service.price}
+              <PriceAmount price={service.price} en={lang === "en"} />
             </p>
             <p className="mt-4 text-xs leading-6 text-slate-600">
-              {service.hint}
+              {withVat(service.hint, lang === "en")}
             </p>
             <p className="mt-4 text-xs font-bold text-blue-700 dark:text-blue-300">
               {lang === "en" ? "What's included →" : "Mit tartalmaz? →"}

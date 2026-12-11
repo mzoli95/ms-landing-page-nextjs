@@ -1,5 +1,6 @@
 import type { Lang } from "@/components/lib/i18n";
 import type { OfferExample } from "@/components/lib/focused-offers";
+import { PriceAmount } from "@/components/site/PriceAmount";
 
 export function OfferExamples({
   examples,
@@ -31,7 +32,8 @@ export function OfferExamples({
               {example.deliverable}
             </dd>
             <dd className="mt-2 text-sm font-semibold leading-6 text-slate-900">
-              {example.price} · {example.time}
+              <PriceAmount price={example.price} en={en} />
+              <span className="block font-normal">{example.time}</span>
             </dd>
           </div>
         ))}
