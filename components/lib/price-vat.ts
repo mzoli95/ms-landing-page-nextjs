@@ -23,8 +23,8 @@ function formatPriceRange(values: number[], factor: number, en: boolean): string
   return formatted.join("–");
 }
 
-export function formatGrossForints(net: number, en: boolean): string {
-  return formatForints(net * (100 + VAT_PERCENT) / 100, en);
+export function netPriceNote(en: boolean): string {
+  return en ? "* Prices exclude VAT." : "* Az árak nettó összegek.";
 }
 
 export function withVat(text: string, en: boolean, separate = false, basis?: PriceBasis): string {

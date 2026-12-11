@@ -10,7 +10,7 @@ import { PriceView } from "./PriceView";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
 import { PriceAmount } from "@/components/site/PriceAmount";
-import { withVat, type PriceBasis } from "@/components/lib/price-vat";
+import { netPriceNote, withVat, type PriceBasis } from "@/components/lib/price-vat";
 
 type Plan = {
   name: string;
@@ -39,6 +39,7 @@ function PlanCard({
   basis?: PriceBasis;
 }) {
   const t = getDictionary(lang);
+  const starred = basis !== undefined;
 
   return (
     <Card
@@ -57,7 +58,7 @@ function PlanCard({
       </div>
 
       <div className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900">
-        <PriceAmount price={plan.price} en={lang === "en"} basis={basis} />
+        <PriceAmount price={plan.price} en={lang === "en"} basis={basis} starred={starred} />
       </div>
 
       <div className="mt-2 text-sm text-slate-600">{withVat(plan.hint, lang === "en", false, basis)}</div>
@@ -100,6 +101,7 @@ function PlanCard({
         <Button href={`/contact?topic=${topic}`} className="w-full">
           {t.pricingGrid.labels.requestOffer}
         </Button>
+        {starred && <p className="mt-2 text-right text-xs leading-5 text-slate-600 dark:text-slate-300">{netPriceNote(lang === "en")}</p>}
       </div>
     </Card>
   );

@@ -35,7 +35,7 @@ export function OfferExamples({
               {example.deliverable}
             </dd>
             <dd className="mt-2 text-sm font-semibold leading-6 text-slate-900">
-              <PriceAmount price={example.price} en={en} basis={basis} />
+              <PriceAmount price={example.price} en={en} basis={basis} starred={basis !== undefined} />
               <span className="block font-normal">{example.time}</span>
             </dd>
           </div>

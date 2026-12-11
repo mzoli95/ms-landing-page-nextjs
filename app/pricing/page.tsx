@@ -48,7 +48,7 @@ export default async function PricingPage({
             ? "New customers pay the introductory fee for the first three months, subject to availability. The standard fee applies from month four."
             : "Új ügyfeleknek az első három hónapban induló ár jár a szabad kapacitás erejéig. A negyedik hónaptól a normál havidíj érvényes."}
         </p>
-        <MonthlySupportPlans en={en} netOnly contactClassName="primary-action inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 dark:bg-blue-300 dark:hover:bg-blue-200" />
+        <MonthlySupportPlans en={en} contactClassName="primary-action inline-flex min-h-11 items-center justify-center rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 dark:bg-blue-300 dark:hover:bg-blue-200" />
       </section>
       <PricingGrid
         lang={lang}

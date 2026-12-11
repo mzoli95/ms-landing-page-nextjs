@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useRef } from "react";
 import { ArrowRight, Check, Clock3, Headset, Layers3, Workflow, X } from "lucide-react";
-import { formatForints, formatGrossForints } from "@/components/lib/price-vat";
+import { formatForints, netPriceNote } from "@/components/lib/price-vat";
 
 const plans = [
   {
@@ -45,7 +45,7 @@ const plans = [
   },
 ] as const;
 
-function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en: boolean; contactClassName: string; netOnly: boolean }) {
+function PlanCard({ index, en, contactClassName }: { index: number; en: boolean; contactClassName: string }) {
   const plan = plans[index];
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -53,8 +53,8 @@ function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en:
   const summary = plan.summary[en ? 1 : 0];
   const serviceTitleIndex = en ? 2 : 0;
   const monthlyUnit = en ? " / month" : " / hó";
-  const grossLabel = en ? "Gross" : "Bruttó";
-  const netLabel = <sub className="ml-1.5 text-xs font-medium tracking-normal text-sky-100">{en ? "net" : "nettó"}</sub>;
+  const priceMarker = <sup className="ml-0.5 text-xs font-semibold tracking-normal text-sky-100">*</sup>;
+  const priceNote = netPriceNote(en);
   const hours = en ? `${plan.hours} hours every month` : `Havi ${plan.hours} óra`;
   const introLabel = en ? "Introductory price · first 3 months" : "Induló ár · első 3 hónap";
   const PlanIcon = plan.icon;
@@ -63,19 +63,15 @@ function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en:
       <p className="text-[clamp(1.75rem,2.7vw,2.5rem)] leading-none font-extrabold tracking-tight tabular-nums">
         {formatForints(plan.introductoryPrice, en)}
         <span className="text-sm font-medium tracking-normal text-sky-100">{monthlyUnit}</span>
-        {netLabel}
+        {priceMarker}
       </p>
-      {!netOnly && <p className="mt-2 text-sm leading-5 text-sky-50">
-        {grossLabel} {formatGrossForints(plan.introductoryPrice, en)}{monthlyUnit}
-      </p>}
     </div>
   );
   const regularPrice = (
     <div className="mt-3 border-t border-white/20 pt-2 text-xs leading-5 text-sky-100">
       <p className="font-semibold">
-        {en ? "Standard fee: " : "Normál havidíj: "}{formatForints(plan.standardPrice, en)}{monthlyUnit}{netLabel}
+        {en ? "Standard fee: " : "Normál havidíj: "}{formatForints(plan.standardPrice, en)}{monthlyUnit}{priceMarker}
       </p>
-      {!netOnly && <p>{grossLabel} {formatGrossForints(plan.standardPrice, en)}{monthlyUnit}</p>}
     </div>
   );
   const hourBadge = (
@@ -123,11 +119,12 @@ function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en:
         aria-haspopup="dialog"
         aria-label={en ? `View ${plan.name} details` : `${plan.name} csomag részletei`}
         onClick={() => dialog.current?.showModal()}
-        className="mx-5 mt-auto mb-5 flex min-h-11 items-center justify-between gap-2 rounded-xl bg-sky-50 px-3 text-sm font-bold text-[#174660] transition-colors after:absolute after:inset-0 after:rounded-3xl after:content-[''] group-hover:bg-sky-100 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-sky-600 sm:mx-6 dark:bg-slate-800 dark:text-teal-200 dark:group-hover:bg-slate-700"
+        className="mx-5 mt-auto flex min-h-11 items-center justify-between gap-2 rounded-xl bg-sky-50 px-3 text-sm font-bold text-[#174660] transition-colors after:absolute after:inset-0 after:rounded-3xl after:content-[''] group-hover:bg-sky-100 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-sky-600 sm:mx-6 dark:bg-slate-800 dark:text-teal-200 dark:group-hover:bg-slate-700"
       >
         {en ? "View plan details" : "Csomag részletei"}
         <ArrowRight size={17} aria-hidden="true" />
       </button>
+      <p className="mx-5 mt-2 mb-5 text-right text-xs leading-5 text-slate-600 sm:mx-6 dark:text-slate-300">{priceNote}</p>
 
       <dialog
         ref={dialog}
@@ -186,17 +183,18 @@ function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en:
           <Link className={contactClassName + " mt-4 w-full text-center sm:w-auto"} href="/contact?topic=monthly-support">
             {en ? "Check availability" : "Érdeklődöm a szabad kapacitásról"}
           </Link>
+          <p className="mt-2 text-right text-xs leading-5 text-slate-600 dark:text-slate-300">{priceNote}</p>
         </div>
       </dialog>
     </article>
   );
 }
 
-export function MonthlySupportPlans({ en, contactClassName, netOnly = false }: { en: boolean; contactClassName: string; netOnly?: boolean }) {
+export function MonthlySupportPlans({ en, contactClassName }: { en: boolean; contactClassName: string }) {
   return (
     <div id="havi-orakeret" className="scroll-mt-24">
       <div className="grid gap-4 md:grid-cols-3">
-        {plans.map((plan, index) => <PlanCard key={plan.name} index={index} en={en} contactClassName={contactClassName} netOnly={netOnly} />)}
+        {plans.map((plan, index) => <PlanCard key={plan.name} index={index} en={en} contactClassName={contactClassName} />)}
       </div>
       <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-700 dark:text-slate-300">
         {en
