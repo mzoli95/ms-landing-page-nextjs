@@ -145,19 +145,21 @@
     </article>
   </div>
   <div class="plans">
-    <article><h2>IT Start</h2><p id="start-for">Havi 4 óra</p><strong id="start-price">40 000 Ft/hó*</strong></article>
-    <article><h2>IT Business</h2><p id="business-for">Havi 8 óra</p><strong id="business-price">80 000 Ft/hó*</strong></article>
-    <article><h2>IT Partner</h2><p id="partner-for">Havi 16 óra</p><strong id="partner-price">160 000 Ft/hó*</strong></article>
+    <article><h2>IT Start</h2><p id="start-for">Havi 4 óra</p><strong id="start-price">40 000 Ft/hó*</strong><span id="start-gross">Bruttó 50 800 Ft/hó</span></article>
+    <article><h2>IT Business</h2><p id="business-for">Havi 8 óra</p><strong id="business-price">80 000 Ft/hó*</strong><span id="business-gross">Bruttó 101 600 Ft/hó</span></article>
+    <article><h2>IT Partner</h2><p id="partner-for">Havi 16 óra</p><strong id="partner-price">160 000 Ft/hó*</strong><span id="partner-gross">Bruttó 203 200 Ft/hó</span></article>
   </div>
   <footer>
     <div>
       <div id="audience">Egyedi hosszú távú IT-együttműködés egyeztetéssel</div>
-      <div id="area">Ságvár, Siófok és környéke · Online országszerte</div>
+      <div id="area">Siófok és környéke · Online országszerte</div>
     </div>
-    <div style="text-align:right"><div id="net-note">* Az árak nettó összegek.</div><strong>molnarsystems.hu</strong></div>
+    <div style="text-align:right"><div id="net-note">* A jelölt árak nettó összegek.</div><strong>molnarsystems.hu</strong></div>
   </footer>
   <script>
-    if (new URLSearchParams(location.search).get("lang") === "en") {
+    const params = new URLSearchParams(location.search);
+    const en = params.get("lang") === "en";
+    if (en) {
       document.documentElement.lang = "en";
       const copy = {
         headline: "AI and custom development",
@@ -173,18 +175,28 @@
         "hardware-detail": "Diagnostics · Upgrades",
         "start-for": "4 hours per month",
         "start-price": "40,000 HUF/month*",
+        "start-gross": "Gross 50,800 HUF/month",
         "business-for": "8 hours per month",
         "business-price": "80,000 HUF/month*",
+        "business-gross": "Gross 101,600 HUF/month",
         "partner-for": "16 hours per month",
         "partner-price": "160,000 HUF/month*",
-        "net-note": "* Prices exclude VAT.",
+        "partner-gross": "Gross 203,200 HUF/month",
+        "net-note": "* Starred prices exclude VAT.",
         offer: "Introductory fees · first 3 months",
         audience: "Custom long-term IT partnerships available",
-        area: "Ságvár and the Siófok area · Online across Hungary",
+        area: "Siófok and the surrounding area · Online across Hungary",
       };
       for (const [id, text] of Object.entries(copy)) {
         document.getElementById(id).textContent = text;
       }
+    }
+    if (params.get("kind") === "general") {
+      document.querySelector(".plans").hidden = true;
+      document.querySelector(".plans").style.display = "none";
+      document.getElementById("offer").hidden = true;
+      document.getElementById("net-note").hidden = true;
+      document.getElementById("audience").textContent = en ? "For businesses and individuals" : "Vállalkozásoknak és magánszemélyeknek";
     }
   </script>
 </html>

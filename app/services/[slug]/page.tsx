@@ -50,7 +50,6 @@ export default async function ServicePage({ params }: Props) {
     name: service.title,
     serviceType: service.title,
     areaServed: [
-      { "@type": "Place", name: "Ságvár" },
       { "@type": "City", name: "Siófok" },
       {
         "@type": "AdministrativeArea",
@@ -258,8 +257,8 @@ export default async function ServicePage({ params }: Props) {
             className="text-sm font-bold text-blue-700 dark:text-blue-300"
           >
             {en
-              ? "On-site help in Ságvár and the Siófok area"
-              : "Személyes segítség Ságváron, Siófokon és környékükön"}{" "}
+              ? "On-site help in Siófok and the surrounding area"
+              : "Személyes segítség Siófokon és környékén"}{" "}
             →
           </Link>
         </div>

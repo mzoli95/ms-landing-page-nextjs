@@ -24,7 +24,11 @@ function formatPriceRange(values: number[], factor: number, en: boolean): string
 }
 
 export function netPriceNote(en: boolean): string {
-  return en ? "* Prices exclude VAT." : "* Az árak nettó összegek.";
+  return en ? "* Starred prices exclude VAT." : "* A csillaggal jelölt árak nettó összegek.";
+}
+
+export function formatGrossForints(net: number, en: boolean): string {
+  return formatForints(net * (100 + VAT_PERCENT) / 100, en);
 }
 
 export function withVat(text: string, en: boolean, separate = false, basis?: PriceBasis): string {

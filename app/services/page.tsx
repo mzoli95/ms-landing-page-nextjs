@@ -8,7 +8,7 @@ import { editorial } from "@/components/lib/page-visuals";
 
 const hungarianMetadata = pageMetadata(
   "Szolgáltatások – PC-szerviz, fejlesztés, AI és integráció",
-  "PC-szerviz, weboldal, egyedi szoftver, céges IT, AI és automatizálás magánszemélyeknek és vállalkozásoknak Ságváron, Siófokon és környékükön.",
+  "PC-szerviz, weboldal, egyedi szoftver, céges IT, AI és automatizálás magánszemélyeknek és vállalkozásoknak Siófokon és környékén.",
   "/services",
 );
 

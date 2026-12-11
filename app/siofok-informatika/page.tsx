@@ -10,10 +10,10 @@ import { EditorialImage } from "@/components/ui/EditorialImage";
 import { editorial } from "@/components/lib/page-visuals";
 
 const description =
-  "PC-szerviz, webfejlesztés és automatizálás Ságváron, Siófokon és környékükön. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.";
+  "PC-szerviz, webfejlesztés és automatizálás Siófokon és környékén. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.";
 
 const hungarianMetadata = pageMetadata(
-  "Informatikai segítség és webfejlesztés Ságváron, Siófokon és környékükön",
+  "Informatikai segítség és webfejlesztés Siófokon és környékén",
   description,
   "/siofok-informatika",
 );
@@ -97,8 +97,8 @@ export default async function LocalItPage() {
         "@id": `${site.url}/siofok-informatika#page`,
         url: `${site.url}/siofok-informatika`,
         name: en
-          ? "IT support and software development in Ságvár and the Siófok area"
-          : "Informatikai segítség és programozó Ságváron, Siófokon és környékükön",
+          ? "IT support and software development in Siófok and the surrounding area"
+          : "Informatikai segítség és programozó Siófokon és környékén",
         about: { "@id": `${site.url}#service` },
         inLanguage: lang,
       },
@@ -122,12 +122,12 @@ export default async function LocalItPage() {
       <Section
         heading="h1"
         eyebrow={
-          en ? "Ságvár and the Siófok area" : "Ságvár, Siófok és környéke"
+          en ? "Siófok and the surrounding area" : "Siófok és környéke"
         }
         title={
           en
             ? "Local IT support and custom development"
-            : "Informatikai segítség és egyedi fejlesztés Ságváron, Siófokon és környékükön"
+            : "Informatikai segítség és egyedi fejlesztés Siófokon és környékén"
         }
         description={
           en
@@ -161,8 +161,8 @@ export default async function LocalItPage() {
         <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-900">
           <h2 className="text-xl font-black text-slate-950 dark:text-white">
             {en
-              ? "Local help in Ságvár and the Siófok area"
-              : "Helyi segítség Ságváron, Siófokon és környékükön"}
+              ? "Local help in Siófok and the surrounding area"
+              : "Helyi segítség Siófokon és környékén"}
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
             {supportPricing[lang].travel}

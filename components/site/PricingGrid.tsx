@@ -156,9 +156,9 @@ export function ItReviewOffers({ lang }: { lang: Lang }) {
           : "Tudd meg, hol érdemes beavatkozni a meglévő rendszeredben, és melyik teendővel célszerű kezdeni."}
       </p>
       <div className="grid gap-4 lg:grid-cols-3">
-        <PlanCard id="rendszer-atvilagitas" plan={audit} lang={lang} topic="it-review" showDetails={false} basis="net" />
-        <PlanCard id="it-tanacsadas" plan={getDictionary(lang).pricingGrid.plans[12]} lang={lang} topic="it-consulting" showDetails={false} basis="net" />
-        <PlanCard id="sebezhetoseg-vizsgalat" plan={security} lang={lang} topic="security-review" showDetails={false} basis="net" />
+        <PlanCard id="rendszer-atvilagitas" plan={audit} lang={lang} topic="it-review" showDetails={false} basis="net-and-gross" />
+        <PlanCard id="it-tanacsadas" plan={getDictionary(lang).pricingGrid.plans[12]} lang={lang} topic="it-consulting" showDetails={false} basis="net-and-gross" />
+        <PlanCard id="sebezhetoseg-vizsgalat" plan={security} lang={lang} topic="security-review" showDetails={false} basis="net-and-gross" />
       </div>
     </section>
   );
@@ -168,12 +168,12 @@ export function PricingGrid({
   lang = "hu",
   mode = "full",
   expandedCategory,
-  singlePrices = false,
+  basis,
 }: {
   lang?: Lang;
   mode?: "full" | "teaser" | "link-only";
   expandedCategory?: string;
-  singlePrices?: boolean;
+  basis?: PriceBasis;
 }) {
   const t = getDictionary(lang);
   const en = lang === "en";
@@ -234,7 +234,7 @@ export function PricingGrid({
           key={expandedCategory ?? "all"}
           en={en}
           initialCategory={expandedCategory}
-          travel={getTravelPricing(lang, singlePrices ? "net-and-gross" : undefined)}
+          travel={getTravelPricing(lang, basis)}
           groups={groups.map((group) => ({
             id: group.id,
             title: group.title,
@@ -250,7 +250,7 @@ export function PricingGrid({
                 plan={plan}
                 lang={lang}
                 hardware={group.hardware}
-                basis={singlePrices ? group.hardware ? "net-and-gross" : "net" : undefined}
+                basis={basis}
                 topic={group.hardware ? "hardware" : group.id === "ai" ? "ai-automation" : topicFor(plan)}
               />
             )),
@@ -275,7 +275,7 @@ export function PricingGrid({
               lang={lang}
               topic={plan.topic}
               hardware={plan.topic === "hardware"}
-              basis={singlePrices ? plan.topic === "hardware" ? "net-and-gross" : "net" : undefined}
+              basis={basis}
               showDetails={false}
             />
           ))}

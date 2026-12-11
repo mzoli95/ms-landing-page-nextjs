@@ -33,8 +33,8 @@ export default async function PricingPage({
     >
       <p className="mb-5 max-w-3xl leading-7 text-slate-600">
         {lang === "en"
-          ? "The highlighted fees exclude VAT. Consumer PC service and travel fees also show the amount payable including VAT."
-          : "A kiemelt árak nettó díjak. A lakossági PC-szerviznél és a kiszállásnál a bruttó fizetendő összeget is feltüntetjük."}
+          ? "Starred prices exclude VAT. The gross amount is shown separately."
+          : "A csillaggal jelölt árak nettó összegek. A bruttó fizetendő árat külön sorban tüntetjük fel."}
         {" "}
         <Link href="#havi-orakeret" className="font-semibold underline underline-offset-4">
           {lang === "en" ? "Monthly IT support" : "Havi IT-támogatás"}
@@ -52,7 +52,7 @@ export default async function PricingPage({
       </section>
       <PricingGrid
         lang={lang}
-        singlePrices
+        basis="net-and-gross"
         expandedCategory={typeof category === "string" ? category : undefined}
       />
     </Section>

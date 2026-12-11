@@ -19,13 +19,13 @@ export function getTravelPricing(lang: Lang, basis?: PriceBasis): string {
 
 export const supportPricing = {
   hu: {
-    coverage: "Ságvár, Siófok és környéke · Távsegítség országszerte",
+    coverage: "Siófok és környéke · Távsegítség országszerte",
     visit: ["Kiszállás", `${formatForints(travelBase, false)}-tól`, "Siófok 60 km-es körzetében"],
     remote: ["Távsegítség", formatForints(remoteFee, false), "Az első 30 perc, országszerte"],
     travel: getTravelPricing("hu"),
   },
   en: {
-    coverage: "Ságvár and the Siófok area · Remote support across Hungary",
+    coverage: "Siófok and the surrounding area · Remote support across Hungary",
     visit: ["On-site visits", `From ${formatForints(travelBase, true)}`, "Within 60 km of Siófok"],
     remote: ["Remote support", formatForints(remoteFee, true), "First 30 minutes, across Hungary"],
     travel: getTravelPricing("en"),

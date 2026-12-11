@@ -13,15 +13,15 @@ const english: Record<string, [string, string]> = {
   ],
   "/services/fejlesztes": [
     "Websites and custom software",
-    "Websites, online shops and custom business applications in Ságvár and the Siófok area and remotely across Hungary.",
+    "Websites, online shops and custom business applications in Siófok and the surrounding area and remotely across Hungary.",
   ],
   "/gyik": [
     "Frequently asked questions",
     "Answers about pricing, on-site visits, software development and monthly IT support.",
   ],
   "/": [
-    "IT support, web development and automation in Ságvár and Siófok",
-    "PC repairs, software development and automation in Ságvár and the Siófok area. Local visits and nationwide remote support.",
+    "IT support, web development and automation in Siófok and the surrounding area",
+    "PC repairs, software development and automation in Siófok and the surrounding area. Local visits and nationwide remote support.",
   ],
   "/about": [
     "About me",
@@ -29,7 +29,7 @@ const english: Record<string, [string, string]> = {
   ],
   "/contact": [
     "Contact",
-    "Get in touch about custom software, websites, Excel automation, reports or PC support. For individuals and businesses in Ságvár and the Siófok area, with remote support across Hungary.",
+    "Get in touch about custom software, websites, Excel automation, reports or PC support. For individuals and businesses in Siófok and the surrounding area, with remote support across Hungary.",
   ],
   "/pricing": [
     "Prices",
@@ -52,12 +52,12 @@ const english: Record<string, [string, string]> = {
     "Custom software, websites, Excel automation, reports, PC builds, upgrades and diagnostics for individuals and businesses. Find the service that fits your needs.",
   ],
   "/services/pc-hardver": [
-    "PC builds, upgrades and diagnostics in Ságvár and the Siófok area",
-    "PC building, RAM and SSD upgrades, and diagnostics in Ságvár and the Siófok area. On-site within 60 km of Siófok by road and nationwide remote support.",
+    "PC builds, upgrades and diagnostics in Siófok and the surrounding area",
+    "PC building, RAM and SSD upgrades, and diagnostics in Siófok and the surrounding area. On-site within 60 km of Siófok by road and nationwide remote support.",
   ],
   "/siofok-informatika": [
-    "IT support and software development in Ságvár and the Siófok area",
-    "Software development, automation and PC support in Ságvár and the Siófok area. On-site within 60 km of Siófok by road and remote support across Hungary.",
+    "IT support and software development in Siófok and the surrounding area",
+    "Software development, automation and PC support in Siófok and the surrounding area. On-site within 60 km of Siófok by road and remote support across Hungary.",
   ],
   "/usecases": [
     "Common problems and practical solutions",

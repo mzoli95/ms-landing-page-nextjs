@@ -58,11 +58,11 @@ export function getFaqGroups(lang: Lang) {
     lang === "en"
       ? {
           q: "Where do you work?",
-          a: "I’m based in Ságvár and visit locations within 60 km of Siófok. Remote help and development are available across Hungary.",
+          a: "I offer on-site visits within 60 km of Siófok. Remote help and development are available across Hungary.",
         }
       : {
           q: "Hol érhetők el a szolgáltatások?",
-          a: "Ságváron dolgozom, Siófokon és annak 60 km-es körzetében vállalok kiszállást. A távsegítség és a fejlesztés országszerte elérhető.",
+          a: "Siófokon és 60 km-es körzetében vállalok kiszállást. A távsegítség és a fejlesztés országszerte elérhető.",
         },
   );
   faqs.unshift(

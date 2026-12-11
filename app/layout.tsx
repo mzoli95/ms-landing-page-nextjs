@@ -16,7 +16,7 @@ const baseMetadata: Metadata = {
     template: `%s – ${site.name}`,
   },
   description:
-    "Webfejlesztés és PC-segítség Ságváron, Siófokon és környékükön. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.",
+    "Webfejlesztés és PC-segítség Siófokon és környékén. Kiszállás Siófoktól közúton 60 km-ig, online segítség országszerte.",
   metadataBase: new URL(`${site.url}`),
   icons: {
     icon: [
@@ -34,14 +34,14 @@ const baseMetadata: Metadata = {
   openGraph: {
     title: `${site.name} – Egyedi fejlesztés és számítógépes segítség`,
     description:
-      "Webfejlesztés, automatizálás és PC-szerviz Ságváron, Siófokon és környékükön, online országszerte.",
+      "Webfejlesztés, automatizálás és PC-szerviz Siófokon és környékén, online országszerte.",
     url: site.url,
     siteName: site.name,
     locale: "hu_HU",
     type: "website",
     images: [
       {
-        url: "/social/share-hu-v10.png",
+        url: "/social/share-hu-v11.png",
         width: 1200,
         height: 630,
         alt: "Molnár Systems – Szoftverfejlesztés, automatizálás és PC-segítség",
@@ -52,8 +52,8 @@ const baseMetadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} – Egyedi fejlesztés és műszaki segítség`,
     description:
-      "Webfejlesztés és programozás Ságváron, Siófokon és környékükön, magánszemélyeknek és cégeknek.",
-    images: ["/social/share-hu-v10.png"],
+      "Webfejlesztés és programozás Siófokon és környékén, magánszemélyeknek és cégeknek.",
+    images: ["/social/share-hu-v11.png"],
   },
   manifest: "/manifest.webmanifest",
   verification: {

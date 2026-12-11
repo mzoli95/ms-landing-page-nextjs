@@ -227,7 +227,7 @@ const hu: Dictionary = {
   },
   footer: {
     location:
-      "Ságvár, Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
+      "Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
     services: "Szolgáltatások",
     pricing: "Árak",
     contact: "Kapcsolat",
@@ -274,7 +274,7 @@ const hu: Dictionary = {
     title:
       "Excel és jegyzetek helyett kezeld a folyamataid egyetlen átlátható felületen.",
     locationLine:
-      "Molnár Systems • Ságvár, Siófok és környéke, Somogy megye • Távolabb egyeztetéssel • Online országosan",
+      "Molnár Systems • Siófok és környéke, Somogy megye • Távolabb egyeztetéssel • Online országosan",
     intro:
       "Ha eleged van abból, hogy Excelben és jegyzetekben kell keresgélned: készítek egy egyszerű, testre szabott rendszert, ami időt spórol, hibát csökkent, és láthatóvá teszi a céged működését.",
     ctaPrimary: "Kérek ingyenes konzultációt",
@@ -1087,10 +1087,10 @@ const hu: Dictionary = {
     eyebrow: "Kiegészítő szolgáltatás",
     title: "Eseti PC szerviz és számítógépes segítség",
     description:
-      "Magánszemélyeknek és vállalkozásoknak elsősorban Ságváron, Siófokon és környékükön, valamint Somogy megyében. Távolabbi helyszín is egyeztethető.",
+      "Magánszemélyeknek és vállalkozásoknak elsősorban Siófokon és környékén, valamint Somogy megyében. Távolabbi helyszín is egyeztethető.",
     availability: "Elérhetőség",
     area: [
-      "📍 Gépleadás: Ságvár, előzetes egyeztetéssel",
+      "📍 Gépleadás előre egyeztetett helyen és időpontban",
       "🚗 Kiszállás Somogy megyében, távolabb előzetes egyeztetéssel",
       "💻 Távoli segítség is elérhető",
     ],
@@ -1118,7 +1118,7 @@ const hu: Dictionary = {
   },
   comingSoon: {
     locationLine:
-      "Ságvár, Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
+      "Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
     title: "Hamarosan indulunk 🚀",
     description:
       "Dolgozunk az oldalon. Addig is, ha belső rendszert, automatizálást vagy átlátható összefoglaló nézetet szeretnél, írj nyugodtan emailt.",
@@ -1139,7 +1139,7 @@ const hu: Dictionary = {
     description:
       "Zoli vagyok, a Molnár Systems fejlesztője. Szeretem megérteni, hogyan dolgozik valaki, és olyan szoftvert készíteni, amely illeszkedik a feladataihoz és az ötleteihez.",
     locationLine:
-      "Ságvár, Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
+      "Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
   },
   aboutSection: {
     intro: [
@@ -1147,7 +1147,7 @@ const hu: Dictionary = {
       "A saját projektjeimben a felülettől a háttérfolyamatokig dolgozom: a ToyZuminál a webshopot, a készletet és a rendeléskezelést kapcsolom össze. A Menutivónál a vendég és az éttermi csapat munkáját hangolom össze. A Molnár Diagnosticban követhető vizsgálatokkal segítem a hibafeltárást. Ezeken keresztül meg tudom mutatni, hogyan tervezek, integrálok és ellenőrzök egy megoldást.",
       "A Molnár Systems célja, hogy a napi munkát és a saját ötletek megvalósítását átgondolt fejlesztésekkel segítse. Ez lehet egy Excel-táblázat automatizálása, több forrásból érkező adatok összefésülése, egy rendszeresen frissülő kimutatás vagy egy egyedi nyilvántartó alkalmazás. Abból indulok ki, amit már használsz, és közösen megnézzük, min érdemes változtatni.",
       "Fontos számomra, hogy értsd és kényelmesen tudd használni az elkészült megoldást. Előre egyeztetjük a feladatot és a díjat, fejlesztés közben megmutatom, hol tartunk, az átadáskor pedig végigvesszük a használatát. Kisebb, jól körülhatárolt kéréssel is megkereshetsz.",
-      "A fejlesztés mellett PC-építésben, bővítésben, diagnosztikában és eszközbeállításban is tudok segíteni. Online országosan dolgozom. Személyesen elsősorban Ságváron, Siófokon és környékükön, valamint Somogy megyében vagyok elérhető. Távolabbi kiszállást előzetes egyeztetéssel vállalok.",
+      "A fejlesztés mellett PC-építésben, bővítésben, diagnosztikában és eszközbeállításban is tudok segíteni. Online országosan dolgozom. Személyesen elsősorban Siófokon és környékén, valamint Somogy megyében vagyok elérhető. Távolabbi kiszállást előzetes egyeztetéssel vállalok.",
     ],
     valuesTitle: "Amit fontosnak tartok",
     values: [
@@ -1182,7 +1182,7 @@ const hu: Dictionary = {
     phone: "Telefon:",
     coverage: "Terület:",
     coverageValue:
-      "Ságvár, Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
+      "Siófok és környéke • Somogy megye • Távolabb egyeztetéssel • Online országosan",
     helpTitle: "Ez segít, ha megírod",
     helpItems: [
       "milyen ötlettel vagy problémával keresel meg",
@@ -1259,7 +1259,7 @@ const en: Dictionary = {
   },
   footer: {
     location:
-      "Ságvár and the Siófok area • Somogy county • Further afield by arrangement • Online across Hungary",
+      "Siófok and the surrounding area • Somogy county • Further afield by arrangement • Online across Hungary",
     services: "Services",
     pricing: "Pricing",
     contact: "Contact",
@@ -1305,7 +1305,7 @@ const en: Dictionary = {
     title:
       "Stop juggling Excel and notes — run your business from one clear dashboard.",
     locationLine:
-      "Molnár Systems • Ságvár and the Siófok area, Somogy county • Further afield by arrangement • Online across Hungary",
+      "Molnár Systems • Siófok and the surrounding area, Somogy county • Further afield by arrangement • Online across Hungary",
     intro:
       "If you are tired of searching through spreadsheets and notes, I build a simple custom system that saves time, reduces errors, and makes operations visible.",
     ctaPrimary: "Book a free consultation",
@@ -2114,10 +2114,10 @@ const en: Dictionary = {
     eyebrow: "Add-on service",
     title: "Occasional PC service and computer support",
     description:
-      "For individuals and businesses primarily in Ságvár and the Siófok area, Somogy county. Visits further afield can also be arranged.",
+      "For individuals and businesses primarily in Siófok and the surrounding area, Somogy county. Visits further afield can also be arranged.",
     availability: "Availability",
     area: [
-      "📍 Drop-off: Ságvár, by arrangement",
+      "📍 Drop-off location and time by arrangement",
       "🚗 Visits across Somogy county, further afield by prior arrangement",
       "💻 Remote help is also available",
     ],
@@ -2145,7 +2145,7 @@ const en: Dictionary = {
   },
   comingSoon: {
     locationLine:
-      "Ságvár and the Siófok area • Somogy county • Further afield by arrangement • Online across Hungary",
+      "Siófok and the surrounding area • Somogy county • Further afield by arrangement • Online across Hungary",
     title: "Launching soon 🚀",
     description:
       "We are currently polishing the site. Meanwhile, if you need an internal system, automation or reporting dashboard, feel free to email me.",
@@ -2166,7 +2166,7 @@ const en: Dictionary = {
     description:
       "I’m Zoli, the developer behind Molnár Systems. I enjoy understanding how someone works and building software that fits their tasks and ideas.",
     locationLine:
-      "Ságvár and the Siófok area • Somogy county • Further afield by arrangement • Online across Hungary",
+      "Siófok and the surrounding area • Somogy county • Further afield by arrangement • Online across Hungary",
   },
   aboutSection: {
     intro: [
@@ -2174,7 +2174,7 @@ const en: Dictionary = {
       "In my own projects, I work across the interface and the background processes: ToyZumi connects the webshop, stock and order management. Menutivo connects guests with the restaurant team. Molnár Diagnostic supports troubleshooting through traceable checks. These projects show how I design, integrate and verify a solution.",
       "Molnár Systems helps people with everyday work and personal ideas through thoughtful development. That might mean automating an Excel workbook, combining data from several sources, creating a regularly updated report or building a custom tracking application. I start with the tools you already use, and we work out what is worth changing.",
       "I want you to understand the finished solution and feel comfortable using it. We agree the task and fee in advance, I show you progress during development, and we go through how to use it at handover. Small, clearly defined requests are welcome too.",
-      "Alongside development, I also help with PC building, upgrades, diagnostics and device setup. I work online across Hungary. In-person help is primarily available in Ságvár and the Siófok area, and across Somogy county. Visits further afield can be arranged in advance.",
+      "Alongside development, I also help with PC building, upgrades, diagnostics and device setup. I work online across Hungary. In-person help is primarily available in Siófok and the surrounding area, and across Somogy county. Visits further afield can be arranged in advance.",
     ],
     valuesTitle: "What matters to me",
     values: [
@@ -2209,7 +2209,7 @@ const en: Dictionary = {
     phone: "Phone:",
     coverage: "Coverage:",
     coverageValue:
-      "Ságvár and the Siófok area • Somogy county • Further afield by arrangement • Online across Hungary",
+      "Siófok and the surrounding area • Somogy county • Further afield by arrangement • Online across Hungary",
     helpTitle: "It helps if you include",
     helpItems: [
       "what idea or problem you would like help with",

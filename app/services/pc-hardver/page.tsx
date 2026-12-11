@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { withVat } from "@/components/lib/price-vat";
 
 const hungarianMetadata = pageMetadata(
-  "PC-építés, bővítés és diagnosztika Ságváron, Siófokon és környékükön",
-  "PC-építés, RAM/SSD-bővítés és diagnosztika Ságváron és Siófok környékén. Kiszállás Siófoktól 60 km-ig, távsegítség országszerte.",
+  "PC-építés, bővítés és diagnosztika Siófokon és környékén",
+  "PC-építés, RAM/SSD-bővítés és diagnosztika Siófokon és környékén. Kiszállás Siófoktól 60 km-ig, távsegítség országszerte.",
   "/services/pc-hardver",
 );
 

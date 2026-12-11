@@ -13,7 +13,7 @@ import { supportPricing } from "@/components/lib/support-pricing";
 
 const hungarianMetadata = pageMetadata(
   "Kapcsolat",
-  "Kérj egyeztetést weboldalról, egyedi szoftverről, Excel-automatizálásról vagy PC-s segítségről. Ságváron, Siófokon és környékükön, online országszerte.",
+  "Kérj egyeztetést weboldalról, egyedi szoftverről, Excel-automatizálásról vagy PC-s segítségről. Siófokon és környékén, online országszerte.",
   "/contact",
 );
 

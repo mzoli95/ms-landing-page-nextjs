@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useRef } from "react";
 import { ArrowRight, Check, Clock3, Headset, Layers3, Workflow, X } from "lucide-react";
-import { formatForints, netPriceNote } from "@/components/lib/price-vat";
+import { formatForints, formatGrossForints, netPriceNote } from "@/components/lib/price-vat";
 
 const plans = [
   {
@@ -55,6 +55,7 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
   const monthlyUnit = en ? " / month" : " / hó";
   const priceMarker = <sup className="ml-0.5 text-xs font-semibold tracking-normal text-sky-100">*</sup>;
   const priceNote = netPriceNote(en);
+  const grossLabel = en ? "Gross" : "Bruttó";
   const hours = en ? `${plan.hours} hours every month` : `Havi ${plan.hours} óra`;
   const introLabel = en ? "Introductory price · first 3 months" : "Induló ár · első 3 hónap";
   const PlanIcon = plan.icon;
@@ -65,6 +66,7 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
         <span className="text-sm font-medium tracking-normal text-sky-100">{monthlyUnit}</span>
         {priceMarker}
       </p>
+      <p className="mt-2 text-sm leading-5 text-sky-50">{grossLabel} {formatGrossForints(plan.introductoryPrice, en)}{monthlyUnit}</p>
     </div>
   );
   const regularPrice = (
@@ -72,6 +74,7 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
       <p className="font-semibold">
         {en ? "Standard fee: " : "Normál havidíj: "}{formatForints(plan.standardPrice, en)}{monthlyUnit}{priceMarker}
       </p>
+      <p>{grossLabel} {formatGrossForints(plan.standardPrice, en)}{monthlyUnit}</p>
     </div>
   );
   const hourBadge = (
