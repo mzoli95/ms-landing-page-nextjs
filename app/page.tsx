@@ -4,6 +4,7 @@ import Image from "next/image";
 import styles from "./landing.module.css";
 import { AutomationSamples } from "./AutomationSamples";
 import { LandingMotion } from "./LandingMotion";
+import { MonthlySupportPlans } from "./MonthlySupportPlans";
 import { HeroBackdrop } from "./HeroBackdrop";
 import sagvarPreview from "../public/images/sagvarert-preview.webp";
 import toyzumiPreview from "../public/portfolio/toyzumi/02-products.png";
@@ -295,27 +296,11 @@ export default async function HomePage() {
         title={en ? "Long-term IT partnership" : "Hosszú távú IT-együttműködés"}
         description={
           en
-            ? "Monthly hours for IT support, maintenance and development. Introductory pricing is available for new 12- or 24-month agreements while capacity is available. The agreed price is fixed for the contract term."
-            : "Tervezhető havi órakeret IT-támogatásra, karbantartásra és fejlesztésre. Az induló ár új, 12 vagy 24 hónapos szerződésre, a szabad kapacitás erejéig érhető el. A megállapodott havidíj a futamidő alatt fix."
+            ? "Monthly hours for IT support, maintenance and development. New customers can lock in the introductory monthly fee for 12 months with a 12-month agreement, subject to availability."
+            : "Tervezhető havi órakeret IT-támogatásra, karbantartásra és fejlesztésre. Új ügyfélként 12 hónapos szerződéssel az első évre fix induló havidíjat kapsz, a szabad kapacitás erejéig."
         }
       >
-        <div id="havi-orakeret" className="grid scroll-mt-24 gap-4 md:grid-cols-3">
-          {[
-            { name: "IT Start", price: "40 000", hours: 8, hu: "IT-segítség, hibajavítás és weboldalfrissítés.", en: "IT help, fixes and website updates." },
-            { name: "IT Business", price: "80 000", hours: 16, hu: "Kisebb fejlesztések, automatizálás és integráció.", en: "Small developments, automation and integration." },
-            { name: "IT Partner", price: "160 000", hours: 32, hu: "Folyamatos fejlesztési keret és havi szakmai egyeztetés.", en: "Ongoing development time and a monthly planning call." },
-          ].map((plan) => (
-            <article key={plan.name} className="flex flex-col gap-3 rounded-2xl bg-[#173a56] p-5 text-white sm:p-6">
-              <h3 className="text-xl font-bold text-white">{plan.name}</h3>
-              <span className="self-start rounded-full bg-teal-100 px-2.5 py-1 text-xs font-bold text-teal-950">{en ? "Introductory price" : "Induló ár"}</span>
-              <p className="text-2xl font-bold text-white">
-                {plan.price} {en ? "HUF" : "Ft"} <span className="text-sm font-medium text-sky-100">{en ? "/ month" : "/ hó"}</span>
-              </p>
-              <p className="font-semibold text-sky-100">{plan.hours} {en ? "hours / month" : "óra / hó"}</p>
-              <p className="text-sm leading-6 text-sky-50">{en ? plan.en : plan.hu}</p>
-            </article>
-          ))}
-        </div>
+        <MonthlySupportPlans en={en} contactClassName={button} />
         <Link className={button + " mt-5"} href="/contact?topic=monthly-support">
           {en ? "Check availability" : "Érdeklődöm a szabad kapacitásról"}
         </Link>
