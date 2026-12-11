@@ -33,8 +33,8 @@ export default async function PricingPage({
     >
       <p className="mb-5 max-w-3xl leading-7 text-slate-600">
         {lang === "en"
-          ? "Business fees exclude VAT. Consumer PC service and travel fees include VAT. For custom work, the quote confirms the scope and total payable amount."
-          : "A céges szolgáltatások árai nettó díjak. A lakossági PC-szerviz és a kiszállás díjai bruttó összegek. Egyedi munkánál az ajánlatban rögzítjük a feladatokat és a fizetendő végösszeget."}
+          ? "The highlighted fees exclude VAT. Consumer PC service and travel fees also show the amount payable including VAT."
+          : "A kiemelt árak nettó díjak. A lakossági PC-szerviznél és a kiszállásnál a bruttó fizetendő összeget is feltüntetjük."}
         {" "}
         <Link href="#havi-orakeret" className="font-semibold underline underline-offset-4">
           {lang === "en" ? "Monthly IT support" : "Havi IT-támogatás"}

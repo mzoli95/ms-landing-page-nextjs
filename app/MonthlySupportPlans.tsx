@@ -54,18 +54,16 @@ function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en:
   const serviceTitleIndex = en ? 2 : 0;
   const monthlyUnit = en ? " / month" : " / hó";
   const grossLabel = en ? "Gross" : "Bruttó";
-  const standardPrice = en
-    ? `Standard net fee: ${formatForints(plan.standardPrice, en)}${monthlyUnit}`
-    : `Normál nettó havidíj: ${formatForints(plan.standardPrice, en)}${monthlyUnit}`;
+  const netLabel = <sub className="ml-1.5 text-xs font-medium tracking-normal text-sky-100">{en ? "net" : "nettó"}</sub>;
   const hours = en ? `${plan.hours} hours every month` : `Havi ${plan.hours} óra`;
   const introLabel = en ? "Introductory price · first 3 months" : "Induló ár · első 3 hónap";
   const PlanIcon = plan.icon;
   const price = (
     <div>
       <p className="text-[clamp(1.75rem,2.7vw,2.5rem)] leading-none font-extrabold tracking-tight tabular-nums">
-        <span className="text-sm font-medium tracking-normal text-sky-100">{en ? "net" : "nettó"}</span>{" "}
         {formatForints(plan.introductoryPrice, en)}
         <span className="text-sm font-medium tracking-normal text-sky-100">{monthlyUnit}</span>
+        {netLabel}
       </p>
       {!netOnly && <p className="mt-2 text-sm leading-5 text-sky-50">
         {grossLabel} {formatGrossForints(plan.introductoryPrice, en)}{monthlyUnit}
@@ -74,7 +72,9 @@ function PlanCard({ index, en, contactClassName, netOnly }: { index: number; en:
   );
   const regularPrice = (
     <div className="mt-3 border-t border-white/20 pt-2 text-xs leading-5 text-sky-100">
-      <p className="font-semibold">{standardPrice}</p>
+      <p className="font-semibold">
+        {en ? "Standard fee: " : "Normál havidíj: "}{formatForints(plan.standardPrice, en)}{monthlyUnit}{netLabel}
+      </p>
       {!netOnly && <p>{grossLabel} {formatGrossForints(plan.standardPrice, en)}{monthlyUnit}</p>}
     </div>
   );

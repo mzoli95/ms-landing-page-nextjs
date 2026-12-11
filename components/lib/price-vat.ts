@@ -1,5 +1,5 @@
 const VAT_PERCENT = 27;
-export type PriceBasis = "net" | "gross";
+export type PriceBasis = "net" | "net-and-gross";
 const amount = String.raw`\d{1,3}(?:[ ,\u00a0\u202f]\d{3})+|\d+`;
 const range = String.raw`(?:${amount})(?:[–-](?:${amount}))?`;
 const pricePattern = new RegExp(
@@ -35,10 +35,11 @@ export function withVat(text: string, en: boolean, separate = false, basis?: Pri
     const values = (prefix ?? suffix ?? "").split(/[–-]/).map((value) => Number(value.replace(/[^\d]/g, "")));
     const ending = (unit ?? "") + (starting ?? "");
     const gross = formatPriceRange(values, 100 + VAT_PERCENT, en) + ending;
-    if (basis === "gross") return `${en ? "gross" : "bruttó"} ${gross}`;
+    const grossLabel = `${en ? "Gross" : "Bruttó"}: ${gross}`;
+    if (basis === "net-and-gross") return separate ? `${net}\n${grossLabel}` : `${net} (${grossLabel})`;
 
     const vat = formatPriceRange(values, VAT_PERCENT, en) + ending;
-    const breakdown = `${VAT_PERCENT}% ${en ? "VAT" : "áfa"}: ${vat} · ${en ? "Gross" : "Bruttó"}: ${gross}`;
+    const breakdown = `${VAT_PERCENT}% ${en ? "VAT" : "áfa"}: ${vat} · ${grossLabel}`;
     return separate ? `${net}\n${breakdown}` : `${net} (${breakdown})`;
   });
 }

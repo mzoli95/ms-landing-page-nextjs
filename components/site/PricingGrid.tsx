@@ -232,7 +232,7 @@ export function PricingGrid({
           key={expandedCategory ?? "all"}
           en={en}
           initialCategory={expandedCategory}
-          travel={getTravelPricing(lang, singlePrices ? "gross" : undefined)}
+          travel={getTravelPricing(lang, singlePrices ? "net-and-gross" : undefined)}
           groups={groups.map((group) => ({
             id: group.id,
             title: group.title,
@@ -248,7 +248,7 @@ export function PricingGrid({
                 plan={plan}
                 lang={lang}
                 hardware={group.hardware}
-                basis={singlePrices ? group.hardware ? "gross" : "net" : undefined}
+                basis={singlePrices ? group.hardware ? "net-and-gross" : "net" : undefined}
                 topic={group.hardware ? "hardware" : group.id === "ai" ? "ai-automation" : topicFor(plan)}
               />
             )),
@@ -273,7 +273,7 @@ export function PricingGrid({
               lang={lang}
               topic={plan.topic}
               hardware={plan.topic === "hardware"}
-              basis={singlePrices ? plan.topic === "hardware" ? "gross" : "net" : undefined}
+              basis={singlePrices ? plan.topic === "hardware" ? "net-and-gross" : "net" : undefined}
               showDetails={false}
             />
           ))}
