@@ -1,3 +1,4 @@
+import { getDictionary } from "./dictionary";
 import type { Lang } from "./i18n";
 
 export type OfferExample = {
@@ -8,8 +9,20 @@ export type OfferExample = {
   time: string;
 };
 
-export function getFocusedOffers(lang: Lang) {
+type FocusedOffer = {
+  id: string;
+  topic: string;
+  services: string[];
+  name: string;
+  price: string;
+  hint: string;
+  features: string[];
+  examples?: OfferExample[];
+};
+
+export function getFocusedOffers(lang: Lang): FocusedOffer[] {
   const en = lang === "en";
+  const { plans } = getDictionary(lang).pricingGrid;
   return [
     {
       id: "website-fix",
@@ -18,10 +31,10 @@ export function getFocusedOffers(lang: Lang) {
       name: en
         ? "Fix one specific website issue"
         : "Weboldal egy konkrét hibájának javítása",
-      price: en ? "HUF 15,000–50,000" : "15 000–50 000 Ft",
+      price: en ? "HUF 30,000–75,000" : "30 000–75 000 Ft",
       hint: en
-        ? "Simple, isolated fixes: HUF 15,000–35,000. Issues requiring deeper investigation: HUF 20,000–50,000, quoted after review."
-        : "Egyszerű, elkülöníthető javítás: 15 000–35 000 Ft. Mélyebb hibafeltárást igénylő feladat: 20 000–50 000 Ft, áttekintés utáni ajánlattal.",
+        ? "Indicative budget for one reproducible issue. If the cause is unclear, we agree a diagnostic budget before proceeding."
+        : "Irányár egy megismételhető hibára. Ha az ok még nem ismert, először a hibafeltárás keretét egyeztetjük.",
       examples: [
         {
           name: en
@@ -33,8 +46,8 @@ export function getFocusedOffers(lang: Lang) {
           deliverable: en
             ? "A working contact form or a corrected mobile layout, with the affected flow checked. One agreed issue, without a wider redesign."
             : "Működő kapcsolatfelvételi űrlap vagy javított mobilnézet, az érintett folyamat ellenőrzésével. Egy egyeztetett hiba, nagyobb újratervezés nélkül.",
-          price: en ? "HUF 15,000–35,000" : "15 000–35 000 Ft",
-          time: en ? "1–4 working hours" : "1–4 munkaóra",
+          price: en ? "From HUF 30,000" : "30 000 Ft-tól",
+          time: en ? "Agreed after reviewing access" : "A hozzáférés áttekintése után egyeztetjük",
         },
       ],
       features: en
@@ -51,61 +64,20 @@ export function getFocusedOffers(lang: Lang) {
     },
     {
       id: "office-automation",
-      topic: "excel",
+      topic: "ai-automation",
       services: ["excel-automatizalas", "statisztikak-kimutatasok"],
-      name: en
-        ? "Automate one recurring office task"
-        : "Egy ismétlődő irodai feladat automatizálása",
-      price: en ? "HUF 15,000–100,000" : "15 000–100 000 Ft",
-      hint: en
-        ? "Small file-processing tools: HUF 15,000–50,000. A recurring workflow with scheduling or additional checks: HUF 40,000–100,000."
-        : "Kisebb fájlfeldolgozó eszközök: 15 000–50 000 Ft. Ütemezéssel vagy további ellenőrzésekkel kiegészített, rendszeres munkafolyamat: 40 000–100 000 Ft.",
+      ...plans[1],
       examples: [
         {
-          name: en ? "Excel / CSV processor" : "Excel-/CSV-feldolgozó",
-          audience: en
-            ? "For online shops, offices and retailers"
-            : "Webshopoknak, irodáknak és kereskedőknek",
+          name: en ? "Weekly report from agreed Excel exports" : "Heti riport egyeztetett Excel-exportokból",
+          audience: en ? "For teams that manually combine the same exports each week" : "Csapatoknak, amelyek hetente ugyanazokat az exportokat fésülik össze",
           deliverable: en
-            ? "Merge agreed file formats, remove duplicates using defined rules and produce a report, with a reusable tool and brief instructions."
-            : "Egyeztetett formátumú fájlok összefésülése, duplikációk szűrése rögzített szabályokkal és kész kimutatás. Újrafuttatható eszközt és rövid útmutatót adok hozzá.",
-          price: en ? "HUF 15,000–40,000" : "15 000–40 000 Ft",
-          time: en ? "2–5 working hours" : "2–5 munkaóra",
-        },
-        {
-          name: en
-            ? "Supplier price-list conversion"
-            : "Beszállítói árlista átalakítása",
-          audience: en ? "For online shop owners" : "Webshop-tulajdonosoknak",
-          deliverable: en
-            ? "Convert one supplier Excel format into your shop's agreed import template, with adjustable markup and a checked sample. Includes the converter and import file. Live store import is agreed separately."
-            : "Egy beszállítói Excel-formátum átalakítása a webshop egyeztetett importsablonjára, állítható árréssel és ellenőrzött mintával. A csomag átalakító eszközt és importfájlt tartalmaz. Az éles betöltést külön egyeztetjük.",
-          price: en ? "HUF 25,000–50,000" : "25 000–50 000 Ft",
-          time: en ? "3–6 working hours" : "3–6 munkaóra",
-        },
-        {
-          name: en ? "Small file-management tool" : "Fájlkezelő kisprogram",
-          audience: en
-            ? "For photographers, offices and estate agents"
-            : "Fotósoknak, irodáknak és ingatlanközvetítőknek",
-          deliverable: en
-            ? "One agreed operation: batch renaming, image resizing or document organisation. Includes a reusable tool and instructions, preserving originals and saving results separately."
-            : "Egy egyeztetett művelet: tömeges átnevezés, képméretezés vagy dokumentumrendezés. Újrafuttatható kisprogram és útmutató, az eredetik megőrzésével és külön mentett eredménnyel.",
-          price: en ? "HUF 15,000–30,000" : "15 000–30 000 Ft",
-          time: en ? "2–4 working hours" : "2–4 munkaóra",
+            ? "A repeatable workflow that combines agreed formats, flags invalid rows and produces one checked report."
+            : "Újrafuttatható folyamat, amely egyesíti az egyeztetett formátumokat, jelzi a hibás sorokat és elkészít egy ellenőrzött riportot.",
+          price: plans[1].price,
+          time: en ? "Agreed before starting" : "Kezdés előtt egyeztetjük",
         },
       ],
-      features: en
-        ? [
-            "Excel/CSV processing, file organisation, a recurring report or data import.",
-            "Agreed inputs and output, sample-based checks and brief operating instructions.",
-            "Larger workflows and multiple integrations belong to the broader automation packages in the full price list.",
-          ]
-        : [
-            "Excel/CSV-feldolgozás, fájlok rendezése, rendszeres kimutatás vagy adatimport.",
-            "Egyeztetett bemenet és eredmény, mintán ellenőrzött működés és rövid használati útmutató.",
-            "Nagyobb folyamatra és több rendszer összekötésére a részletes árlista automatizálási csomagjai adnak kiindulópontot.",
-          ],
     },
     {
       id: "angular-dotnet",
@@ -114,7 +86,7 @@ export function getFocusedOffers(lang: Lang) {
       name: en
         ? "Angular / .NET development support"
         : "Angular / .NET bedolgozás",
-      price: en ? "HUF 8,000–12,000/hour" : "8 000–12 000 Ft/óra",
+      price: plans[15].price,
       hint: en
         ? "For an existing project, with an agreed hourly rate and budget."
         : "Meglévő projekthez, előre rögzített óradíjjal és költségkerettel.",

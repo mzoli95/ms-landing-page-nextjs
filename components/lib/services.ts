@@ -231,8 +231,8 @@ export function getServices(lang: Lang) {
             "Működő előnézetet kapsz, majd teszteljük és átadjuk az egyeztetett megoldást.",
           ],
       scope: en
-        ? "An initial conversation is free. Custom development is 12,000 HUF/hour with a minimum of 2 hours, or a fixed project quote. A personal request does not have to become a large package."
-        : "Az első egyeztetés díjmentes. Egyedi fejlesztés 12 000 Ft/óra, minimum 2 órás alkalommal, vagy rögzített projektajánlat szerint. Egy magáncélú kérésből sem kell nagy csomagot csinálni.",
+        ? `An initial conversation is free. Smaller development tasks use the standard rate (${prices.plans[15].price}) with a two-hour minimum. Larger work receives a written quote with agreed deliverables.`
+        : `Az első egyeztetés díjmentes. A kisebb fejlesztések az alap óradíjon (${prices.plans[15].price}), legalább kétórás kerettel kérhetők. Nagyobb munkára írásos ajánlat készül az egyeztetett eredménnyel.`,
       prepare: en
         ? "What you want to achieve, an example if you have one, timeframe and budget. An everyday-language description is enough."
         : "Mit szeretnél elérni, van-e hozzá példa, mikorra kellene, és milyen keretben gondolkodsz. Hétköznapi leírás is elég.",

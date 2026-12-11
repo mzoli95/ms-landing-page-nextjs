@@ -62,6 +62,11 @@ export default async function DevelopmentPage() {
             </div>
           ))}
         </dl>
+        <p className="mt-5 max-w-3xl leading-7 text-slate-600 dark:text-slate-300">
+          {en
+            ? "For one clearly defined fix, I check access and agree on a budget first. For a new website or internal tool, the quote specifies the pages or workflow, what you provide, the revision rounds and how we verify delivery. Hosting, licences and ongoing maintenance are quoted separately."
+            : "Egy konkrét javítás előtt ellenőrzöm a hozzáféréseket, és egyeztetjük a költségkeretet. Új weboldalnál vagy belső eszköznél az ajánlatban rögzítem az oldalakat vagy a folyamatot, a tőled szükséges anyagokat, a módosítási köröket és az átvétel feltételeit. A tárhely, a licencek és a folyamatos karbantartás külön tételek."}
+        </p>
         <Button href="/contact?topic=development" className="mt-6">
           {en ? "Discuss my workflow" : "Elmondom, mi akad el"}
         </Button>

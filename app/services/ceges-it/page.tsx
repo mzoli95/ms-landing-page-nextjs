@@ -7,10 +7,9 @@ import { Section } from "@/components/ui/Section";
 const path = "/services/ceges-it";
 
 export async function generateMetadata() {
-  const en = (await getLangFromCookies()) === "en";
   return localizedMetadata(pageMetadata(
-    en ? "Monthly business IT support" : "Céges IT-támogatás havi órakerettel",
-    en ? "Monthly hours for remote IT support, website updates and small development tasks." : "Havi órakeret távoli IT-segítségre, weboldalfrissítésre és kisebb fejlesztésekre.",
+    "Céges IT-támogatás havi órakerettel",
+    "Havi 4, 6 vagy 10 óra tervezett távsegítségre és egyeztetett rendszerek karbantartására.",
     path,
   ), path);
 }
@@ -20,11 +19,11 @@ export default async function BusinessITPage() {
   const topics = en ? [
     ["A new colleague cannot access shared files", "I check the account and permissions with the person responsible, then verify access with the colleague."],
     ["Customers are seeing outdated information on your website", "I update the relevant pages and check how the changes appear on mobile and desktop."],
-    ["You copy data into the same report every week", "I review the steps, test a small automation on sample data and show you how to check the output."],
+    ["An existing automation stopped sending notifications", "In the Business or Partner plan, I check the agreed workflow and can fix a simple setting within the allowance."],
   ] : [
     ["Az új kolléga nem éri el a közös fájlokat", "A felelőssel egyeztetve ellenőrzöm a fiókot és a jogosultságokat, majd a kollégával kipróbáljuk a hozzáférést."],
     ["Elavult információt látnak az ügyfeleid a weboldalon", "Frissítem az érintett oldalakat, és megnézem, hogyan jelenik meg a változás mobilon és asztali gépen."],
-    ["Minden héten kézzel másolod össze a riportot", "Átnézem a lépéseket, mintaadatokon kipróbálok egy kisebb automatizálást, és megmutatom, hogyan ellenőrizheted az eredményt."],
+    ["Egy meglévő automatizmus nem küldi az értesítéseket", "A Business és a Partner csomagban ellenőrzöm az egyeztetett folyamatot, és a keretből javítom az egyszerű beállítási hibát."],
   ];
 
   return (
@@ -50,12 +49,17 @@ export default async function BusinessITPage() {
       </p>
       <p className="mb-5 max-w-3xl leading-7 text-slate-600">
         {en
-          ? "You work directly with me. Monthly hours cover planned work during agreed support windows. For a larger migration or recurring outage, we assess the impact and agree on a separate scope first."
-          : "Közvetlenül velem egyeztetsz. A havi órakeret az előre egyeztetett időszakban végzett, tervezhető feladatokra szolgál. Nagyobb költöztetésnél vagy visszatérő leállásnál előbb felmérem a helyzetet, és külön egyeztetünk a munkáról."}
+          ? "Monthly hours are for agreed systems and scheduled remote work. Time for setup, checks and planning comes from the same allowance. We quote new builds, migrations, on-site visits and emergency cover separately."
+          : "A havi órakeret egyeztetett rendszerekre és tervezett távoli munkára szól. A beállítás, az ellenőrzés és az egyeztetés is ebből a keretből megy. Új fejlesztésre, költöztetésre, kiszállásra és sürgősségi ügyeletre külön ajánlatot adok."}
       </p>
-      <Button href="/contact?topic=monthly-support">
-        {en ? "Discuss monthly support" : "Havi támogatásról egyeztetnék"}
-      </Button>
+      <div className="flex flex-wrap gap-3">
+        <Button href="/#havi-orakeret">
+          {en ? "Compare the 4, 6 and 10-hour plans" : "A 4, 6 és 10 órás csomagok"}
+        </Button>
+        <Button href="/contact?topic=monthly-support" variant="ghost">
+          {en ? "Discuss monthly support" : "Havi támogatásról egyeztetnék"}
+        </Button>
+      </div>
     </Section>
   );
 }

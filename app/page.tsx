@@ -1,4 +1,5 @@
 import { supportPricing } from "@/components/lib/support-pricing";
+import { getDictionary } from "@/components/lib/dictionary";
 import { editorial } from "@/components/lib/page-visuals";
 import Image from "next/image";
 import styles from "./landing.module.css";
@@ -11,8 +12,6 @@ import toyzumiPreview from "../public/portfolio/toyzumi/02-products.png";
 import Link from "next/link";
 import {
   Building2,
-  Globe,
-  Code2,
   Headset,
   CalendarClock,
   FileText,
@@ -57,13 +56,13 @@ const heroCardTitle =
 const heroCardDetail =
   "mt-2 block text-[13px] leading-snug text-(--hero-copy) sm:text-base";
 
-const serviceOrder = ["ai-automatizalas", "ai-felmeres", "fejlesztes", "vallalkozas", "weboldalak", "otthon"];
 
 export default async function HomePage() {
   const lang = await getLangFromCookies();
   const en = lang === "en";
   if (flags.comingSoon) return <ComingSoon lang={lang} />;
   const { visit, remote } = supportPricing[lang];
+  const automationOffers = getDictionary(lang).pricingGrid.plans.slice(0, 2);
 
   const examples = [
     {
@@ -296,8 +295,8 @@ export default async function HomePage() {
         title={en ? "Long-term IT partnership" : "Hosszú távú IT-együttműködés"}
         description={
           en
-            ? "Monthly hours for IT support, maintenance and development. New customers can lock in the introductory monthly fee for 12 months with a 12-month agreement, subject to availability."
-            : "Tervezhető havi órakeret IT-támogatásra, karbantartásra és fejlesztésre. Új ügyfélként 12 hónapos szerződéssel az első évre fix induló havidíjat kapsz, a szabad kapacitás erejéig."
+            ? "Monthly hours for recurring IT tasks on agreed systems. New customers get the introductory price for the first three months, subject to availability. The standard fee applies from month four."
+            : "Havi órakeret visszatérő informatikai feladatokra, előre egyeztetett rendszerekhez. Új ügyfeleknek az első három hónapban induló ár jár a szabad kapacitás erejéig. A negyedik hónaptól a normál havidíj érvényes."
         }
       >
         <MonthlySupportPlans en={en} contactClassName={button} />
@@ -306,8 +305,8 @@ export default async function HomePage() {
         </Link>
         <article className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
           <div>
-            <h3 className="text-xl font-bold text-slate-950 dark:text-white">{en ? "Custom long-term IT partnership" : "Egyedi hosszú távú IT-együttműködés"}</h3>
-            <p className="mt-1 text-slate-700 dark:text-slate-300">{en ? "We agree on the scope, monthly hours and terms around your needs." : "A feladatokat, a havi órakeretet és a szerződés feltételeit a vállalkozásodhoz igazítjuk."}</p>
+            <h3 className="text-xl font-bold text-slate-950 dark:text-white">{en ? "Need more than 10 hours a month?" : "Havi 10 óránál több segítségre van szükséged?"}</h3>
+            <p className="mt-1 text-slate-700 dark:text-slate-300">{en ? "For a larger recurring workload, we agree on the tasks, the hours reserved each month and a fixed monthly fee." : "Nagyobb, rendszeres feladatmennyiséghez egyeztetjük a teendőket, a havonta lefoglalt órákat és a fix havidíjat."}</p>
           </div>
           <Link className={button} href="/contact?topic=monthly-support">{en ? "Discuss a custom agreement" : "Egyedi ajánlatot kérek"}</Link>
         </article>
@@ -339,7 +338,7 @@ export default async function HomePage() {
             : "Induljunk abból, ami most elakad. Nézd meg, milyen feladatokban tudok segíteni."
         }
       >
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {[
             {
               id: "otthon",
@@ -387,75 +386,21 @@ export default async function HomePage() {
                 ? [
                     "New workstation setup",
                     "Remote troubleshooting",
-                    "Website maintenance",
+                    "One-off website fixes",
                   ]
                 : [
                     "Új munkaállomás beállítása",
                     "Távoli hibakeresés",
-                    "Weboldal-karbantartás",
+                    "Egyszeri webes hibajavítás",
                   ],
               image: "/images/landing-business-it.webp",
               Icon: Headset,
-              title: en ? "Business IT support" : "Céges IT-támogatás",
+              title: en ? "One-off business IT and web projects" : "Egyszeri céges IT- és webes feladatok",
               desc: en
-                ? "Help with day-to-day computer issues, device setup and agreed ongoing support."
-                : "Eszközbeállítás, napi számítógépes gondok és weboldal-karbantartás. Visszatérő feladatokhoz előre egyeztetett havi órakeretet is kérhetsz.",
-              href: "/services/ceges-it",
-              cta: en ? "See monthly support" : "Megnézem a havi órakeretet",
-            },
-            {
-              id: "weboldalak",
-              scenario: en
-                ? [
-                    "An online shop and a physical store share stock, but orders arrive through several channels. A sold-out item can still be ordered online.",
-                    "I map the order and stock flow, link the shop to a shared stock record, and test what happens on payment, cancellation and pickup.",
-                  ]
-                : [
-                    "A webshop és az üzlet közös készletből dolgozik, de a rendelések több helyről érkeznek. A boltban elfogyott termék még megrendelhető a weben.",
-                    "Feltérképezem a rendelés és a készlet útját, összekötöm a webshopot a közös nyilvántartással, majd tesztelem a fizetés, lemondás és átvétel eseteit.",
-                  ],
-              image: editorial.development,
-              samples: en
-                ? ["Service website", "Booking page", "Online shop"]
-                : ["Szolgáltatói weboldal", "Időpontfoglaló oldal", "Webshop"],
-
-              Icon: Globe,
-              title: en ? "Websites and shops" : "Weboldalak és webshopok",
-              desc: en
-                ? "Show customers what you offer and make it easy to contact you or buy."
-                : "Mutasd meg, mit kínálsz, és tedd egyszerűvé a kapcsolatfelvételt vagy a rendelést. Bemutatkozó oldaltól az egyedi webshopig.",
-              href: "/contact?topic=web",
-              cta: en ? "Discuss a website" : "Weboldalról egyeztetnék",
-            },
-            {
-              id: "fejlesztes",
-              scenario: en
-                ? [
-                    "Quotes live in Excel, approvals in email, and job status in a separate calendar. It is hard to tell which version a customer approved.",
-                    "I build a shared application with quote versions, approval history and job statuses, then bring in the existing records and test a real workflow with the team.",
-                  ]
-                : [
-                    "Az ajánlatok Excelben, a jóváhagyások e-mailben, a munkák állapota külön naptárban van. Nehéz visszakeresni, melyik ajánlatot fogadta el az ügyfél.",
-                    "Egy alkalmazásban követhetővé teszem az ajánlatverziókat, a jóváhagyásokat és a munkák állapotát. Behozom a meglévő adatokat, és a csapattal kipróbálunk egy teljes ügyet.",
-                  ],
-              image: editorial.reporting,
-              samples: en
-                ? ["Quote calculator", "Stock tracking", "Approval workflow"]
-                : [
-                    "Ajánlatkalkulátor",
-                    "Készletnyilvántartás",
-                    "Jóváhagyási folyamat",
-                  ],
-
-              Icon: Code2,
-              title: en
-                ? "Custom records and digital workflows"
-                : "Egyedi nyilvántartók és digitális munkafolyamatok",
-              desc: en
-                ? "Track jobs, quote versions and approvals in one system built around the way your team works."
-                : "Kövesd egy helyen, ki min dolgozik, mi vár jóváhagyásra, és melyik ajánlatot fogadta el az ügyfél.",
-              href: "/contact?topic=development",
-              cta: en ? "Discuss my idea" : "Elmondom az ötletem",
+                ? "Fix one specific issue, or agree on the scope of a new website or internal tool before work starts."
+                : "Rendbe teszünk egy konkrét elakadást, vagy előre egyeztetjük az új weboldal vagy belső eszköz feladatait.",
+              href: "/services/fejlesztes",
+              cta: en ? "Explore one-off projects" : "Megnézem az egyszeri lehetőségeket",
             },
             {
               id: "ai-automatizalas",
@@ -481,29 +426,29 @@ export default async function HomePage() {
               cta: en ? "Explore AI solutions" : "AI-megoldások megtekintése",
             },
             {
-              id: "ai-felmeres",
+              id: "havi-tamogatas",
               scenario: en
                 ? [
-                    "Customer enquiries are handled through email and spreadsheets. The team wants an AI assistant but cannot yet tell whether sorting requests or drafting replies would save more time.",
-                    "I review a sample of enquiries with the team, measure the manual steps and assess data risks. Then I outline a small pilot with a clear success measure.",
+                    "Website updates and office IT requests keep getting postponed.",
+                    "We agree on the systems, rank the tasks and keep track of the monthly hours used.",
                   ]
                 : [
-                    "Az ügyfélmegkereséseket e-mailben és táblázatban kezelik. A cég AI-t szeretne, de még nem tudja, hogy a levelek szétválogatása vagy a válaszírás visz el több időt.",
-                    "A csapattal átnézek egy mintát, felmérem a kézi munka idejét és az adatkezelési kockázatokat. Ezután javaslok egy kis próbát, előre meghatározott sikerkritériummal.",
+                    "A weboldalfrissítések és az irodai informatikai teendők folyton elmaradnak.",
+                    "Egyeztetjük a rendszereket, sorrendbe rakjuk a teendőket, és követjük a felhasznált órákat.",
                   ],
               image: editorial.planning,
               samples: en
-                ? ["Process review", "Quick-win roadmap", "ROI estimate"]
-                : ["Folyamatfelmérés", "Gyors nyereségek", "Megtérülési becslés"],
-              Icon: ChartNoAxesCombined,
-              title: en ? "AI opportunity assessment" : "Céges AI-felmérés",
+                ? ["4, 6 or 10 hours per month", "Scheduled remote support", "Agreed systems"]
+                : ["Havi 4, 6 vagy 10 óra", "Tervezett távsegítség", "Egyeztetett rendszerek"],
+              Icon: CalendarClock,
+              title: en ? "Monthly IT support" : "Havi IT-támogatás",
               desc: en
-                ? "We map one business process and identify the first realistic AI or automation improvement — without selling you a black box."
-                : "Feltérképezünk egy üzleti folyamatot, és megmutatjuk az első reális AI- vagy automatizálási lehetőséget – fekete doboz és felesleges fejlesztés nélkül.",
-              href: "/contact?topic=ai-automation",
-              cta: en ? "Book an assessment" : "AI-felmérést kérek",
+                ? "Make time for recurring IT tasks with a clear monthly allowance."
+                : "Legyen kiszámítható kereted a visszatérő informatikai feladatokra.",
+              href: "#havi-orakeret",
+              cta: en ? "Compare the plans" : "Megnézem a csomagokat",
             },
-          ].sort((a, b) => serviceOrder.indexOf(a.id) - serviceOrder.indexOf(b.id)).map(
+          ].map(
             ({
               id,
               Icon,
@@ -528,7 +473,7 @@ export default async function HomePage() {
                       alt=""
                       width={960}
                       height={540}
-                      sizes="(min-width: 1536px) 419px, (min-width: 1280px) 398px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      sizes="(min-width: 1440px) 640px, (min-width: 768px) 50vw, 100vw"
                       className="aspect-[2/1] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                     />
                   </div>
@@ -621,24 +566,8 @@ export default async function HomePage() {
               : "Kevesebb kézi munka az adataiddal"
           }
         >
-          <div className="mb-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {(en
-              ? [
-                  ["AI document processing", "Invoices, PDFs and delivery notes become reviewable data.", "From 149,000 HUF"],
-                  ["Intelligent email handling", "Classify incoming requests, draft replies and create follow-up tasks.", "From 99,000 HUF"],
-                  ["Company AI assistant", "A permission-aware assistant that answers from your internal documents.", "From 249,000 HUF"],
-                  ["Business process automation", "Connect the tools you already use and remove repetitive copying.", "From 129,000 HUF"],
-                  ["AI opportunity assessment", "A practical review that identifies where AI can save time in your company.", "39,900 HUF"],
-                  ["AI training for teams", "Hands-on, safe AI workflows for everyday office work.", "29,900 HUF / session"],
-                ]
-              : [
-                  ["AI-alapú iratfeldolgozás", "Számlák, PDF-ek és szállítólevelek adataiból ellenőrizhető adatlap.", "149 000 Ft-tól"],
-                  ["Intelligens e-mail-feldolgozás", "Beérkező megkeresések kategorizálása, választervezetek és feladatok.", "99 000 Ft-tól"],
-                  ["Céges AI-asszisztens", "Jogosultságkezelt asszisztens a saját dokumentumaid és tudásanyagod alapján.", "249 000 Ft-tól"],
-                  ["Üzleti folyamatok automatizálása", "A már használt eszközök összekapcsolása, ismétlődő másolás nélkül.", "129 000 Ft-tól"],
-                  ["Céges AI-felmérés", "Gyakorlati áttekintés arról, hol takaríthat meg időt az AI.", "39 900 Ft"],
-                  ["AI-oktatás vállalkozásoknak", "Biztonságos, mindennap használható AI-munkafolyamatok a csapatnak.", "29 900 Ft / alkalom"],
-                ]).map(([title, text, price]) => (
+          <div className="mb-8 grid gap-4 md:grid-cols-2">
+            {automationOffers.map(({ name: title, hint: text, price }) => (
               <article key={title} className="flex flex-col rounded-2xl border border-blue-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{text}</p>

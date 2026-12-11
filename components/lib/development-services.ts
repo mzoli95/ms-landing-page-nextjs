@@ -5,8 +5,8 @@ export function getDevelopmentServices(lang: Lang) {
   const en = lang === "en";
   const price = getDictionary(lang).pricingGrid.plans[15].price;
   const scope = en
-    ? "Small tasks can be billed at 12,000 HUF/hour, with a minimum of 2 hours, or quoted as a fixed project. The number of files, data quality, update frequency and required integrations determine the scope. Licences and external subscriptions are agreed separately."
-    : "Kisebb feladatok 12 000 Ft/óra díjjal, minimum 2 órás alkalommal, vagy rögzített projektajánlattal kérhetők. A fájlok száma, az adatok minősége, a frissítés gyakorisága és a szükséges kapcsolatok határozzák meg a feladat méretét. A licenceket és külső előfizetéseket külön egyeztetjük.";
+    ? `Small tasks can be billed at the standard rate (${price}) with a two-hour minimum, or quoted as a fixed project. We agree the inputs, integrations and expected output in advance. Licences and external subscriptions are agreed separately.`
+    : `Kisebb feladatok az alap óradíjon (${price}), legalább kétórás kerettel, vagy fix projektáron kérhetők. A bemeneteket, integrációkat és az elvárt eredményt előre egyeztetjük. A licencek és külső előfizetések külön tételek.`;
   return [
     {
       slug: "excel-automatizalas",

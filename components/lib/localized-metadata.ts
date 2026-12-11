@@ -3,6 +3,10 @@ import { getLangFromCookies } from "./i18n";
 import { pageMetadata } from "./metadata";
 
 const english: Record<string, [string, string]> = {
+  "/services/ceges-it": [
+    "Monthly business IT support",
+    "Monthly plans with 4, 6 or 10 hours for scheduled remote support and maintenance of agreed systems.",
+  ],
   "/services/ai-automatizalas": [
     "AI, automation and integrations",
     "Excel automation, document processing, integrations and source-grounded document assistants for businesses.",

@@ -69,16 +69,16 @@ export function getFaqGroups(lang: Lang) {
       ? {
           q: "How much does a first project cost?",
           a:
-            "Process assessment and a focused solution starts " +
+            "An assessment of one workflow costs " +
             firstPrice +
-            ". The pricing page lists separate website, automation and maintenance packages. Scope, taxes and external costs are set out in a written quote.",
+            ". Implementation is quoted separately. The pricing page also lists website and maintenance options. Scope, taxes and external costs are set out in a written quote.",
         }
       : {
           q: "Mennyibe kerül egy első projekt?",
           a:
-            "A folyamatfelmérés és célzott megoldás ára " +
+            "Egy folyamat felmérésének díja " +
             firstPrice +
-            ". A weboldalak, automatizálás és karbantartás külön csomagjai az árlistában találhatók. A tartalmat, adótartalmat és külső költségeket írásos ajánlat rögzíti.",
+            ". A megvalósításra külön ajánlat készül. A weboldalak és a karbantartás díjai is szerepelnek az árlistában. A tartalmat, adótartalmat és külső költségeket írásos ajánlat rögzíti.",
         },
   );
   faqs.unshift(

@@ -2,6 +2,7 @@ import { BookOpenCheck, FileSearch, Files, Network, Sheet } from "lucide-react";
 import { AutomationSamples } from "@/app/AutomationSamples";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { getLangFromCookies } from "@/components/lib/i18n";
+import { getDictionary } from "@/components/lib/dictionary";
 import { localizedMetadata } from "@/components/lib/localized-metadata";
 import { pageMetadata } from "@/components/lib/metadata";
 import { editorial } from "@/components/lib/page-visuals";
@@ -9,12 +10,14 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { EditorialImage } from "@/components/ui/EditorialImage";
 import { Section } from "@/components/ui/Section";
+import { TimeEstimate } from "./TimeEstimate";
 
 const path = "/services/ai-automatizalas";
 
 export default async function AutomationPage() {
   const lang = await getLangFromCookies();
   const en = lang === "en";
+  const offers = getDictionary(lang).pricingGrid.plans.slice(0, 2);
   const title = en
     ? "AI, automation and integrations"
     : "AI, automatizálás és integrációk";
@@ -79,6 +82,17 @@ export default async function AutomationPage() {
         <Button href="/contact?topic=ai-automation">
           {en ? "Discuss a workflow" : "Egyeztessünk egy folyamatról"}
         </Button>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {offers.map(({ name, price, features }) => (
+            <article key={name} className="rounded-2xl border border-sky-200 bg-sky-50 p-5 dark:border-slate-700 dark:bg-slate-900">
+              <h2 className="text-xl font-bold">{name}</h2>
+              <p className="mt-2 font-semibold">{price}</p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6">
+                {features.map((feature) => <li key={feature}>{feature}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {examples.map(({ Icon, title: name, description }) => (
             <article
@@ -151,4 +165,3 @@ export async function generateMetadata() {
     path,
   );
 }
-import { TimeEstimate } from "./TimeEstimate";

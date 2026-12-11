@@ -829,23 +829,23 @@ const hu: Dictionary = {
     },
     plans: [
       {
-        name: "Folyamatfelmérés + célzott megoldás",
-        price: "79 000 Ft-tól",
-        hint: "Egy jól körülhatárolt probléma felmérése és megoldása",
+        name: "Automatizálási felmérés",
+        price: "39 900 Ft",
+        hint: "Egy ismétlődő folyamat áttekintése és írásos megvalósítási javaslat",
         features: [
-          "Rövid folyamatfelmérés és priorizált javaslat",
-          "Egy manuális lépés kiváltása: emlékeztető, státuszkövetés vagy egyszerű összefoglaló",
-          "Átadás és rövid betanítás",
+          "Egy folyamat átbeszélése hozott mintával",
+          "Rövid folyamatvázlat és becslés a várható időmegtakarításról",
+          "Javaslat az első megvalósítható lépésre és a kivitelezés várható költségére",
         ],
       },
       {
-        name: "Mini automatizálás sprint",
-        price: "129 000 Ft-tól",
-        hint: "2–3 hét • kevesebb kézi admin, gyors eredménnyel",
+        name: "Automatizálási pilot",
+        price: "149 000 Ft-tól",
+        hint: "Egy egyeztetett folyamat kipróbálható megoldása, írásos átadással",
         features: [
-          "1 ismétlődő folyamat automatizálása, legfeljebb 2 adatforrással",
-          "Automatikus emlékeztetők és alap státuszkövetés",
-          "Rövid videós átadás és használati leírás",
+          "Egy folyamat, legfeljebb két egyeztetett rendszerrel és egy meghatározott kimenettel",
+          "Teszt az egyeztetett mintákon és egy összevont finomítási kör",
+          "Használati útmutató és átadás. Éles üzemeltetés és külső díjak külön egyeztethetők.",
         ],
       },
       {
@@ -912,22 +912,22 @@ const hu: Dictionary = {
       },
       {
         name: "Weboldal karbantartás",
-        price: "19 000 Ft / hó-tól",
-        hint: "Frissítés, hibajavítás és kisebb módosítások havi keretben",
+        price: "25 000 Ft / hó-tól",
+        hint: "Egy egyeztetett weboldal tervezett karbantartása",
         features: [
-          "Rendszeres frissítések, mentések és biztonsági ellenőrzések",
-          "Havi 1 óra kisebb tartalmi és funkcionális módosítás",
-          "Havi működési és teljesítmény-ellenőrzés",
+          "Havi egy ütemezett frissítési alkalom, előtte mentéssel",
+          "Legfeljebb 1 óra munka havonta, az alapellenőrzéssel és kisebb tartalmi változtatással együtt",
+          "Tárhely, licencek és hosszabb hibajavítás külön ajánlat alapján",
         ],
       },
       {
         name: "Rendszer karbantartás",
-        price: "39 000 Ft / hó-tól",
-        hint: "Meglévő egyedi rendszered stabil működéséhez",
+        price: "49 000 Ft / hó-tól",
+        hint: "Egy meglévő alkalmazás támogatása, az állapotának felmérése után",
         features: [
-          "Hibajavítás és verziókövetés",
-          "Havi 2 óra kisebb fejlesztés vagy hibajavítás",
-          "Működési riport és javaslat a következő lépésekhez",
+          "Havi legfeljebb 2 óra ütemezett ellenőrzés és kisebb hibajavítás",
+          "Rövid összefoglaló és javaslat a következő lépésekhez",
+          "Új funkció, szerverüzemeltetés és ügyelet külön ajánlat alapján",
         ],
       },
       {
@@ -982,7 +982,7 @@ const hu: Dictionary = {
       },
       {
         name: "Egyedi fejlesztés",
-        price: "12 000 Ft / óra",
+        price: "15 000 Ft / óra",
         hint: "Rugalmas elszámolás kisebb, egyedi feladatokhoz",
         features: [
           "Konkrét fejlesztés a megbeszélt feladatra",
@@ -1857,23 +1857,23 @@ const en: Dictionary = {
     },
     plans: [
       {
-        name: "Workflow assessment + focused solution",
-        price: "from 79,000 HUF",
-        hint: "Assess and solve one clearly defined operational problem",
+        name: "Automation assessment",
+        price: "39,900 HUF",
+        hint: "Review one recurring process and receive a written implementation proposal",
         features: [
-          "Short workflow assessment with prioritized recommendation",
-          "Replace one manual step: reminder, status tracking or a simple summary",
-          "Handover and short onboarding",
+          "Review one process using an example you provide",
+          "Short process outline and estimated time savings",
+          "Recommended first step and estimated implementation cost",
         ],
       },
       {
-        name: "Mini automation sprint",
-        price: "from 129,000 HUF",
-        hint: "2–3 weeks • reduce manual admin with quick practical gains",
+        name: "Single-workflow automation pilot",
+        price: "From 149,000 HUF",
+        hint: "A testable solution for one agreed process, with a written handover",
         features: [
-          "1 recurring workflow with up to 2 data sources",
-          "Automatic reminders and basic status tracking",
-          "Short video handover and usage notes",
+          "One workflow covering up to two agreed systems and one defined output",
+          "Testing on agreed samples and one round of refinements",
+          "Usage notes and handover. Production support and third-party fees are agreed separately.",
         ],
       },
       {
@@ -1940,22 +1940,22 @@ const en: Dictionary = {
       },
       {
         name: "Website maintenance",
-        price: "from 19,000 HUF / month",
-        hint: "Updates, bug fixes and smaller changes in a monthly scope",
+        price: "From 25,000 HUF / month",
+        hint: "Scheduled maintenance for one agreed website",
         features: [
-          "Regular updates, backups and security checks",
-          "1 hour of smaller content and functional changes per month",
-          "Monthly performance and reliability check",
+          "One scheduled update session per month, with a pre-update backup",
+          "Up to one hour per month including basic checks and minor content changes",
+          "Hosting, licences and longer repairs are quoted separately",
         ],
       },
       {
         name: "System maintenance",
-        price: "from 39,000 HUF / month",
-        hint: "For keeping your custom system stable and usable",
+        price: "From 49,000 HUF / month",
+        hint: "Support for one existing application after an initial review",
         features: [
-          "Bug fixing and version maintenance",
-          "2 hours of smaller improvements or fixes per month",
-          "Operational summary and recommended next steps",
+          "Up to two hours a month for scheduled checks and minor fixes",
+          "Short summary and recommended next steps",
+          "New features, server operations and emergency cover are quoted separately",
         ],
       },
       {
@@ -2010,7 +2010,7 @@ const en: Dictionary = {
       },
       {
         name: "Custom development",
-        price: "12,000 HUF / hour",
+        price: "15,000 HUF / hour",
         hint: "Flexible billing for smaller custom tasks",
         features: [
           "Actual implementation for the agreed task",

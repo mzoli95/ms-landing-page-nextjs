@@ -34,17 +34,17 @@ export default async function ServicesPage() {
       Icon: Code2,
       image: editorial.development,
       title: en
-        ? "Websites and custom development"
-        : "Weboldalak és egyedi fejlesztés",
+        ? "One-off IT and web projects for businesses"
+        : "Egyszeri céges IT- és webes feladatok",
       description: en
-        ? "Help customers find you or give your team a tool built around how they work."
-        : "Legyen könnyebb ajánlatot kérni tőled, vagy adj a csapatodnak egy a napi munkához illő eszközt.",
+        ? "Fix one specific issue in your business, or define the scope of a new website or internal tool before work starts."
+        : "Rendbe teszünk egy konkrét céges elakadást, vagy előre körülhatároljuk az új weboldal vagy belső eszköz feladatait.",
       examples: en
         ? [
-            "Websites, shops and booking",
-            "Internal applications and dashboards",
+            "Website fixes and business account setup",
+            "Websites and internal tools by quote",
           ]
-        : ["Weboldal, webshop és foglalás", "Belső alkalmazás és dashboard"],
+        : ["Webes hibajavítás és céges fiókok beállítása", "Weboldal és belső eszköz külön ajánlattal"],
       action: en
         ? "Explore development"
         : "Megnézem a fejlesztési lehetőségeket",
@@ -57,8 +57,8 @@ export default async function ServicesPage() {
         ? "AI, automation and integrations"
         : "AI, automatizálás és integrációk",
       description: en
-        ? "Reduce manual copying and make information in your documents easier to find."
-        : "Csökkentsd a kézi adatmásolást, és találd meg gyorsabban, amit a dokumentumaidban keresel.",
+        ? "Assess one repetitive workflow, then test a working pilot on agreed samples."
+        : "Felmérünk egy ismétlődő folyamatot, majd egyeztetett mintákon kipróbálunk egy működő pilotot.",
       examples: en
         ? [
             "Excel, PDF and API workflows",

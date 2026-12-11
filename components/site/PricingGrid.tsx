@@ -121,21 +121,13 @@ export function PricingGrid({
     return "development";
   };
   const featured = getFocusedOffers(lang);
-  const aiPlans: Plan[] = (en ? [
-    ["Company AI assessment", "39,900 HUF", "Identify a suitable first workflow and how to measure it."],
-    ["AI document processing", "From 149,000 HUF", "Extract key fields from sample documents for human review."],
-    ["Company AI assistant", "From 249,000 HUF", "Answer questions using approved internal documents."],
-  ] : [
-    ["Céges AI-felmérés", "39 900 Ft", "Kiválasztjuk az első alkalmas folyamatot és a mérés módját."],
-    ["AI-alapú iratfeldolgozás", "149 000 Ft-tól", "Adatok kinyerése mintadokumentumokból, emberi ellenőrzéssel."],
-    ["Céges AI-asszisztens", "249 000 Ft-tól", "Válaszok jóváhagyott belső dokumentumok alapján."],
-  ]).map(([name, price, hint]) => ({ name, price, hint, features: [] }));
+  const aiPlans = plans.slice(0, 2);
   const groups = [
     {
       id: "ai",
       label: en ? "AI and automation" : "AI és automatizálás",
       title: en ? "AI and business automation" : "AI és üzleti automatizálás",
-      items: [...aiPlans, ...plans.slice(0, 2)],
+      items: aiPlans,
       hardware: false,
     },
     {
@@ -144,7 +136,7 @@ export function PricingGrid({
       title: en
         ? "Software, websites and automation"
         : "Szoftver, weboldal és automatizálás",
-      items: plans.slice(2, 8),
+      items: [plans[4], plans[5]],
       hardware: false,
     },
     {
@@ -160,9 +152,9 @@ export function PricingGrid({
       id: "support",
       label: en ? "Monthly support" : "Havi támogatás",
       title: en
-        ? "Monthly maintenance and visibility"
-        : "Havi karbantartás és láthatóság",
-      items: plans.filter((p) => /hó|month/.test(p.price)),
+        ? "Maintenance for a single website or application"
+        : "Egy weboldal vagy alkalmazás karbantartása",
+      items: plans.slice(8, 10),
       hardware: false,
     },
     {
@@ -171,7 +163,7 @@ export function PricingGrid({
       title: en
         ? "Consulting and development hours"
         : "Tanácsadás és fejlesztési órakeretek",
-      items: plans.slice(12).filter((p) => !/hó|month/.test(p.price)),
+      items: [plans[12], plans[15]],
       hardware: false,
     },
   ];
@@ -199,14 +191,12 @@ export function PricingGrid({
                 id={
                   group.hardware
                     ? `price-pc-${pcPlans.indexOf(plan)}`
-                    : aiPlans.includes(plan)
-                      ? `price-ai-${aiPlans.indexOf(plan)}`
-                      : `price-plan-${plans.indexOf(plan)}`
+                    : `price-plan-${plans.indexOf(plan)}`
                 }
                 plan={plan}
                 lang={lang}
                 hardware={group.hardware}
-                topic={group.hardware ? "hardware" : aiPlans.includes(plan) ? "ai-automation" : topicFor(plan)}
+                topic={group.hardware ? "hardware" : group.id === "ai" ? "ai-automation" : group.id === "support" ? "monthly-support" : topicFor(plan)}
               />
             )),
           }))}

@@ -6,7 +6,7 @@ export function StarterRates({ lang }: { lang: Lang }) {
   const { plans } = getDictionary(lang).pricingGrid;
   const selected = [15, 5, 4, 1].map((index) => ({
     ...plans[index],
-    href: `/pricing?category=${index === 15 ? "consulting" : "development"}#price-plan-${index}`,
+    href: `/pricing?category=${index === 15 ? "consulting" : index === 1 ? "ai" : "development"}#price-plan-${index}`,
   }));
   return (
     <>

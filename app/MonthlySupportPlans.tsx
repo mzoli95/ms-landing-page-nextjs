@@ -9,25 +9,23 @@ const plans = [
     name: "IT Start",
     icon: Headset,
     introductoryPrice: "48 000",
-    standardPrice: "64 000",
-    hours: 8,
+    standardPrice: "55 000",
+    hours: 4,
     summary: ["Biztos háttér a mindennapi IT-feladatokhoz.", "Reliable support for everyday IT needs."],
     services: [
       ["Távoli IT-segítség", "Számítógép-, e-mail- és hozzáférési hibák kivizsgálása és elhárítása.", "Remote IT support", "Investigate and fix computer, email and access issues."],
-      ["Weboldal-karbantartás", "Egyeztetett rendszer- és bővítményfrissítések, kisebb tartalmi módosítások.", "Website maintenance", "Agreed system and plugin updates and small content changes."],
-      ["Mentés frissítés előtt", "A karbantartott weboldal mentése az egyeztetett rendszerfrissítések előtt.", "Pre-update website backups", "Back up the maintained website before agreed system updates."],
+      ["Egy weboldal alapkarbantartása", "Egy egyeztetett weboldalon kisebb tartalmi változtatások, valamint tervezett frissítések előzetes mentéssel.", "Basic maintenance for one website", "Small content changes and planned updates with a pre-update backup for one agreed website."],
     ],
   },
   {
     name: "IT Business",
     icon: Workflow,
     introductoryPrice: "78 000",
-    standardPrice: "128 000",
-    hours: 16,
+    standardPrice: "89 000",
+    hours: 6,
     summary: ["Kevesebb kézi munka, több idő az ügyfeleidre.", "Less manual work, more time for your customers."],
     services: [
-      ["Kisebb fejlesztések", "Meglévő weboldalak, űrlapok és belső eszközök bővítése.", "Small development tasks", "Extend existing websites, forms and internal tools."],
-      ["Automatizálás és integráció", "Például adatok továbbítása egy űrlapról a CRM-be, vagy automatikus értesítések beállítása.", "Automation and integrations", "For example, send form submissions to your CRM or set up automatic notifications."],
+      ["Meglévő automatizmusok igazítása", "Például egy már működő értesítés címzettjének vagy adatmezőjének módosítása.", "Minor adjustments to existing automations", "For example, change the recipient or data field of an existing notification."],
       ["Céges fiókok és jogosultságok", "Felhasználók és hozzáférések kezelése az egyeztetett rendszerekben, például Microsoft 365-ben.", "Business accounts and permissions", "Manage users and access in agreed systems, such as Microsoft 365."],
       ["Mentések állapotellenőrzése", "Átnézzük az egyeztetett mentési feladatok állapotát és jelezzük, ha javításra van szükség.", "Backup health checks", "Review the status of agreed backup jobs and flag issues that need attention."],
     ],
@@ -36,14 +34,12 @@ const plans = [
     name: "IT Partner",
     icon: Layers3,
     introductoryPrice: "148 000",
-    standardPrice: "256 000",
-    hours: 32,
+    standardPrice: "169 000",
+    hours: 10,
     summary: ["Közösen megtervezzük, mit fejlesszünk, és hónapról hónapra haladunk vele.", "Plan improvements together and deliver them month by month."],
     services: [
-      ["Folyamatos fejlesztés", "Nagyobb fejlesztések ütemezése több hónapra, egyeztetett lépésekben.", "Ongoing development", "Deliver larger improvements in agreed stages over several months."],
-      ["Havi szakmai egyeztetés", "Átnézzük, mi készült el, és közösen kijelöljük a következő hónap prioritásait.", "Monthly planning call", "Review what shipped and agree on the priorities for the next month."],
-      ["IT-fejlesztési terv", "Ütemezzük a fontos frissítéseket, fejlesztéseket és az elavult rendszerek cseréjét.", "IT improvement roadmap", "Schedule important updates, improvements and replacements for ageing systems."],
-      ["Havi összefoglaló", "Rövid áttekintés az elvégzett feladatokról, az órakeret felhasználásáról és a nyitott teendőkről.", "Monthly activity summary", "A short overview of completed work, hours used and outstanding tasks."],
+      ["Kisebb fejlesztések", "Előre egyeztetett módosítások a meglévő űrlapokon, riportokon és belső eszközökön.", "Small development tasks", "Agreed changes to existing forms, reports and internal tools."],
+      ["Havi tervezés és összefoglaló", "Átnézzük az elvégzett munkát és a felhasznált órákat, majd kijelöljük a következő feladatokat.", "Monthly planning and summary", "Review completed work and hours used, then agree on the next tasks."],
     ],
   },
 ] as const;
@@ -60,8 +56,8 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
   const standardPrice = en
     ? `Standard fee: ${plan.standardPrice} ${currency} ${monthlyUnit}`
     : `Normál havidíj: ${plan.standardPrice} ${currency} ${monthlyUnit}`;
-  const hours = `${plan.hours} ${en ? "hours / month" : "óra / hó"}`;
-  const introLabel = en ? "Introductory price · first 12 months" : "Induló ár · első 12 hónap";
+  const hours = en ? `${plan.hours} hours every month` : `Havi ${plan.hours} óra`;
+  const introLabel = en ? "Introductory price · first 3 months" : "Induló ár · első 3 hónap";
   const PlanIcon = plan.icon;
   const price = (
     <p className="text-[clamp(1.75rem,2.7vw,2.5rem)] leading-none font-extrabold tracking-tight tabular-nums">
@@ -171,8 +167,8 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
           </div>
           <p className="mt-4 rounded-xl bg-sky-50 px-3 py-3 text-sm leading-5 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
             {en
-              ? `The ${plan.hours} hours are the total monthly allowance for all services listed above. We agree together which tasks to tackle first.`
-              : `A havi ${plan.hours} óra a fenti szolgáltatások közös kerete. Együtt döntjük el, melyik feladattal érdemes kezdeni.`}
+              ? `The ${plan.hours} hours cover the agreed work, checks and planning combined. We agree priorities together and ask before going over the allowance.`
+              : `A havi ${plan.hours} óra közös keret a munkára, ellenőrzésre és egyeztetésre. Közösen állítjuk sorrendbe a feladatokat. Kereten felüli munkát csak jóváhagyás után végzek.`}
           </p>
           <Link className={contactClassName + " mt-4 w-full text-center sm:w-auto"} href="/contact?topic=monthly-support">
             {en ? "Check availability" : "Érdeklődöm a szabad kapacitásról"}
@@ -185,8 +181,15 @@ function PlanCard({ index, en, contactClassName }: { index: number; en: boolean;
 
 export function MonthlySupportPlans({ en, contactClassName }: { en: boolean; contactClassName: string }) {
   return (
-    <div id="havi-orakeret" className="grid scroll-mt-24 gap-4 md:grid-cols-3">
-      {plans.map((plan, index) => <PlanCard key={plan.name} index={index} en={en} contactClassName={contactClassName} />)}
+    <div id="havi-orakeret" className="scroll-mt-24">
+      <div className="grid gap-4 md:grid-cols-3">
+        {plans.map((plan, index) => <PlanCard key={plan.name} index={index} en={en} contactClassName={contactClassName} />)}
+      </div>
+      <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-700 dark:text-slate-300">
+        {en
+          ? "Support is scheduled for agreed systems. New websites, new automations, migrations, on-site visits and emergency cover are quoted separately."
+          : "A támogatás előre egyeztetett rendszerekre és időszakokra vonatkozik. Új weboldal, új automatizmus, költöztetés, kiszállás és sürgősségi ügyelet külön ajánlat alapján kérhető."}
+      </p>
     </div>
   );
 }
