@@ -301,9 +301,9 @@ export default async function HomePage() {
       >
         <div id="havi-orakeret" className="grid scroll-mt-24 gap-4 md:grid-cols-3">
           {[
-            { name: "IT Start", price: "79 000", hours: 8, hu: "IT-segítség, hibajavítás és weboldalfrissítés.", en: "IT help, fixes and website updates." },
-            { name: "IT Business", price: "149 000", hours: 16, hu: "Kisebb fejlesztések, automatizálás és integráció.", en: "Small developments, automation and integration." },
-            { name: "IT Partner", price: "289 000", hours: 32, hu: "Folyamatos fejlesztési keret és havi szakmai egyeztetés.", en: "Ongoing development time and a monthly planning call." },
+            { name: "IT Start", price: "48 000", hours: 8, hu: "IT-segítség, hibajavítás és weboldalfrissítés.", en: "IT help, fixes and website updates." },
+            { name: "IT Business", price: "96 000", hours: 16, hu: "Kisebb fejlesztések, automatizálás és integráció.", en: "Small developments, automation and integration." },
+            { name: "IT Partner", price: "192 000", hours: 32, hu: "Folyamatos fejlesztési keret és havi szakmai egyeztetés.", en: "Ongoing development time and a monthly planning call." },
           ].map((plan) => (
             <article key={plan.name} className="flex flex-col gap-3 rounded-2xl bg-[#173a56] p-5 text-white sm:p-6">
               <h3 className="text-xl font-bold text-white">{plan.name}</h3>
@@ -849,7 +849,7 @@ export async function generateMetadata() {
   const shareDescription = en
     ? "AI integration, Excel automation, websites and custom business apps. PC repair and builds for individuals too, in Ságvár and the Siófok area."
     : "AI-integráció, Excel-automatizálás, weboldalak és egyedi alkalmazások vállalkozásoknak. PC-szerviz és gépépítés magánszemélyeknek is, Ságváron, Siófokon és környékükön.";
-  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it-v3.png`;
+  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it-v4.png`;
   return {
     ...metadata,
     title: { absolute: title },
