@@ -28,6 +28,13 @@
       width: 100px;
       height: auto;
     }
+    header small {
+      margin-left: auto;
+      border-radius: 20px;
+      background: #d7edff;
+      padding: 6px 12px;
+      font-size: 19px;
+    }
     h1 {
       margin: 12px 0 12px;
       font-size: 60px;
@@ -100,6 +107,7 @@
   </style>
   <header>
     <img src="../public/ms_logo.png" alt="" /><span>Molnár Systems</span>
+    <small id="offer">Induló ajánlat · szabad kapacitásig</small>
   </header>
   <h1 id="headline">AI és egyedi fejlesztés</h1>
   <div class="services">
@@ -137,7 +145,7 @@
   </div>
   <footer>
     <div>
-      <div id="audience">Vállalkozásoknak és magánszemélyeknek</div>
+      <div id="audience">Egyedi hosszú távú IT-együttműködés egyeztetéssel</div>
       <div id="area">Ságvár, Siófok és környéke · Online országszerte</div>
     </div>
     <strong>molnarsystems.hu</strong>
@@ -163,7 +171,8 @@
         "business-price": "80,000 HUF/month · 16 hrs",
         "partner-for": "For ongoing development",
         "partner-price": "160,000 HUF/month · 32 hrs",
-        audience: "For businesses and individuals",
+        offer: "Introductory offer · subject to availability",
+        audience: "Custom long-term IT partnerships available",
         area: "Ságvár and the Siófok area · Online across Hungary",
       };
       for (const [id, text] of Object.entries(copy)) {

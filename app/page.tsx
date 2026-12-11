@@ -295,8 +295,8 @@ export default async function HomePage() {
         title={en ? "Long-term IT partnership" : "Hosszú távú IT-együttműködés"}
         description={
           en
-            ? "A monthly allowance for IT support, maintenance and development. We agree on priorities and how unused hours are handled before work begins."
-            : "Tervezhető havi órakeret IT-támogatásra, karbantartásra és fejlesztésre. Indulás előtt egyeztetjük a feladatokat és a fel nem használt órák kezelését."
+            ? "Monthly hours for IT support, maintenance and development. Introductory pricing is available for new 12- or 24-month agreements while capacity is available. The agreed price is fixed for the contract term."
+            : "Tervezhető havi órakeret IT-támogatásra, karbantartásra és fejlesztésre. Az induló ár új, 12 vagy 24 hónapos szerződésre, a szabad kapacitás erejéig érhető el. A megállapodott havidíj a futamidő alatt fix."
         }
       >
         <div id="havi-orakeret" className="grid scroll-mt-24 gap-4 md:grid-cols-3">
@@ -307,6 +307,7 @@ export default async function HomePage() {
           ].map((plan) => (
             <article key={plan.name} className="flex flex-col gap-3 rounded-2xl bg-[#173a56] p-5 text-white sm:p-6">
               <h3 className="text-xl font-bold text-white">{plan.name}</h3>
+              <span className="self-start rounded-full bg-teal-100 px-2.5 py-1 text-xs font-bold text-teal-950">{en ? "Introductory price" : "Induló ár"}</span>
               <p className="text-2xl font-bold text-white">
                 {plan.price} {en ? "HUF" : "Ft"} <span className="text-sm font-medium text-sky-100">{en ? "/ month" : "/ hó"}</span>
               </p>
@@ -316,8 +317,15 @@ export default async function HomePage() {
           ))}
         </div>
         <Link className={button + " mt-5"} href="/contact?topic=monthly-support">
-          {en ? "Discuss monthly support" : "Egyeztessünk a havi órakeretről"}
+          {en ? "Check availability" : "Érdeklődöm a szabad kapacitásról"}
         </Link>
+        <article className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+          <div>
+            <h3 className="text-xl font-bold text-slate-950 dark:text-white">{en ? "Custom long-term IT partnership" : "Egyedi hosszú távú IT-együttműködés"}</h3>
+            <p className="mt-1 text-slate-700 dark:text-slate-300">{en ? "We agree on the scope, monthly hours and terms around your needs." : "A feladatokat, a havi órakeretet és a szerződés feltételeit a vállalkozásodhoz igazítjuk."}</p>
+          </div>
+          <Link className={button} href="/contact?topic=monthly-support">{en ? "Discuss a custom agreement" : "Egyedi ajánlatot kérek"}</Link>
+        </article>
       </Section>
 
       <section className="border-b border-slate-200 bg-blue-50/80 dark:border-slate-800 dark:bg-slate-950">
@@ -849,7 +857,7 @@ export async function generateMetadata() {
   const shareDescription = en
     ? "AI integration, Excel automation, websites and custom business apps. PC repair and builds for individuals too, in Ságvár and the Siófok area."
     : "AI-integráció, Excel-automatizálás, weboldalak és egyedi alkalmazások vállalkozásoknak. PC-szerviz és gépépítés magánszemélyeknek is, Ságváron, Siófokon és környékükön.";
-  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it-v5.png`;
+  const shareImage = `/social/home-share-${en ? "en" : "hu"}-monthly-it-v7.png`;
   return {
     ...metadata,
     title: { absolute: title },
