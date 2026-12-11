@@ -9,7 +9,7 @@ const path = "/services/ceges-it";
 export async function generateMetadata() {
   return localizedMetadata(pageMetadata(
     "Céges IT-támogatás havi órakerettel",
-    "Havi 4, 6 vagy 10 óra tervezett távsegítségre és egyeztetett rendszerek karbantartására.",
+    "Havi 4, 8 vagy 16 óra tervezett távsegítségre és egyeztetett rendszerek karbantartására.",
     path,
   ), path);
 }
@@ -54,7 +54,7 @@ export default async function BusinessITPage() {
       </p>
       <div className="flex flex-wrap gap-3">
         <Button href="/#havi-orakeret">
-          {en ? "Compare the 4, 6 and 10-hour plans" : "A 4, 6 és 10 órás csomagok"}
+          {en ? "Compare the 4, 8 and 16-hour monthly plans" : "A havi 4, 8 és 16 órás csomagok"}
         </Button>
         <Button href="/contact?topic=monthly-support" variant="ghost">
           {en ? "Discuss monthly support" : "Havi támogatásról egyeztetnék"}

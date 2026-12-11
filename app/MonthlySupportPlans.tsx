@@ -8,7 +8,7 @@ const plans = [
   {
     name: "IT Start",
     icon: Headset,
-    introductoryPrice: "48 000",
+    introductoryPrice: "40 000",
     standardPrice: "55 000",
     hours: 4,
     summary: ["Biztos háttér a mindennapi IT-feladatokhoz.", "Reliable support for everyday IT needs."],
@@ -20,9 +20,9 @@ const plans = [
   {
     name: "IT Business",
     icon: Workflow,
-    introductoryPrice: "78 000",
-    standardPrice: "89 000",
-    hours: 6,
+    introductoryPrice: "80 000",
+    standardPrice: "105 000",
+    hours: 8,
     summary: ["Kevesebb kézi munka, több idő az ügyfeleidre.", "Less manual work, more time for your customers."],
     services: [
       ["Meglévő automatizmusok igazítása", "Például egy már működő értesítés címzettjének vagy adatmezőjének módosítása.", "Minor adjustments to existing automations", "For example, change the recipient or data field of an existing notification."],
@@ -33,9 +33,9 @@ const plans = [
   {
     name: "IT Partner",
     icon: Layers3,
-    introductoryPrice: "148 000",
-    standardPrice: "169 000",
-    hours: 10,
+    introductoryPrice: "160 000",
+    standardPrice: "210 000",
+    hours: 16,
     summary: ["Közösen megtervezzük, mit fejlesszünk, és hónapról hónapra haladunk vele.", "Plan improvements together and deliver them month by month."],
     services: [
       ["Kisebb fejlesztések", "Előre egyeztetett módosítások a meglévő űrlapokon, riportokon és belső eszközökön.", "Small development tasks", "Agreed changes to existing forms, reports and internal tools."],

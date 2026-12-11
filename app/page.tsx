@@ -305,7 +305,7 @@ export default async function HomePage() {
         </Link>
         <article className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sky-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
           <div>
-            <h3 className="text-xl font-bold text-slate-950 dark:text-white">{en ? "Need more than 10 hours a month?" : "Havi 10 óránál több segítségre van szükséged?"}</h3>
+            <h3 className="text-xl font-bold text-slate-950 dark:text-white">{en ? "Need more than 16 hours a month?" : "Havi 16 óránál több segítségre van szükséged?"}</h3>
             <p className="mt-1 text-slate-700 dark:text-slate-300">{en ? "For a larger recurring workload, we agree on the tasks, the hours reserved each month and a fixed monthly fee." : "Nagyobb, rendszeres feladatmennyiséghez egyeztetjük a teendőket, a havonta lefoglalt órákat és a fix havidíjat."}</p>
           </div>
           <Link className={button} href="/contact?topic=monthly-support">{en ? "Discuss a custom agreement" : "Egyedi ajánlatot kérek"}</Link>
@@ -438,8 +438,8 @@ export default async function HomePage() {
                   ],
               image: editorial.planning,
               samples: en
-                ? ["4, 6 or 10 hours per month", "Scheduled remote support", "Agreed systems"]
-                : ["Havi 4, 6 vagy 10 óra", "Tervezett távsegítség", "Egyeztetett rendszerek"],
+                ? ["4, 8 or 16 hours per month", "Scheduled remote support", "Agreed systems"]
+                : ["Havi 4, 8 vagy 16 óra", "Tervezett távsegítség", "Egyeztetett rendszerek"],
               Icon: CalendarClock,
               title: en ? "Monthly IT support" : "Havi IT-támogatás",
               desc: en

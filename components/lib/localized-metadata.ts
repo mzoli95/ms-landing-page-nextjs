@@ -5,7 +5,7 @@ import { pageMetadata } from "./metadata";
 const english: Record<string, [string, string]> = {
   "/services/ceges-it": [
     "Monthly business IT support",
-    "Monthly plans with 4, 6 or 10 hours for scheduled remote support and maintenance of agreed systems.",
+    "Monthly plans with 4, 8 or 16 hours for scheduled remote support and maintenance of agreed systems.",
   ],
   "/services/ai-automatizalas": [
     "AI, automation and integrations",
